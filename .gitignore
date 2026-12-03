@@ -22,3 +22,5 @@ dist-html/
 *.zip
 .dev-log.txt
 .launcher.lock
+.autosync.lock
+.autosync-log.txt
