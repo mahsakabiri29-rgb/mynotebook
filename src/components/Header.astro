@@ -70,9 +70,11 @@ const isActive = (href: string) => {
     position: sticky;
     top: 0;
     z-index: 20;
-    background: color-mix(in srgb, var(--paper) 88%, transparent);
+    background: color-mix(in srgb, var(--paper) 90%, transparent);
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
+    border-block-start: 3px solid transparent;
+    border-image: linear-gradient(90deg, var(--sec-everyone), var(--sec-professionals), var(--sec-notebook)) 1 0 0 0;
     border-block-end: 1px solid var(--line);
   }
 

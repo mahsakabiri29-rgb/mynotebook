@@ -15,14 +15,15 @@
   --ink-faint: #8a93a3;    /* متن کم‌رنگ */
   --line: #e5e8ee;         /* خط‌های مویی */
   --line-strong: #cdd3dd;  /* خط تأکیدی */
-  --accent: #1b4079;       /* سرمه‌ای عمیق */
-  --accent-deep: #12305c;  /* سرمه‌ای تیره‌تر (هاور) */
-  --accent-wash: #eef3fa;  /* ته‌رنگ سرمه‌ای */
+  --accent: #1b468c;       /* سرمه‌ای زنده */
+  --accent-deep: #123166;  /* سرمه‌ای تیره‌تر (هاور) */
+  --accent-wash: #eaf1fc;  /* ته‌رنگ سرمه‌ای */
 
-  /* رنگ اختصاصی هر بخش — فقط برای برچسب‌ها و خط‌های ظریف */
-  --sec-everyone: #17706e;       /* فیروزه‌ای آرام — برای همه */
-  --sec-professionals: #1b4079;  /* سرمه‌ای — دندان‌پزشکان */
-  --sec-notebook: #6b4d7f;       /* بادنجانی ملایم — دفترچهٔ یادگیری */
+  /* رنگ اختصاصی هر بخش — زنده اما علمی و مجله‌ای */
+  --sec-everyone: #0f766e;       /* فیروزه‌ای زنده — برای همه */
+  --sec-professionals: #1b468c;  /* سرمه‌ای روشن‌تر — دندان‌پزشکان */
+  --sec-notebook: #6d4c8c;       /* بنفش‌آلویی — دفترچهٔ یادگیری */
+  --sec-coral: #c2574a;          /* مرجانی ملایم — تأکیدهای ظریف */
 
   /* تایپوگرافی */
   --font-sans: 'Vazirmatn', 'Segoe UI', Tahoma, Arial, sans-serif;
@@ -56,7 +57,11 @@ body {
   font-size: 1.0625rem;   /* ≈ 17px — اندازهٔ راحت برای مطالعهٔ متن فارسی */
   line-height: 1.95;      /* ارتفاع سطر فراخ؛ لازمهٔ خوانایی خط فارسی */
   color: var(--ink);
-  background: var(--paper);
+  background-color: var(--paper);
+  background-image:
+    radial-gradient(56rem 24rem at 85% 0%, rgba(15, 118, 110, 0.065) 0%, transparent 65%),
+    radial-gradient(50rem 22rem at 15% 2%, rgba(27, 70, 140, 0.065) 0%, transparent 65%);
+  background-repeat: no-repeat;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }

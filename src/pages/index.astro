@@ -382,22 +382,28 @@ const gates = [
     align-items: center;
     padding: 0.28em 0.85em;
     border-radius: 999px;
-    border: 1px solid var(--line);
-    background: var(--wash);
-    color: var(--ink);
+    border: 1px solid color-mix(in srgb, var(--pill-c, var(--accent)) 28%, var(--line));
+    background: color-mix(in srgb, var(--pill-c, var(--accent)) 8%, var(--paper));
+    color: var(--pill-c, var(--accent));
     font-size: 0.84rem;
     font-weight: 600;
     text-decoration: none;
     transition:
       border-color 0.2s ease,
       background 0.2s ease,
-      color 0.2s ease;
+      color 0.2s ease,
+      transform 0.2s ease;
   }
 
+  .tag-pill:nth-of-type(3n + 1) { --pill-c: var(--sec-everyone); }
+  .tag-pill:nth-of-type(3n + 2) { --pill-c: var(--sec-professionals); }
+  .tag-pill:nth-of-type(3n + 3) { --pill-c: var(--sec-notebook); }
+
   .tag-pill:hover {
-    border-color: var(--accent);
-    background: var(--accent-wash);
-    color: var(--accent);
+    border-color: var(--pill-c, var(--accent));
+    background: var(--pill-c, var(--accent));
+    color: #ffffff;
+    transform: translateY(-1px);
   }
 
   .t-title {
@@ -430,9 +436,13 @@ const gates = [
 
   .gate {
     display: block;
-    background: var(--raised);
-    border: 1px solid var(--line);
-    border-block-start: 3px solid var(--sec, var(--accent));
+    background: linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--sec, var(--accent)) 8%, var(--raised)) 0%,
+      var(--raised) 58%
+    );
+    border: 1px solid color-mix(in srgb, var(--sec, var(--accent)) 22%, var(--line));
+    border-block-start: 4px solid var(--sec, var(--accent));
     border-radius: var(--radius);
     padding: 1.3rem 1.5rem;
     text-decoration: none;
@@ -488,9 +498,11 @@ const gates = [
 
   /* ── نوار پروژه‌ها ── */
   .projects {
-    border-block: 1px solid var(--line);
-    padding-block: 0.9rem;
-    margin-block-end: 3rem;
+    border: 1px solid color-mix(in srgb, var(--accent) 18%, var(--line));
+    border-radius: 12px;
+    background: linear-gradient(90deg, #edf7f5 0%, #eef3fc 52%, #f4eff9 100%);
+    padding: 0.9rem 1.15rem;
+    margin-block-end: 1.6rem;
     display: flex;
     flex-wrap: wrap;
     align-items: baseline;
