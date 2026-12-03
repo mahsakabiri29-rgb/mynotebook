@@ -1,0 +1,166 @@
+---
+// صفحهٔ «پروژه‌ها | Projects» — فهرست پروژه‌های مطالعاتی موضوعی و بلندمدت.
+// هر پروژه وارد صفحهٔ مخصوص خودش می‌شود.
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { SITE, SECTIONS } from '../../config';
+import { toFa } from '../../lib/format';
+
+const [failsafePosts, abrzPosts, alphabetPosts] = await Promise.all([
+  getCollection('failsafe', (p) => !p.data.draft),
+  getCollection('abrz', (p) => !p.data.draft),
+  getCollection('alphabet', (p) => !p.data.draft),
+]);
+
+const projects = [
+  {
+    ...SECTIONS.failsafe,
+    count: failsafePosts.length,
+    summary: 'برنامه‌ریزی برای شکست درمان و درمان‌های ترمیم‌پذیر — تعمیر به‌جای تعویض؛ مقاله‌به‌مقاله.',
+  },
+  {
+    ...SECTIONS.abrz,
+    count: abrzPosts.length,
+    summary: 'ناحیهٔ مقاوم به اسید-باز (Acid-Base Resistant Zone) در سطح چسبندگی ترمیم‌های چسبنده — مقاله‌به‌مقاله.',
+  },
+  {
+    ...SECTIONS.alphabet,
+    count: alphabetPosts.length,
+    summary: 'مسیر یادگیری فصل‌به‌فصل در Adhesive Dentistry با تحلیل انتقادی مقاله‌ها.',
+  },
+];
+---
+
+<Base title={`پروژه‌ها — ${SITE.name}`} description="مطالعات موضوعی و بلندمدت در دفترچهٔ علمی من">
+  <header class="container page-head">
+    <p class="kicker">
+      <a href="/professionals">برای دندانپزشکان</a> · <span dir="ltr">Projects</span>
+    </p>
+    <h1>پروژه‌ها</h1>
+    <p class="intro">مطالعات موضوعی و بلندمدت</p>
+  </header>
+
+  <section class="container project-grid">
+    {
+      projects.map((p) => (
+        <a class="project" href={p.href}>
+          <div class="project-top">
+            <span class="project-kicker">{p.kicker}</span>
+            <span class="project-count">{toFa(p.count)} مورد</span>
+          </div>
+          <h2 dir="ltr">{p.title}</h2>
+          <p>{p.summary}</p>
+          <span class="project-more">ورود به پروژه ←</span>
+        </a>
+      ))
+    }
+
+    <div class="project project-future" aria-label="پروژه‌های آینده">
+      <div class="project-top">
+        <span class="project-kicker">در حال شکل‌گیری</span>
+      </div>
+      <h2 dir="ltr">Future Projects</h2>
+      <p>پروژه‌های مطالعاتی بعدی که به‌مرور به این فضا اضافه خواهند شد.</p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .page-head {
+    padding-block: clamp(2rem, 5vh, 3rem) 1.5rem;
+    border-block-end: 1px solid var(--line);
+  }
+
+  .kicker a {
+    color: var(--accent);
+    text-decoration: none;
+  }
+
+  .page-head h1 {
+    font-size: clamp(1.8rem, 1.4rem + 1.8vw, 2.5rem);
+    margin-block: 0.3rem 0.5rem;
+  }
+
+  .intro {
+    color: var(--ink-soft);
+  }
+
+  .project-grid {
+    padding-block: 2.2rem 3rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+    gap: 1rem;
+  }
+
+  .project {
+    display: flex;
+    flex-direction: column;
+    background: var(--accent-wash);
+    border: 1px solid #c7d6ee;
+    border-radius: var(--radius);
+    padding: 1.35rem 1.5rem;
+    text-decoration: none;
+    color: inherit;
+    transition:
+      border-color 0.2s ease,
+      transform 0.2s ease;
+  }
+
+  .project:hover {
+    border-color: var(--accent);
+    transform: translateY(-2px);
+  }
+
+  .project-future {
+    background: var(--wash);
+    border: 1px dashed var(--line);
+    cursor: default;
+  }
+
+  .project-future:hover {
+    border-color: var(--line);
+    transform: none;
+  }
+
+  .project-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+    margin-block-end: 0.35rem;
+  }
+
+  .project-kicker {
+    font-size: 0.76rem;
+    font-weight: 700;
+    color: var(--accent);
+  }
+
+  .project-count {
+    font-size: 0.76rem;
+    color: var(--ink-faint);
+    font-weight: 600;
+  }
+
+  .project h2 {
+    font-size: 1.1rem;
+    margin-block: 0 0.45rem;
+    text-align: end;
+  }
+
+  .project p {
+    color: var(--ink-soft);
+    font-size: 0.9rem;
+    line-height: 1.85;
+    margin: 0;
+  }
+
+  .project-more {
+    display: inline-block;
+    margin-block-start: auto;
+    padding-block-start: 0.85rem;
+    color: var(--accent);
+    font-weight: 700;
+    font-size: 0.88rem;
+  }
+</style>

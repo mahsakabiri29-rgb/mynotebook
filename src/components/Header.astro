@@ -6,13 +6,22 @@ const nav = [
   { href: '/', label: 'خانه' },
   { href: SECTIONS.everyone.href, label: SECTIONS.everyone.title },
   { href: SECTIONS.professionals.href, label: SECTIONS.professionals.title },
-  { href: '/notebook', label: 'دفترچهٔ یادگیری' },
+  { href: '/tags', label: 'برچسب‌ها' },
   { href: '/about', label: 'درباره' },
 ];
 
 const current = Astro.url.pathname;
-const isActive = (href: string) =>
-  href === '/' ? current === '/' : current.startsWith(href);
+const isActive = (href: string) => {
+  if (href === '/') return current === '/';
+  if (href === SECTIONS.professionals.href) {
+    return (
+      current.startsWith('/professionals') ||
+      current.startsWith('/alphabet') ||
+      current.startsWith('/notebook')
+    );
+  }
+  return current.startsWith(href);
+};
 ---
 
 <header class="masthead">

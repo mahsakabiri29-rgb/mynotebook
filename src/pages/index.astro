@@ -3,12 +3,12 @@
 // نوار باریک «تازه‌ترین»، کارت‌های رنگی بخش‌ها و نوار پروژه‌ها
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
-import { SITE, SECTIONS } from '../config';
-import { faDate, toFa } from '../lib/format';
+import { SITE, SECTIONS, CORE_TAGS } from '../config';
+import { faDate, toFa, shortTitle } from '../lib/format';
 
 type AnyPost = Awaited<ReturnType<typeof getCollection<'notebook'>>>[number];
 
-const colls = ['everyone', 'professionals', 'failsafe', 'abrz', 'notebook'] as const;
+const colls = ['everyone', 'professionals', 'failsafe', 'abrz', 'notebook', 'alphabet'] as const;
 const all = (
   await Promise.all(colls.map((c) => getCollection(c, (p) => !p.data.draft)))
 ).flat();
@@ -20,65 +20,65 @@ const secColor: Record<string, string> = {
   professionals: 'var(--sec-professionals)',
   failsafe: 'var(--sec-professionals)',
   abrz: 'var(--sec-professionals)',
+  alphabet: 'var(--sec-professionals)',
   notebook: 'var(--sec-notebook)',
 };
 
 const sectionLabel = (p: AnyPost) => {
-  if (p.collection === 'notebook') return 'دفترچهٔ یادگیری';
-  if (p.collection === 'failsafe') return 'Failuresafe';
+  if (p.collection === 'notebook') return 'دفترچه یادگیری';
+  if (p.collection === 'failsafe') return 'Failure Safe';
   if (p.collection === 'abrz') return 'ABRZ';
+  if (p.collection === 'alphabet') return 'Alphabet';
   return SECTIONS[p.collection as 'everyone' | 'professionals'].title;
 };
 
 const hrefOf = (p: AnyPost) =>
   p.collection === 'notebook'
     ? `/notebook/${p.id}`
-    : p.collection === 'failsafe'
-      ? `/professionals/failsafe/${p.id}`
-      : p.collection === 'abrz'
-        ? `/professionals/abrz/${p.id}`
-        : `/${p.collection}/${p.id}`;
+    : p.collection === 'alphabet'
+      ? `/alphabet/${p.id}`
+      : p.collection === 'failsafe'
+        ? `/professionals/failsafe/${p.id}`
+        : p.collection === 'abrz'
+          ? `/professionals/abrz/${p.id}`
+          : `/${p.collection}/${p.id}`;
 
 const gates = [
   {
     id: 'everyone',
     href: SECTIONS.everyone.href,
     title: SECTIONS.everyone.title,
+    enTitle: SECTIONS.everyone.enTitle,
     color: 'var(--sec-everyone)',
     count: all.filter((p) => p.collection === 'everyone').length,
-    text: 'اطلاعات علمی و قابل‌فهم دربارهٔ سلامت دهان و دندان — برای عموم مردم.',
+    text: SECTIONS.everyone.intro,
   },
   {
     id: 'professionals',
     href: SECTIONS.professionals.href,
     title: SECTIONS.professionals.title,
+    enTitle: SECTIONS.professionals.enTitle,
     color: 'var(--sec-professionals)',
-    count: all.filter((p) => ['professionals', 'failsafe', 'abrz'].includes(p.collection)).length,
-    text: 'مقالات علمی، مرور literature و یادداشت‌های بالینی — با دو پروژهٔ پژوهشی در حال رشد.',
-  },
-  {
-    id: 'notebook',
-    href: '/notebook',
-    title: 'دفترچهٔ یادگیری',
-    color: 'var(--sec-notebook)',
-    count: all.filter((p) => p.collection === 'notebook').length,
-    text: 'پرسش‌های باز، اشتباه‌ها و درس‌ها، تأمل‌ها و ایده‌های خام — ثبتشده در حین یادگیری.',
+    count: all.filter((p) =>
+      ['professionals', 'failsafe', 'abrz', 'alphabet', 'notebook'].includes(p.collection)
+    ).length,
+    text: SECTIONS.professionals.intro,
   },
 ];
 ---
 
-<Base title={`${SITE.name} — ${SITE.tagline}`}>
+<Base title={`${SITE.name} — A Personal Learning Space`}>
   <!-- نوار تاریخ به سبک روزنامه -->
   <div class="dateline">
     <div class="container inner">
       <span>امروز {faDate(new Date())}</span>
-      <span class="mid">{SITE.tagline}</span>
-      <span>{toFa(all.length)} یادداشت در {toFa(4)} بخش</span>
+      <span class="mid">A Personal Learning Space · فضای شخصی یادگیری</span>
+      <span>{toFa(all.length)} یادداشت در {toFa(2)} بخش اصلی</span>
     </div>
   </div>
 
   <section class="container hero">
-    <p class="kicker reveal">دفترچهٔ شخصی یادگیری</p>
+    <p class="kicker reveal">A Personal Learning Space · فضای شخصی یادگیری</p>
     <h1 class="title reveal" style="--d:.06s">{SITE.name}</h1>
     <p class="lede reveal" style="--d:.12s">
       این‌جا دفترچهٔ یادگیری من است: مقاله‌هایی که می‌خوانم، پرسش‌های بازم،
@@ -94,7 +94,7 @@ const gates = [
         recent.map((p) => (
           <a class="t-item" href={hrefOf(p)} style={`--sec:${secColor[p.collection]}`}>
             <span class="dot" aria-hidden="true" />
-            <span class="t-title">{p.data.title}</span>
+            <span class="t-title">{shortTitle(p.data.title)}</span>
             <span class="t-sec">{sectionLabel(p)}</span>
           </a>
         ))
@@ -209,7 +209,9 @@ const gates = [
               </g>
             </svg>
           )}
-          <p class="g-kicker">{g.title}</p>
+          <p class="g-kicker">
+            {g.title} <span class="g-en" dir="ltr">{g.enTitle}</span>
+          </p>
           <p class="g-count">{toFa(g.count)} یادداشت</p>
           <p class="g-text">{g.text}</p>
           <span class="more">مشاهدهٔ بخش ←</span>
@@ -218,14 +220,26 @@ const gates = [
     }
   </section>
 
-  <section class="container projects reveal" aria-label="پروژه‌های پژوهشی" style="--d:.2s">
-    <span class="p-label">پروژه‌های پژوهشی:</span>
-    <a href={SECTIONS.failsafe.href}>Failuresafe</a>
+  <section class="container projects reveal" aria-label="پروژه‌ها" style="--d:.2s">
+    <span class="p-label">پروژه‌ها:</span>
+    <a href={SECTIONS.failsafe.href}>Failure Safe Dentistry</a>
     <span aria-hidden="true">·</span>
     <a href={SECTIONS.abrz.href}>ABRZ</a>
     <span aria-hidden="true">·</span>
-    <a href={SECTIONS.alphabet.href}>الفبای ادهزیو</a>
-    <span class="p-hint">— مطالعهٔ مقاله‌به‌مقاله، با جدا شدن شواهد از برداشت شخصی</span>
+    <a href={SECTIONS.alphabet.href}>Alphabet of Adhesive Dentistry</a>
+    <span aria-hidden="true">·</span>
+    <a href="/notebook">دفترچه یادگیری</a>
+  </section>
+
+  <section class="container tags-strip reveal" aria-label="برچسب‌ها" style="--d:.24s">
+    <span class="p-label">برچسب‌ها:</span>
+    {
+      CORE_TAGS.map((t) => (
+        <a class="tag-pill" href={`/tags/${t.slug}`} dir="ltr">
+          {t.label}
+        </a>
+      ))
+    }
   </section>
 </Base>
 
@@ -345,6 +359,45 @@ const gates = [
     block-size: 0.5rem;
     border-radius: 999px;
     background: var(--sec, var(--accent));
+  }
+
+  .g-en {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--ink-faint);
+    margin-inline-start: 0.45rem;
+  }
+
+  .tags-strip {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    padding-block: 0.6rem 2.2rem;
+    font-size: 0.88rem;
+  }
+
+  .tag-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.28em 0.85em;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: var(--wash);
+    color: var(--ink);
+    font-size: 0.84rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition:
+      border-color 0.2s ease,
+      background 0.2s ease,
+      color 0.2s ease;
+  }
+
+  .tag-pill:hover {
+    border-color: var(--accent);
+    background: var(--accent-wash);
+    color: var(--accent);
   }
 
   .t-title {

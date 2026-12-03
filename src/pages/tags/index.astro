@@ -1,0 +1,149 @@
+---
+// صفحهٔ فهرست برچسب‌ها | Tags — پیوند دادن مطالب مرتبط در بخش‌های مختلف
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { SITE, CORE_TAGS } from '../../config';
+import { toFa } from '../../lib/format';
+
+const colls = ['everyone', 'professionals', 'failsafe', 'abrz', 'alphabet', 'notebook'] as const;
+const all = (
+  await Promise.all(colls.map((c) => getCollection(c, (p) => !p.data.draft)))
+).flat();
+
+const matchesCoreTag = (post: (typeof all)[number], slug: string) => {
+  const tags = (post.data.tags ?? []).map((t) => t.toLowerCase());
+  const text = `${post.data.title} ${post.data.description ?? ''} ${tags.join(' ')}`.toLowerCase();
+  if (tags.includes(slug)) return true;
+  if (slug === 'adhesive') {
+    return (
+      post.collection === 'alphabet' ||
+      post.collection === 'abrz' ||
+      text.includes('adhesive') ||
+      text.includes('ادهزیو') ||
+      text.includes('باند')
+    );
+  }
+  if (slug === 'restorative') {
+    return (
+      post.collection === 'failsafe' ||
+      text.includes('restorative') ||
+      text.includes('ترمیم') ||
+      text.includes('کامپوزیت')
+    );
+  }
+  if (slug === 'endodontics') {
+    return text.includes('endo') || text.includes('درمان ریشه') || text.includes('عصب');
+  }
+  if (slug === 'implant') {
+    return text.includes('implant') || text.includes('ایمپلنت');
+  }
+  if (slug === 'prosthodontics') {
+    return text.includes('prostho') || text.includes('پروتز') || text.includes('روکش');
+  }
+  if (slug === 'periodontology') {
+    return text.includes('perio') || text.includes('لثه') || text.includes('پریو');
+  }
+  return false;
+};
+
+const tagStats = CORE_TAGS.map((t) => ({
+  ...t,
+  count: all.filter((p) => matchesCoreTag(p, t.slug)).length,
+}));
+---
+
+<Base title={`برچسب‌ها — ${SITE.name}`} description="برچسب‌ها برای ارتباط دادن مطالب مرتبط در بخش‌های مختلف">
+  <header class="container page-head">
+    <p class="kicker" dir="ltr">Tags</p>
+    <h1>برچسب‌ها</h1>
+    <p class="intro">برای ارتباط دادن مطالب مرتبط در بخش‌های مختلف سایت:</p>
+  </header>
+
+  <section class="container tag-grid">
+    {
+      tagStats.map((t) => (
+        <a class="tag-card" href={`/tags/${t.slug}`}>
+          <div class="tag-top">
+            <h2 dir="ltr">{t.label}</h2>
+            <span class="tag-fa">{t.fa}</span>
+          </div>
+          <p class="tag-count">{toFa(t.count)} مطلب مرتبط</p>
+          <span class="tag-more">مشاهدهٔ مطالب ←</span>
+        </a>
+      ))
+    }
+  </section>
+</Base>
+
+<style>
+  .page-head {
+    padding-block: clamp(2rem, 5vh, 3rem) 1.5rem;
+    border-block-end: 1px solid var(--line);
+  }
+
+  .page-head h1 {
+    font-size: clamp(1.8rem, 1.4rem + 1.8vw, 2.5rem);
+    margin-block: 0.3rem 0.65rem;
+  }
+
+  .intro {
+    color: var(--ink-soft);
+    max-inline-size: 42rem;
+  }
+
+  .tag-grid {
+    padding-block: 2rem 3rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+    gap: 1rem;
+  }
+
+  .tag-card {
+    display: flex;
+    flex-direction: column;
+    background: var(--wash);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 1.35rem 1.5rem;
+    text-decoration: none;
+    color: inherit;
+    transition:
+      border-color 0.2s ease,
+      transform 0.2s ease;
+  }
+
+  .tag-card:hover {
+    border-color: var(--accent);
+    transform: translateY(-2px);
+  }
+
+  .tag-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.5rem;
+  }
+
+  .tag-card h2 {
+    font-size: 1.15rem;
+    margin: 0;
+  }
+
+  .tag-fa {
+    font-size: 0.85rem;
+    color: var(--ink-soft);
+  }
+
+  .tag-count {
+    font-size: 0.86rem;
+    color: var(--ink-faint);
+    margin-block: 0.5rem 0.8rem;
+  }
+
+  .tag-more {
+    margin-block-start: auto;
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: var(--accent);
+  }
+</style>

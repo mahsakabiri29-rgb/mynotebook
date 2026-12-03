@@ -1,89 +1,215 @@
 ---
-// فهرست یادداشت‌های بخش «برای دندان‌پزشکان» + کارت پروژه‌های پژوهشی
+// صفحهٔ «برای دندانپزشکان | For Dentists» — درگاه ورود به سه زیربخش.
+// محتوای هر زیربخش در صفحهٔ خودش است، نه این‌جا:
+//   ۱. پروژه‌ها        → /professionals/projects
+//   ۲. کتابخانه مطالعاتی → /professionals/reading-room
+//   ۳. دفترچه یادگیری    → /notebook
+import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
-import SectionIndex from '../../components/SectionIndex.astro';
-import { SITE, SECTIONS } from '../../config';
+import { SITE, SECTIONS, CORE_TAGS } from '../../config';
+import { toFa } from '../../lib/format';
 
 const meta = SECTIONS.professionals;
-const projects = [SECTIONS.failsafe, SECTIONS.abrz, SECTIONS.alphabet];
 
-const projectText: Record<string, string> = {
-  failsafe: 'برنامه‌ریزی برای شکست درمان و درمان‌های ترمیم‌پذیر — مقاله‌به‌مقاله.',
-  abrz: 'ناحیهٔ مقاوم به اسید-باز در سطح چسبندگی ترمیم‌های چسبنده — مقاله‌به‌مقاله.',
-  alphabet: 'The Alphabet of Adhesive Dentistry — مسیر یادگیری فصل‌به‌فصل با تحلیل انتقادی مقاله‌ها.',
-};
+const [profPosts, notebookPosts, failsafePosts, abrzPosts, alphabetPosts] = await Promise.all([
+  getCollection('professionals', (p) => !p.data.draft),
+  getCollection('notebook', (p) => !p.data.draft),
+  getCollection('failsafe', (p) => !p.data.draft),
+  getCollection('abrz', (p) => !p.data.draft),
+  getCollection('alphabet', (p) => !p.data.draft),
+]);
+
+const doors = [
+  {
+    num: '01',
+    en: 'Projects',
+    title: 'پروژه‌ها',
+    desc: 'مطالعات موضوعی و بلندمدت',
+    href: '/professionals/projects',
+    count: [failsafePosts, abrzPosts, alphabetPosts].filter((c) => c.length > 0).length,
+    unit: 'پروژهٔ فعال',
+  },
+  {
+    num: '02',
+    en: 'Reading Room',
+    title: 'کتابخانه مطالعاتی',
+    desc: 'آرشیو مقالات و منابع علمی',
+    href: '/professionals/reading-room',
+    count: profPosts.length,
+    unit: 'مطلب',
+  },
+  {
+    num: '03',
+    en: 'Learning Journal',
+    title: 'دفترچه یادگیری',
+    desc: 'برداشت‌ها، تجربه‌ها و مشاهدات شخصی · trial & error · Questions & Ideas',
+    href: '/notebook',
+    count: notebookPosts.length,
+    unit: 'یادداشت',
+  },
+];
 ---
 
 <Base title={`${meta.title} — ${SITE.name}`} description={meta.description}>
-  <SectionIndex section="professionals">
-    <div class="project-grid" slot="lead">
-      {
-        projects.map((p) => (
-          <a class="project" href={p.href}>
-            <p class="project-kicker">{p.kicker}</p>
-            <h2>پروژهٔ {p.title}</h2>
-            <p>{projectText[p.slug]}</p>
-            <span class="project-more">ورود به پروژه ←</span>
-          </a>
-        ))
-      }
-    </div>
-  </SectionIndex>
+  <header class="container page-head">
+    <p class="kicker">For Dentists</p>
+    <h1>{meta.title}</h1>
+    <p class="intro">{meta.intro}</p>
+  </header>
+
+  <!-- سه درگاه ورود به زیربخش‌ها -->
+  <section class="container doors" aria-label="زیربخش‌ها">
+    {
+      doors.map((d, i) => (
+        <a class="door reveal" href={d.href} style={`--d:${0.08 + i * 0.1}s`}>
+          <p class="d-kicker" dir="ltr">
+            {d.num} · {d.en}
+          </p>
+          <h2>{d.title}</h2>
+          <p class="d-desc">{d.desc}</p>
+          <p class="d-meta">
+            <span>{toFa(d.count)} {d.unit}</span>
+            <span class="d-more">ورود ←</span>
+          </p>
+        </a>
+      ))
+    }
+  </section>
+
+  <!-- برچسب‌ها: پیوند مطالب مرتبط در بخش‌های مختلف -->
+  <section class="container tags-box" aria-label="برچسب‌ها">
+    <span class="tags-label">برچسب‌ها · Tags:</span>
+    {
+      CORE_TAGS.map((t) => (
+        <a class="tag-pill" href={`/tags/${t.slug}`} dir="ltr">
+          {t.label}
+        </a>
+      ))
+    }
+  </section>
 </Base>
 
 <style>
-  .project-grid {
-    margin-block-start: 2.25rem;
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
-    gap: 1rem;
+  .page-head {
+    padding-block: clamp(2rem, 5vh, 3rem) 1.5rem;
+    border-block-end: 1px solid var(--line);
   }
 
-  .project {
-    display: block;
+  .page-head h1 {
+    font-size: clamp(1.8rem, 1.4rem + 1.8vw, 2.5rem);
+    margin-block: 0.3rem 0.65rem;
+  }
+
+  .intro {
+    color: var(--ink-soft);
+    max-inline-size: 44rem;
+    line-height: 1.95;
+  }
+
+  .doors {
+    padding-block: 2.2rem 0.5rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+    gap: 1.15rem;
+  }
+
+  .door {
+    display: flex;
+    flex-direction: column;
     background: var(--accent-wash);
     border: 1px solid #c7d6ee;
     border-radius: var(--radius);
-    padding: 1.4rem 1.6rem;
+    padding: 1.6rem 1.7rem;
     text-decoration: none;
     color: inherit;
+    min-block-size: 13rem;
     transition:
       border-color 0.2s ease,
       transform 0.2s ease;
   }
 
-  .project:hover {
+  .door:hover {
     border-color: var(--accent);
     transform: translateY(-2px);
   }
 
-  .project-kicker {
-    font-size: 0.78rem;
+  .d-kicker {
+    font-size: 0.8rem;
     font-weight: 700;
     color: var(--accent);
-    margin-block: 0 0.3rem;
+    letter-spacing: 0.03em;
+    margin-block: 0 0.55rem;
   }
 
-  .project h2 {
-    font-size: 1.15rem;
-    margin-block-end: 0.4rem;
+  .door h2 {
+    font-size: 1.35rem;
+    margin-block: 0 0.45rem;
   }
 
-  .project p {
+  .d-desc {
     color: var(--ink-soft);
-    font-size: 0.9rem;
-    line-height: 1.9;
+    font-size: 0.93rem;
+    line-height: 1.85;
+    margin: 0;
   }
 
-  .project-more {
-    display: inline-block;
-    margin-block-start: 0.8rem;
+  .d-meta {
+    margin-block-start: auto;
+    padding-block-start: 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.88rem;
+    color: var(--ink-faint);
+    font-weight: 600;
+  }
+
+  .d-more {
     color: var(--accent);
-    font-weight: 700;
-    font-size: 0.9rem;
+    font-weight: 800;
+    transition: color 0.2s ease;
   }
 
-  .project:hover .project-more {
+  .door:hover .d-more {
     color: var(--accent-deep);
+  }
+
+  .tags-box {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.55rem;
+    padding-block: 1.6rem 2.5rem;
+  }
+
+  .tags-label {
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: var(--ink-soft);
+    margin-inline-end: 0.35rem;
+  }
+
+  .tag-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.3em 0.9em;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: var(--wash);
+    color: var(--ink);
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition:
+      border-color 0.2s ease,
+      background 0.2s ease,
+      color 0.2s ease;
+  }
+
+  .tag-pill:hover {
+    border-color: var(--accent);
+    background: var(--accent-wash);
+    color: var(--accent);
   }
 </style>

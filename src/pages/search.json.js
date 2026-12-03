@@ -2,6 +2,7 @@
 // و در /search.json در دسترس صفحهٔ جستجو قرار می‌گیرد.
 import { getCollection } from 'astro:content';
 import { NOTE_KINDS } from '../config';
+import { shortTitle, splitDualTitle } from '../lib/format';
 
 const colls = ['everyone', 'professionals', 'failsafe', 'abrz', 'notebook', 'alphabet'];
 
@@ -37,7 +38,9 @@ export async function GET() {
   ).flat();
 
   const items = all.map((p) => ({
-    t: p.data.title,
+    t: shortTitle(p.data.title),
+    // عنوان کامل (شامل عنوان اصلی مقاله) هم برای جستجو ایندکس می‌شود
+    full: splitDualTitle(p.data.title)?.en ?? '',
     d: p.data.description || '',
     k: label(p),
     c: p.collection,

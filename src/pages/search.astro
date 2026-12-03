@@ -115,6 +115,15 @@ import { SITE } from '../config';
       const h = document.createElement('h3');
       h.innerHTML = q ? mark(it.t, q) : esc(it.t);
 
+      // برای یادداشت‌های دوزبانی، عنوان اصلی مقاله را زیر پرسش فارسی نشان می‌دهیم
+      if (it.full) {
+        const orig = document.createElement('span');
+        orig.className = 'orig';
+        orig.setAttribute('dir', 'ltr');
+        orig.textContent = it.full;
+        h.append(orig);
+      }
+
       const p1 = document.createElement('p');
       p1.className = 'sn';
       const raw = sn ?? it.d ?? '';
@@ -153,8 +162,11 @@ import { SITE } from '../config';
         const t = norm(it.t);
         const d = norm(it.d);
         const b = norm(it.b);
+        // عنوان کامل (برای یادداشت‌های دوزبانی، عنوان اصلی انگلیسی مقاله)
+        const f = norm(it.full || '');
         let s = 0;
         if (t.includes(qn)) s += 6;
+        if (f.includes(qn)) s += 5;
         if (d.includes(qn)) s += 3;
         if (b.includes(qn)) s += 1;
         return { it, s, sn: b.includes(qn) ? snippet(it.b, rxFor(qRaw)) : undefined };
@@ -375,6 +387,22 @@ import { SITE } from '../config';
     font-size: 1.08rem;
     color: var(--ink);
     line-height: 1.7;
+  }
+
+  .res h3 .orig {
+    display: block;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--ink-soft);
+    text-align: left;
+    margin-block-start: 0.25rem;
+    padding-inline-start: 0.7rem;
+    border-inline-start: 2px solid var(--line-strong);
+  }
+
+  .res:hover h3 .orig {
+    color: var(--ink);
+    border-inline-start-color: var(--sec, var(--accent));
   }
 
   .res:hover h3 {

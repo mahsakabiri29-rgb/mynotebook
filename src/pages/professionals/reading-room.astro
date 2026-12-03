@@ -1,0 +1,63 @@
+---
+// صفحهٔ «کتابخانه مطالعاتی | Reading Room» — آرشیو مقالات و منابع علمی
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import ArticleCard from '../../components/ArticleCard.astro';
+import { SITE } from '../../config';
+import { toFa } from '../../lib/format';
+
+const posts = (await getCollection('professionals', (p) => !p.data.draft)).sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
+);
+---
+
+<Base title={`کتابخانه مطالعاتی — ${SITE.name}`} description="آرشیو مقالات و منابع علمی">
+  <header class="container page-head">
+    <p class="kicker">
+      <a href="/professionals">برای دندانپزشکان</a> · <span dir="ltr">Reading Room</span>
+    </p>
+    <h1>کتابخانه مطالعاتی</h1>
+    <p class="intro">آرشیو مقالات و منابع علمی — {toFa(posts.length)} مطلب</p>
+  </header>
+
+  <section class="container list">
+    {
+      posts.length === 0 ? (
+        <p class="empty">هنوز مطلبی در کتابخانه مطالعاتی منتشر نشده است.</p>
+      ) : (
+        posts.map((post) => <ArticleCard post={post} showKicker={false} />)
+      )
+    }
+  </section>
+</Base>
+
+<style>
+  .page-head {
+    padding-block: clamp(2rem, 5vh, 3rem) 1.5rem;
+    border-block-end: 1px solid var(--line);
+  }
+
+  .kicker a {
+    color: var(--accent);
+    text-decoration: none;
+  }
+
+  .page-head h1 {
+    font-size: clamp(1.8rem, 1.4rem + 1.8vw, 2.5rem);
+    margin-block: 0.3rem 0.5rem;
+  }
+
+  .intro {
+    color: var(--ink-soft);
+  }
+
+  .list {
+    padding-block: 1.8rem 3rem;
+    max-inline-size: 58rem;
+  }
+
+  .empty {
+    color: var(--ink-faint);
+    padding-block: 2rem;
+  }
+</style>

@@ -26,31 +26,33 @@ export const SECTIONS = {
     slug: 'everyone',
     href: '/everyone',
     title: 'برای همه',
+    enTitle: 'For Everyone',
     kicker: 'سلامت دهان، به زبان ساده',
     intro:
-      'اطلاعات علمی و قابل‌فهم دربارهٔ سلامت دهان و دندان — برای عموم مردم، نه فقط بیماران یک مطب. مبتنی بر شواهد، بدون اغراق.',
+      'مطالب مرتبط با سلامت دهان و دندان، مراقبت‌های روزمره و آشنایی با درمان‌های دندانپزشکی.',
     description:
-      'راهنماهای علمی و ساده دربارهٔ سلامت دهان و دندان، نوشته‌شده برای عموم مردم.',
+      'مطالب مرتبط با سلامت دهان و دندان، مراقبت‌های روزمره و آشنایی با درمان‌های دندانپزشکی.',
   },
   professionals: {
     slug: 'professionals',
     href: '/professionals',
-    title: 'برای دندان‌پزشکان',
-    kicker: 'یادداشت‌های حرفه‌ای',
+    title: 'برای دندانپزشکان',
+    enTitle: 'For Dentists',
+    kicker: 'پروژه‌ها · کتابخانه مطالعاتی · دفترچه یادگیری',
     intro:
-      'مقالات علمی، مرور ادبیات پژوهشی و یادداشت‌های شخصی از تجربه‌های بالینی و دنیای دندان‌پزشکی.',
+      'یادداشت‌ها، مطالعات، منابع علمی و تجربه‌های بالینی در مسیر یادگیری و توسعه حرفه‌ای.',
     description:
-      'مقالات تخصصی، مرور ادبیات و یادداشت‌های حرفه‌ای از دنیای دندان‌پزشکی، نوشته‌شده برای همکاران.',
+      'یادداشت‌ها، مطالعات، منابع علمی و تجربه‌های بالینی در مسیر یادگیری و توسعه حرفه‌ای.',
   },
   failsafe: {
     slug: 'failsafe',
     href: '/professionals/failsafe',
-    title: 'Failuresafe',
+    title: 'Failure Safe Dentistry',
     kicker: 'پروژهٔ پژوهشی: برنامه‌ریزی برای شکست درمان',
     intro:
       'ایدهٔ مرکزی: هیچ درمانی مادام‌العمر نیست. پس باید درمان را طوری طراحی کنیم که اگر شکست خورد، هنوز بتوان دندان را نگه داشت — تعمیر به‌جای تعویض، حفظ ساختار دندان به‌جای تراش بیشتر. این پروژه با مطالعهٔ ادبیات، مقاله‌به‌مقاله ساخته می‌شود؛ شواهد از برداشت شخصی جداست.',
     description:
-      'پروژهٔ پژوهشی Failuresafe: برنامه‌ریزی برای شکست درمان و درمان‌های ترمیم‌پذیر، مقاله‌به‌مقاله.',
+      'پروژهٔ پژوهشی Failure Safe Dentistry: برنامه‌ریزی برای شکست درمان و درمان‌های ترمیم‌پذیر، مقاله‌به‌مقاله.',
   },
   abrz: {
     slug: 'abrz',
@@ -65,16 +67,26 @@ export const SECTIONS = {
   alphabet: {
     slug: 'alphabet',
     href: '/alphabet',
-    title: 'الفبای ادهزیو',
+    title: 'Alphabet of Adhesive Dentistry',
     kicker: 'پروژهٔ آموزشی: The Alphabet of Adhesive Dentistry',
     intro:
-      'مسیر یادگیری مستمر در Adhesive Dentistry: مطالعهٔ مقاله‌های معتبر، تحلیل انتقادی شواهد و پیونددانن آن‌ها با تصمیم‌های بالینی — فصل‌به‌فصل.',
+      'مسیر یادگیری مستمر در Adhesive Dentistry: مطالعهٔ مقاله‌های معتبر، تحلیل انتقادی شواهد و پیوند دادن آن‌ها با تصمیم‌های بالینی — فصل‌به‌فصل.',
     description:
-      'پروژهٔ آموزشی الفبای ادهزیو دنتیستری: مسیر یادگیری فصل‌به‌فصل در Adhesive Dentistry.',
+      'پروژهٔ آموزشی Alphabet of Adhesive Dentistry: مسیر یادگیری فصل‌به‌فصل در Adhesive Dentistry.',
   },
 } as const;
 
 export type SectionKey = keyof typeof SECTIONS;
+
+// ── برچسب‌های اصلی برای پیوند مطالب مرتبط در بخش‌های مختلف ──
+export const CORE_TAGS = [
+  { slug: 'restorative', label: 'Restorative', fa: 'ترمیمی' },
+  { slug: 'adhesive', label: 'Adhesive', fa: 'ادهزیو' },
+  { slug: 'endodontics', label: 'Endodontics', fa: 'درمان ریشه' },
+  { slug: 'implant', label: 'Implant', fa: 'ایمپلنت' },
+  { slug: 'prosthodontics', label: 'Prosthodontics', fa: 'پروتز' },
+  { slug: 'periodontology', label: 'Periodontology', fa: 'پریودنتولوژی' },
+] as const;
 
 // ── انواع یادداشت در «دفترچهٔ یادگیری» ──
 export const NOTE_KINDS = {

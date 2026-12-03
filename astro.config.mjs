@@ -1,4 +1,6 @@
 // @ts-check
+import fs from 'node:fs';
+import path from 'node:path';
 import { defineConfig } from 'astro/config';
 import remarkDirective from 'remark-directive';
 import remarkBlocks from './src/lib/remark-blocks.mjs';
@@ -9,5 +11,12 @@ export default defineConfig({
   site: 'http://localhost:4321',
   markdown: {
     remarkPlugins: [remarkDirective, remarkBlocks],
+  },
+  vite: {
+    server: {
+      fs: {
+        allow: [path.resolve('.'), fs.realpathSync('.')],
+      },
+    },
   },
 });

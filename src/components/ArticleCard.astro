@@ -2,7 +2,7 @@
 // کارت یادداشت در فهرست‌ها: نشان بخش/نوع، عنوان، خلاصه، تاریخ و زمان مطالعه
 import type { CollectionEntry } from 'astro:content';
 import { SECTIONS, NOTE_KINDS, type SectionKey, type NoteKind } from '../config';
-import { faDate, readingMinutes, toFa } from '../lib/format';
+import { faDate, readingMinutes, toFa, splitDualTitle } from '../lib/format';
 
 interface Props {
   post: CollectionEntry<'everyone' | 'professionals' | 'failsafe' | 'abrz' | 'notebook'>;
@@ -16,12 +16,14 @@ const href = isNotebook
   ? `/notebook/${post.id}`
   : `${SECTIONS[post.collection as SectionKey].href}/${post.id}`;
 
-
 const kickerLabel = isNotebook
   ? NOTE_KINDS[post.data.kind as NoteKind]
   : SECTIONS[post.collection as SectionKey].title;
 
 const minutes = readingMinutes(post.body ?? '');
+
+// عنوان‌های «عنوان اصلی مقاله — پرسش فارسی» به‌صورت دوخطی نمایش داده می‌شوند
+const titleParts = splitDualTitle(post.data.title);
 ---
 
 <article class="entry">
@@ -33,7 +35,20 @@ const minutes = readingMinutes(post.body ?? '');
     )
   }
   <h3 class="title">
-    <a href={href}>{post.data.title}</a>
+    <a href={href}>
+      {
+        titleParts ? (
+          <>
+            <span class="t-question">{titleParts.fa}</span>
+            <span class="t-original" dir="ltr" lang="en">
+              {titleParts.en}
+            </span>
+          </>
+        ) : (
+          post.data.title
+        )
+      }
+    </a>
   </h3>
   {post.data.description && <p class="dek">{post.data.description}</p>}
   <p class="meta">
@@ -67,6 +82,32 @@ const minutes = readingMinutes(post.body ?? '');
 
   .title a:hover {
     color: var(--accent);
+  }
+
+  /* عنوان دوخطی در کارت: پرسش فارسی تیترِ اصلی، عنوان انگلیسی زیرنویس کوچک */
+  .title a:has(.t-original) {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .t-question {
+    font-size: 1.12rem;
+    font-weight: 800;
+    line-height: 1.7;
+    color: inherit;
+  }
+
+  .t-original {
+    font-size: 0.8rem;
+    font-weight: 500;
+    line-height: 1.65;
+    color: var(--ink-faint);
+    text-align: left;
+  }
+
+  .title a:hover .t-original {
+    color: var(--ink-soft);
   }
 
   .dek {

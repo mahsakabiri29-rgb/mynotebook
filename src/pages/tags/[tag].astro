@@ -1,0 +1,183 @@
+---
+// صفحهٔ هر برچسب — نمایش مطالب مرتبط از تمام بخش‌های سایت
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { SITE, CORE_TAGS, SECTIONS } from '../../config';
+import { faDate, toFa } from '../../lib/format';
+
+export async function getStaticPaths() {
+  return CORE_TAGS.map((t) => ({
+    params: { tag: t.slug },
+    props: { tagMeta: t },
+  }));
+}
+
+const { tagMeta } = Astro.props;
+
+const colls = ['everyone', 'professionals', 'failsafe', 'abrz', 'alphabet', 'notebook'] as const;
+const all = (
+  await Promise.all(colls.map((c) => getCollection(c, (p) => !p.data.draft)))
+).flat();
+
+const matchesCoreTag = (post: (typeof all)[number], slug: string) => {
+  const tags = (post.data.tags ?? []).map((t) => t.toLowerCase());
+  const text = `${post.data.title} ${post.data.description ?? ''} ${tags.join(' ')}`.toLowerCase();
+  if (tags.includes(slug)) return true;
+  if (slug === 'adhesive') {
+    return (
+      post.collection === 'alphabet' ||
+      post.collection === 'abrz' ||
+      text.includes('adhesive') ||
+      text.includes('ادهزیو') ||
+      text.includes('باند')
+    );
+  }
+  if (slug === 'restorative') {
+    return (
+      post.collection === 'failsafe' ||
+      text.includes('restorative') ||
+      text.includes('ترمیم') ||
+      text.includes('کامپوزیت')
+    );
+  }
+  if (slug === 'endodontics') {
+    return text.includes('endo') || text.includes('درمان ریشه') || text.includes('عصب');
+  }
+  if (slug === 'implant') {
+    return text.includes('implant') || text.includes('ایمپلنت');
+  }
+  if (slug === 'prosthodontics') {
+    return text.includes('prostho') || text.includes('پروتز') || text.includes('روکش');
+  }
+  if (slug === 'periodontology') {
+    return text.includes('perio') || text.includes('لثه') || text.includes('پریو');
+  }
+  return false;
+};
+
+const posts = all
+  .filter((p) => matchesCoreTag(p, tagMeta.slug))
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+
+const hrefOf = (p: (typeof all)[number]) =>
+  p.collection === 'notebook'
+    ? `/notebook/${p.id}`
+    : p.collection === 'alphabet'
+      ? `/alphabet/${p.id}`
+      : p.collection === 'failsafe'
+        ? `/professionals/failsafe/${p.id}`
+        : p.collection === 'abrz'
+          ? `/professionals/abrz/${p.id}`
+          : `/${p.collection}/${p.id}`;
+
+const labelOf = (p: (typeof all)[number]) => {
+  if (p.collection === 'notebook') return 'دفترچه یادگیری';
+  if (p.collection === 'failsafe') return 'Failure Safe Dentistry';
+  if (p.collection === 'abrz') return 'ABRZ';
+  if (p.collection === 'alphabet') return 'Alphabet of Adhesive Dentistry';
+  return SECTIONS[p.collection as 'everyone' | 'professionals'].title;
+};
+---
+
+<Base title={`${tagMeta.label} (${tagMeta.fa}) — ${SITE.name}`}>
+  <header class="container page-head">
+    <p class="kicker">
+      <a href="/tags">همهٔ برچسب‌ها</a> · <span dir="ltr">{tagMeta.label}</span>
+    </p>
+    <h1>
+      <span dir="ltr">{tagMeta.label}</span> — {tagMeta.fa}
+    </h1>
+    <p class="intro">{toFa(posts.length)} مطلب مرتبط در بخش‌های مختلف سایت</p>
+  </header>
+
+  <section class="container list">
+    {
+      posts.length === 0 ? (
+        <p class="empty">هنوز مطلبی با این برچسب ثبت نشده است.</p>
+      ) : (
+        posts.map((p) => (
+          <a class="item" href={hrefOf(p)}>
+            <div class="item-meta">
+              <span class="item-sec">{labelOf(p)}</span>
+              <time datetime={p.data.pubDate.toISOString()}>{faDate(p.data.pubDate)}</time>
+            </div>
+            <h2>{p.data.title}</h2>
+            {p.data.description && <p>{p.data.description}</p>}
+          </a>
+        ))
+      )
+    }
+  </section>
+</Base>
+
+<style>
+  .page-head {
+    padding-block: clamp(2rem, 5vh, 3rem) 1.5rem;
+    border-block-end: 1px solid var(--line);
+  }
+
+  .kicker a {
+    color: var(--accent);
+    text-decoration: none;
+  }
+
+  .page-head h1 {
+    font-size: clamp(1.7rem, 1.3rem + 1.6vw, 2.3rem);
+    margin-block: 0.35rem 0.5rem;
+  }
+
+  .intro {
+    color: var(--ink-soft);
+  }
+
+  .list {
+    padding-block: 1.8rem 3rem;
+    display: grid;
+    gap: 1rem;
+  }
+
+  .item {
+    display: block;
+    padding: 1.25rem 1.5rem;
+    background: var(--wash);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    text-decoration: none;
+    color: inherit;
+    transition: border-color 0.2s ease;
+  }
+
+  .item:hover {
+    border-color: var(--accent);
+  }
+
+  .item-meta {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    font-size: 0.8rem;
+    color: var(--ink-faint);
+    margin-block-end: 0.4rem;
+  }
+
+  .item-sec {
+    color: var(--accent);
+    font-weight: 700;
+  }
+
+  .item h2 {
+    font-size: 1.1rem;
+    margin-block: 0 0.35rem;
+  }
+
+  .item p {
+    color: var(--ink-soft);
+    font-size: 0.9rem;
+    margin: 0;
+  }
+
+  .empty {
+    color: var(--ink-faint);
+    font-size: 0.96rem;
+  }
+</style>
