@@ -62,6 +62,15 @@ tags:
 
 مسواک زدن بعد از غذا کار درستی است؛ فقط بعد از خوراکی‌های ترش و اسیدی (یا ریفلاکس و استفراغ)، اول دهان را با آب بشویید، نیم‌ساعت صبر کنید و بعد با مسواک نرم و خمیردندان فلورایددار مسواک بزنید.
 
+## ویدیوی کوتاه دربارهٔ این موضوع
+
+<div class="concept-grid" aria-label="ویدیوی آموزشی در اینستاگرام">
+  <div class="concept">
+    <p class="en">ویدیوی اینستاگرام · دکتر مهسا کبیری</p>
+    <p>توضیح کوتاه و کاربردی همین موضوع را می‌توانید در این ریلز اینستاگرام ببینید: <a href="https://www.instagram.com/reel/DgK5feEoP04/" target="_blank" rel="noopener noreferrer">مشاهدهٔ ویدیو در اینستاگرام ←</a></p>
+  </div>
+</div>
+
 ## منابع علمی
 
 - American Dental Association (ADA) — *Dental Erosion*: [ada.org](https://www.ada.org/resources/ada-library/oral-health-topics/dental-erosion)
