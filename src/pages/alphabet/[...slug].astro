@@ -2,6 +2,7 @@
 // صفحهٔ اختصاصی هر فصل پروژهٔ «الفبای ادهزیو دنتیستری» — طراحی مجله‌ای با پالت پروژه
 import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
+import Comments from '../../components/Comments.astro';
 import { SITE } from '../../config';
 import { faDate, toFa } from '../../lib/format';
 
@@ -99,6 +100,8 @@ const total = (await getCollection('alphabet', (p) => !p.data.draft)).length;
           </section>
         )
       }
+
+      <Comments slug={Astro.url.pathname} title={post.data.title} />
 
       <p class="back">
         <a href="/alphabet">بازگشت به الفبای ادهزیو دنتیستری</a>

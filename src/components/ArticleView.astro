@@ -3,6 +3,7 @@
 import { render } from 'astro:content';
 import type { CollectionEntry } from 'astro:content';
 import Base from '../layouts/Base.astro';
+import Comments from './Comments.astro';
 import { SECTIONS, NOTE_KINDS, type SectionKey, type NoteKind } from '../config';
 import { faDate, readingMinutes, toFa, splitDualTitle } from '../lib/format';
 
@@ -107,6 +108,8 @@ const titleParts = splitDualTitle(post.data.title);
         </section>
       )
     }
+
+    <Comments slug={Astro.url.pathname} title={post.data.title} />
 
     <p class="back">
       <a href={backHref}>بازگشت به {backLabel}</a>

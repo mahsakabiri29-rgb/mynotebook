@@ -2,6 +2,7 @@
 // پاورقی سایت: نویسنده + هویت دفترچه + یادداشت حقوقی آموزشی
 import { SITE } from '../config';
 import { faYear } from '../lib/format';
+import VisitCounter from './VisitCounter.astro';
 ---
 
 <footer class="site-footer">
@@ -10,6 +11,7 @@ import { faYear } from '../lib/format';
       <p class="name">{SITE.author.name}</p>
       <p class="role">{SITE.author.title}</p>
       <p class="tagline">{SITE.tagline}</p>
+      <VisitCounter />
     </div>
     <div class="colophon">
       <p class="note">
