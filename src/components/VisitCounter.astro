@@ -1,0 +1,83 @@
+---
+// شمارندهٔ بازدید سایت و صفحه — متصل به /api/visits روی سرور
+---
+
+<div class="visit-stats" id="visit-stats" aria-live="polite" hidden>
+  <span class="v-item">
+    <span class="v-dot" aria-hidden="true"></span>
+    بازدید کل سایت: <strong id="v-total">—</strong>
+  </span>
+  <span class="v-sep" aria-hidden="true">·</span>
+  <span class="v-item">
+    بازدید این صفحه: <strong id="v-page">—</strong>
+  </span>
+</div>
+
+<script>
+  const box = document.getElementById('visit-stats');
+  const elTotal = document.getElementById('v-total');
+  const elPage = document.getElementById('v-page');
+  const toFa = (n: number) =>
+    Number(n).toLocaleString('fa-IR');
+
+  if (box && elTotal && elPage) {
+    const path = window.location.pathname || '/';
+    fetch('/api/visits', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ path }),
+    })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data) => {
+        if (!data || typeof data.total !== 'number') return;
+        elTotal.textContent = toFa(data.total);
+        elPage.textContent = toFa(data.page ?? 1);
+        box.hidden = false;
+      })
+      .catch(() => {
+        // در حالت لوکال یا آفلاین بی‌صدا مخفی می‌ماند
+      });
+  }
+</script>
+
+<style>
+  .visit-stats {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem 0.65rem;
+    margin-block-start: 0.9rem;
+    padding: 0.35rem 0.85rem;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: var(--wash);
+    font-size: 0.82rem;
+    color: var(--ink-soft);
+  }
+
+  .visit-stats[hidden] {
+    display: none;
+  }
+
+  .v-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+  }
+
+  .v-dot {
+    inline-size: 0.45rem;
+    block-size: 0.45rem;
+    border-radius: 999px;
+    background: var(--sec-everyone, #0f766e);
+  }
+
+  .visit-stats strong {
+    color: var(--ink);
+    font-weight: 700;
+  }
+
+  .v-sep {
+    color: var(--line-strong);
+  }
+</style>
