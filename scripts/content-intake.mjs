@@ -2,6 +2,7 @@
 // a local review report/manifest only. It never edits site content or source files.
 import { createHash } from 'node:crypto';
 import { mkdir, readFile, readdir, stat, writeFile, rename } from 'node:fs/promises';
+import { execFileSync } from 'node:child_process';
 import { prepareReview } from './content-review.mjs';
 import path from 'node:path';
 import AdmZip from 'adm-zip';
@@ -31,7 +32,7 @@ const collectionInfo = {
 };
 
 const supported = new Set([
-  '.pdf', '.docx', '.md', '.mdx', '.txt',
+  '.pdf', '.doc', '.docx', '.md', '.mdx', '.txt',
   '.png', '.jpg', '.jpeg', '.webp', '.gif', '.bmp', '.tif', '.tiff', '.avif', '.heic',
 ]);
 const imageExts = new Set(['.png', '.jpg', '.jpeg', '.webp', '.gif', '.bmp', '.tif', '.tiff', '.avif', '.heic']);
@@ -85,7 +86,8 @@ function extractDocx(buffer) {
 }
 
 async function extractPdf(buffer) {
-  const doc = await pdfjs.getDocument({ data: new Uint8Array(buffer), useSystemFonts: true }).promise;
+  const task = pdfjs.getDocument({ data: new Uint8Array(buffer), useSystemFonts: true });
+  const doc = await task.promise;
   const pages = [];
   for (let pageNumber = 1; pageNumber <= doc.numPages; pageNumber++) {
     const page = await doc.getPage(pageNumber);
@@ -93,7 +95,9 @@ async function extractPdf(buffer) {
     pages.push(content.items.map((item) => ('str' in item ? item.str : '')).join(' '));
   }
   const metadata = await doc.getMetadata().catch(() => null);
-  return { text: pages.join('\n'), pageCount: doc.numPages, metadataTitle: metadata?.info?.Title || '' };
+  const result = { text: pages.join('\n'), pageCount: doc.numPages, metadataTitle: metadata?.info?.Title || '' };
+  await task.destroy();
+  return result;
 }
 
 function frontMatterTitle(text) {
@@ -175,6 +179,7 @@ for (const item of existingFiles) {
 if (!(await stat(INBOX)).isDirectory()) throw new Error('مسیر ورودی پوشه نیست.');
 const inputs = (await walk(INBOX)).sort((a,b) => a.relativePath.localeCompare(b.relativePath));
 const currentHashes = new Map();
+const bodies = new Map();
 const candidates = [];
 const errors = [];
 
@@ -187,11 +192,12 @@ for (const input of inputs) {
     const digest = sha256(buffer);
     const absolute = input.fullPath;
     const previous = state.files[absolute];
-    if (previous?.sha256 === digest && previous.status !== 'awaiting-human-review') {
+    if (previous?.sha256 === digest && previous.status === 'review') {
       currentHashes.set(absolute, digest);
+      if (previous.bodyHash) bodies.set(previous.bodyHash,absolute);
       continue;
     }
-    const kind = imageExts.has(extension) ? 'image' : extension === '.pdf' ? 'pdf' : extension === '.docx' ? 'docx' : 'text';
+    const kind = imageExts.has(extension) ? 'image' : extension === '.pdf' ? 'pdf' : extension === '.docx' ? 'docx' : extension === '.doc' ? 'legacy-word' : 'text';
     let text = '';
     let title = fromFilename(input.fullPath);
     let pageCount = null;
@@ -206,6 +212,9 @@ for (const input of inputs) {
     } else if (kind === 'docx') {
       text = extractDocx(buffer);
       title = text.split(/\r?\n/).find((line) => line.trim())?.trim() || title;
+    } else if (kind === 'legacy-word') {
+      try { text = execFileSync('antiword',['-m','UTF-8.txt',absolute],{encoding:'utf8',timeout:30000,windowsHide:true}); }
+      catch { text = ''; } // Kept in review for Word conversion when the converter is unavailable.
     } else if (kind === 'pdf') {
       const result = await extractPdf(buffer);
       text = result.text;
@@ -215,7 +224,9 @@ for (const input of inputs) {
 
     const route = classify(input.relativePath, text || input.relativePath);
     const duplicatePath = findExactDuplicate(text, existingContent);
-    const priorHashPath = [...currentHashes.entries()].find(([, hash]) => hash === digest)?.[0] || '';
+    const bodyHash = text.trim() ? sha256(normalize(text)) : '';
+    const priorHashPath = [...currentHashes.entries()].find(([, hash]) => hash === digest)?.[0] || bodies.get(bodyHash) || '';
+    if (bodyHash && !priorHashPath) bodies.set(bodyHash,absolute);
     currentHashes.set(absolute, digest);
     const change = !previous ? 'new' : previous.sha256 === digest ? 'unchanged' : 'changed';
     const flags = privacyFlags(text, extension);
@@ -247,8 +258,8 @@ for (const input of inputs) {
       root: AUTOMATION_DIR, record, text, buffer, sourcePath: absolute,
     });
     record.review = review;
-    candidates.push(record);
-    state.files[absolute] = { sha256: digest, review, status: review ? 'review' : 'duplicate' };
+    if (change !== 'unchanged' || previous?.review !== review) candidates.push(record);
+    state.files[absolute] = { sha256: digest, bodyHash, review, status: review ? 'review' : 'duplicate' };
   } catch (error) {
     errors.push({ source: input.relativePath, error: error.message });
   }
