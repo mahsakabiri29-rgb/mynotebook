@@ -4,7 +4,7 @@ import { getCollection } from 'astro:content';
 import { NOTE_KINDS } from '../config';
 import { shortTitle, splitDualTitle } from '../lib/format';
 
-const colls = ['everyone', 'professionals', 'failsafe', 'abrz', 'notebook', 'alphabet'];
+const colls = ['everyone', 'professionals', 'failsafe', 'abrz', 'notebook', 'alphabet', 'services'];
 
 function label(p) {
   if (p.collection === 'notebook') return NOTE_KINDS[p.data.kind] ?? 'دفترچهٔ یادگیری';
@@ -12,6 +12,7 @@ function label(p) {
   if (p.collection === 'abrz') return 'ABRZ';
   if (p.collection === 'alphabet') return 'الفبای ادهزیو';
   if (p.collection === 'everyone') return 'برای همه';
+  if (p.collection === 'services') return 'خدمات مطب';
   return 'برای دندان‌پزشکان';
 }
 
@@ -45,7 +46,8 @@ export async function GET() {
     k: label(p),
     c: p.collection,
     u: urlOf(p),
-    dt: p.data.pubDate.toISOString().slice(0, 10),
+    // services تاریخ انتشار ندارد؛ از تاریخ بازنگری استفاده می‌شود
+    dt: (p.data.pubDate ?? p.data.updated ?? new Date()).toISOString().slice(0, 10),
     b: clean(p.body).slice(0, 4000),
   }));
 
