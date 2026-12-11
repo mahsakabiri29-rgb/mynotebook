@@ -60,9 +60,10 @@ const { serviceTitle } = Astro.props;
   const form = document.getElementById('book-form') as HTMLFormElement | null;
   const btn = document.getElementById('book-submit') as HTMLButtonElement | null;
   const status = document.getElementById('book-status');
-  const serviceTitle = document.currentScript?.dataset.service || '';
 
   if (form && btn && status) {
+    const phoneOk = (v: string) => /^(\+98|0|0098)?9\d{9}$/.test(v.replace(/[\s-]/g, ''));
+
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
       const fd = new FormData(form);
@@ -70,8 +71,22 @@ const { serviceTitle } = Astro.props;
       const phone = String(fd.get('phone') || '').trim();
       const website = String(fd.get('website') || '').trim();
 
-      if (!name || !phone) {
-        status.textContent = 'لطفاً نام و شماره تماس را کامل بنویسید.';
+      if (!name) {
+        status.textContent = 'لطفاً نام و نام خانوادگی را بنویسید.';
+        status.dataset.state = 'err';
+        return;
+      }
+      if (!phoneOk(phone)) {
+        status.textContent = 'شماره موبایل را کامل و درست وارد کنید؛ مثلاً 09123456789';
+        status.dataset.state = 'err';
+        return;
+      }
+
+      // حجم کل عکس‌ها را پیش از ارسال بررسی می‌کنیم (مجموع ≤ ۱۰MB)
+      const files = (fd.getAll('photos') as File[]).filter((f) => f && f.size > 0);
+      const totalMB = files.reduce((s, f) => s + f.size, 0) / (1024 * 1024);
+      if (totalMB > 10) {
+        status.textContent = 'حجم عکس‌ها زیاد است؛ لطفاً هر عکس زیر ۵ مگابایت و در کل زیر ۱۰ مگابایت باشد.';
         status.dataset.state = 'err';
         return;
       }
@@ -90,10 +105,10 @@ const { serviceTitle } = Astro.props;
           throw new Error(data.error || 'خطا در ارسال');
         }
         form.reset();
-        status.textContent = 'درخواست شما ثبت شد؛ مطب برای تعیین ساعت با شما تماس می‌گیرد.';
+        status.textContent = 'درخواست شما ثبت شد؛ مطب برای تعیین ساعت با شما تماس می‌گیرد. اگر فوری است، همین حالا می‌توانید تلفن بزنید.';
         status.dataset.state = 'ok';
       } catch {
-        status.textContent = 'ارسال الان ممکن نیست؛ لطفاً کمی بعد دوباره تلاش کنید یا تلفن بزنید.';
+        status.textContent = 'ارسال الان ممکن نیست؛ لطفاً کمی بعد دوباره تلاش کنید یا با تلفن مطب تماس بگیرید.';
         status.dataset.state = 'err';
       } finally {
         btn.disabled = false;

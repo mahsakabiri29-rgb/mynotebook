@@ -194,12 +194,16 @@ const server = http.createServer(async (req, res) => {
         return sendJson(res, 200, { ok: true }); // honeypot
       }
 
-      const name = (fields.name || '').trim();
-      const phone = (fields.phone || '').trim();
+      const name = (fields.name || '').trim().slice(0, 80);
+      const phone = (fields.phone || '').trim().slice(0, 20);
       const problem = (fields.problem || '').trim() || '—';
 
       if (!name || !phone) {
         return sendJson(res, 400, { error: 'نام و شماره تماس الزامی است.' });
+      }
+      // اعتبارسنجی سمت سرور شمارهٔ ایرانی (09xxxxxxxxx یا +989…)
+      if (!/^(\+98|0|0098)?9\d{9}$/.test(phone.replace(/[\s-]/g, ''))) {
+        return sendJson(res, 400, { error: 'شماره تماس معتبر نیست.' });
       }
 
       if (mailer && ADMIN_EMAIL) {
