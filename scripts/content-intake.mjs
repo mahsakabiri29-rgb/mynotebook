@@ -1,18 +1,19 @@
 // Safe content intake scanner. It reads inbox files and site content, then writes
 // a local review report/manifest only. It never edits site content or source files.
 import { createHash } from 'node:crypto';
-import { mkdir, readFile, readdir, stat, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, readdir, stat, writeFile, rename } from 'node:fs/promises';
+import { prepareReview } from './content-review.mjs';
 import path from 'node:path';
 import AdmZip from 'adm-zip';
 import * as pdfjs from 'pdfjs-dist/legacy/build/pdf.mjs';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 const INBOX = path.resolve(process.env.DENTOTALK_CONTENT_INBOX || path.join(ROOT, 'inbox'));
-const AUTOMATION_DIR = path.join(ROOT, '.automation');
+const AUTOMATION_DIR = path.join(ROOT, '.automation', ...(process.argv.includes('--fixture') ? ['trial'] : []));
 const REPORT_DIR = path.join(AUTOMATION_DIR, 'reports');
 const STATE_PATH = path.join(AUTOMATION_DIR, 'content-intake-state.json');
 const REPORT_PATH = path.join(REPORT_DIR, 'latest-report.md');
-const STATE_VERSION = 1;
+const STATE_VERSION = 2;
 
 if (!process.argv.includes('--dry-run')) {
   console.error('This scanner is dry-run only. Run: npm run content:dry-run');
@@ -36,7 +37,7 @@ const imageExts = new Set(['.png', '.jpg', '.jpeg', '.webp', '.gif', '.bmp', '.t
 
 const readJson = async (file, fallback) => {
   try { return JSON.parse(await readFile(file, 'utf8')); }
-  catch { return fallback; }
+  catch (error) { if (error.code === 'ENOENT') return fallback; throw error; }
 };
 
 async function walk(dir, base = dir) {
@@ -48,7 +49,7 @@ async function walk(dir, base = dir) {
   }
   const found = [];
   for (const entry of entries) {
-    if (entry.name.startsWith('.') || entry.name === '_processed' || entry.name === 'node_modules') continue;
+    if (entry.name.startsWith('.') || entry.name.startsWith('~$') || entry.name === '_processed' || entry.name === 'node_modules') continue;
     const fullPath = path.join(dir, entry.name);
     if (entry.isDirectory()) found.push(...await walk(fullPath, base));
     else if (entry.isFile() && supported.has(path.extname(entry.name).toLowerCase())) {
@@ -111,6 +112,10 @@ function fromFilename(filename) {
 }
 
 function classify(relativePath, text) {
+  const folder = relativePath.split('/')[0].toLowerCase();
+  if (['alphabet', 'failsafe', 'abrz'].includes(folder)) {
+    return { collection: folder, confidence: 'بالا', reason: 'پوشهٔ پروژه را نویسنده مشخص کرده است.' };
+  }
   const pathKey = normalize(relativePath);
   const content = normalize(text.slice(0, 100_000));
   const corpus = `${pathKey} ${content}`;
@@ -148,7 +153,7 @@ function privacyFlags(text, extension) {
 
 function findExactDuplicate(text, existing) {
   const normalized = normalize(text);
-  if (normalized.length < 80) return '';
+  if (!normalized) return '';
   for (const item of existing) {
     if (normalized === item.normalized) return item.path;
   }
@@ -166,7 +171,8 @@ for (const item of existingFiles) {
   existingContent.push({ path: path.relative(ROOT, item.fullPath).replaceAll('\\', '/'), normalized: normalize(body), title: frontMatterTitle(content) });
 }
 
-const inputs = await walk(INBOX);
+if (!(await stat(INBOX)).isDirectory()) throw new Error('مسیر ورودی پوشه نیست.');
+const inputs = (await walk(INBOX)).sort((a,b) => a.relativePath.localeCompare(b.relativePath));
 const currentHashes = new Map();
 const candidates = [];
 const errors = [];
@@ -180,6 +186,10 @@ for (const input of inputs) {
     const digest = sha256(buffer);
     const absolute = input.fullPath;
     const previous = state.files[absolute];
+    if (previous?.sha256 === digest && previous.status !== 'awaiting-human-review') {
+      currentHashes.set(absolute, digest);
+      continue;
+    }
     const kind = imageExts.has(extension) ? 'image' : extension === '.pdf' ? 'pdf' : extension === '.docx' ? 'docx' : 'text';
     let text = '';
     let title = fromFilename(input.fullPath);
@@ -232,8 +242,12 @@ for (const input of inputs) {
       flags,
       approvalRequired: true,
     };
-    if (change !== 'unchanged') candidates.push(record);
-    state.files[absolute] = { sha256: digest, sizeBytes: fileStat.size, mtimeMs: fileStat.mtimeMs, lastSeen: new Date().toISOString(), status: 'awaiting-human-review' };
+    const review = duplicatePath || priorHashPath ? null : await prepareReview({
+      root: AUTOMATION_DIR, record, text, buffer, sourcePath: absolute,
+    });
+    record.review = review;
+    candidates.push(record);
+    state.files[absolute] = { sha256: digest, review, status: review ? 'review' : 'duplicate' };
   } catch (error) {
     errors.push({ source: input.relativePath, error: error.message });
   }
@@ -243,7 +257,7 @@ const now = new Date().toISOString();
 state.version = STATE_VERSION;
 state.lastScan = now;
 await mkdir(REPORT_DIR, { recursive: true });
-await writeFile(STATE_PATH, JSON.stringify(state, null, 2), 'utf8');
+const pending = Object.values(state.files).filter(f => f.review);
 
 const lines = [
   '# گزارش آزمایشی دریافت محتوا — DentoTalk',
@@ -266,8 +280,13 @@ for (const item of candidates) {
 if (errors.length) {
   lines.push('## خطاها', '', ...errors.map((item) => `- \`${item.source}\`: ${item.error}`), '');
 }
+lines.push('## پرونده‌های بازبینی محلی', '', ...[...new Set(pending.map(f => f.review))].map(p => '- ' + p), '');
 lines.push('## نگاشت سایت', '', '- «برای همه» → `everyone`', '- پروژه‌های مطالعاتی → `alphabet`، `failsafe` یا `abrz` بر اساس نام/محتوا', '- مطالعات متفرقه → `professionals`', '- دفترچهٔ یادگیری → `notebook`', '', 'فایل‌های تصویر فقط شناسایی می‌شوند؛ OCR، بررسی مجوز و تشخیص اطلاعات بیمار خودکار نیست.', '');
 await writeFile(REPORT_PATH, lines.join('\n'), 'utf8');
+const temporaryState = STATE_PATH + '.' + process.pid;
+await writeFile(temporaryState, JSON.stringify(state, null, 2), 'utf8');
+await rename(temporaryState, STATE_PATH);
+if (errors.length) process.exitCode = 1;
 
 console.log(lines.join('\n'));
 console.log(`گزارش ذخیره شد: ${path.relative(ROOT, REPORT_PATH)}`);

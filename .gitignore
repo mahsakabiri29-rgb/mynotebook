@@ -28,4 +28,5 @@ dist-html/
 .autosync.lock
 /data/
 .automation/
+/inbox/
 .autosync-log.txt

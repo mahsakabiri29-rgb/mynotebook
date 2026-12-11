@@ -9,6 +9,9 @@
     "api": "node server/api-server.mjs",
     "inbox": "node scripts/watch-inbox.mjs",
     "content:dry-run": "node scripts/content-intake.mjs --dry-run",
+    "content:preview": "node scripts/content-release.mjs",
+    "content:check": "node scripts/content-quality.mjs",
+    "test": "node --test scripts/content-intake.test.mjs",
     "build": "astro build",
     "preview": "astro preview"
   },
@@ -28,6 +31,7 @@
     "sharp@0.34.5": true
   },
   "devDependencies": {
+    "parse5": "8.1.0",
     "@napi-rs/canvas": "^1.1.1",
     "pdf-parse": "^2.4.5",
     "pdfjs-dist": "^6.5.438"
