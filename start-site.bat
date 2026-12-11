@@ -3,17 +3,15 @@ chcp 65001 >nul
 title Dafterche Elmi - Local Site
 
 echo.
-echo  === شروع سایت و ناظر کشویی ===
+echo  === شروع سایت و API ===
 echo  سایت:      http://localhost:4321
-echo  کشویی:     فایل را در پوشهٔ inbox بیندازید
-echo  توقف:      هر دو پنجره را ببندید (یا Ctrl+C)
+echo  اسکن امن محتوا: npm run content:dry-run
+echo  توقف:      پنجرهٔ سایت را ببندید (یا Ctrl+C)
 echo.
 
 cd /d "%~dp0"
 
-start "Site (localhost:4321)" cmd /k "npm run dev"
-timeout /t 2 >nul
-start "Inbox Watcher" cmd /k "npm run inbox"
+start "DentoTalk (site + API)" cmd /k "npm run dev"
 
-echo  دو پنجره باز شد. این پنجره را می‌توانید ببندید.
+echo  سایت و API در یک پنجره باز شدند. فایل‌های ورودی جابه‌جا یا منتشر نمی‌شوند.
 timeout /t 3 >nul
