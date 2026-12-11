@@ -83,4 +83,17 @@ export const collections = {
       draft: z.boolean().default(false),
     }),
   }),
+  // «خدمات مطب» → src/content/services/
+  // هر خدمت یک صفحهٔ مستقل: معرفی، موارد کاربرد، مراحل، محدودیت‌ها، پرسش‌ها
+  services: defineCollection({
+    loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/services' }),
+    schema: z.object({
+      title: z.string(),
+      description: z.string().default(''),
+      order: z.number().default(99),
+      updated: z.coerce.date().optional(),
+      tags: z.array(z.string()).default([]),
+      draft: z.boolean().default(false),
+    }),
+  }),
 };
