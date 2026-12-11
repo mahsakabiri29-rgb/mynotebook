@@ -102,7 +102,10 @@ const { serviceTitle } = Astro.props;
         });
         const data = await res.json().catch(() => ({}));
         if (!res.ok) {
-          throw new Error(data.error || 'خطا در ارسال');
+          const message = res.status >= 500
+            ? 'سامانهٔ ارسال درخواست موقتاً مشکل دارد؛ لطفاً با تلفن مطب تماس بگیرید.'
+            : data.error || 'خطا در ارسال';
+          throw new Error(message);
         }
         form.reset();
         status.textContent = 'درخواست شما ثبت شد؛ مطب برای تعیین ساعت با شما تماس می‌گیرد. اگر فوری است، همین حالا می‌توانید تلفن بزنید.';
