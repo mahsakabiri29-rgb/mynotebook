@@ -26,4 +26,5 @@ dist-html/
 # خروجی موقت رندر صفحات PDF برای برش شکل‌ها
 .fig-pages/
 .autosync.lock
+/data/
 .autosync-log.txt

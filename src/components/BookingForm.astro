@@ -11,8 +11,8 @@ const { serviceTitle } = Astro.props;
   <div class="b-card">
     <p class="b-k">رزرو نوبت</p>
     <p class="b-title">
-      مشکلی دارید؟ {serviceTitle ? `مربوط به ${serviceTitle}` : 'خواهش می‌کنم'} —
-      این‌جا برایتان پیش‌نویس نوبت بفرستید.
+      {serviceTitle ? `برای درخواست نوبتِ ${serviceTitle}،` : 'برای درخواست نوبت،'}
+      فرم زیر را پر کنید. مطب برای هماهنگی زمان با شما تماس می‌گیرد.
     </p>
     <p class="b-hint">
       توضیح کوتاهی از مشکل بنویسید و اگر عکسی از دندان دارید، پیوست کنید؛
@@ -107,8 +107,10 @@ const { serviceTitle } = Astro.props;
         form.reset();
         status.textContent = 'درخواست شما ثبت شد؛ مطب برای تعیین ساعت با شما تماس می‌گیرد. اگر فوری است، همین حالا می‌توانید تلفن بزنید.';
         status.dataset.state = 'ok';
-      } catch {
-        status.textContent = 'ارسال الان ممکن نیست؛ لطفاً کمی بعد دوباره تلاش کنید یا با تلفن مطب تماس بگیرید.';
+      } catch (error) {
+        status.textContent = error instanceof Error && error.message
+          ? error.message
+          : 'ارسال درخواست ممکن نشد؛ لطفاً با تلفن مطب تماس بگیرید.';
         status.dataset.state = 'err';
       } finally {
         btn.disabled = false;

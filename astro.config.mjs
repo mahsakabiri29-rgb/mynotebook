@@ -16,6 +16,9 @@ export default defineConfig({
   },
   vite: {
     server: {
+      proxy: {
+        '/api': 'http://127.0.0.1:3030',
+      },
       fs: {
         allow: [path.resolve('.'), fs.realpathSync('.')],
       },

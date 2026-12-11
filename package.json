@@ -4,7 +4,9 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "astro dev",
+    "dev": "node scripts/dev.mjs",
+    "astro:dev": "astro dev",
+    "api": "node server/api-server.mjs",
     "inbox": "node scripts/watch-inbox.mjs",
     "build": "astro build",
     "preview": "astro preview"

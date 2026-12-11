@@ -22,7 +22,7 @@ import crypto from 'node:crypto';
 import nodemailer from 'nodemailer';
 
 const PORT = Number(process.env.PORT || 3030);
-const DATA_FILE = process.env.DATA_FILE || '/var/lib/dentotalk/data.json';
+const DATA_FILE = process.env.DATA_FILE || path.join(process.cwd(), 'data', 'api-data.json');
 const SITE_URL = (process.env.SITE_URL || 'https://dentotalk.ir').replace(/\/$/, '');
 const ADMIN_EMAIL = process.env.ADMIN_EMAIL || '';
 const SMTP_HOST = process.env.SMTP_HOST || 'smtp.gmail.com';
@@ -206,7 +206,13 @@ const server = http.createServer(async (req, res) => {
         return sendJson(res, 400, { error: 'شماره تماس معتبر نیست.' });
       }
 
-      if (mailer && ADMIN_EMAIL) {
+      if (!mailer || !ADMIN_EMAIL) {
+        return sendJson(res, 503, {
+          error: 'ثبت اینترنتی نوبت موقتاً فعال نیست؛ لطفاً با تلفن مطب تماس بگیرید.',
+        });
+      }
+
+      try {
         await mailer.sendMail({
           from: `"Dentotalk نوبت" <${SMTP_USER}>`,
           to: ADMIN_EMAIL,
@@ -220,6 +226,11 @@ const server = http.createServer(async (req, res) => {
             <p>${attachments.length ? `${attachments.length} عکس پیوست دارد.` : 'بدون عکس.'}</p>
           </div>`,
           attachments,
+        });
+      } catch (error) {
+        console.error('Appointment email error:', error.message);
+        return sendJson(res, 502, {
+          error: 'ارسال درخواست انجام نشد؛ لطفاً با تلفن مطب تماس بگیرید.',
         });
       }
 
