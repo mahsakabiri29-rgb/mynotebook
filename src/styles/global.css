@@ -539,9 +539,10 @@ a:hover {
   direction: ltr;
   text-align: left;
   font-size: 0.95rem;
+  font-style: italic;
   line-height: 1.75;
   color: var(--ink);
-  background: linear-gradient(to top, rgba(15, 118, 110, 0.14) 0%, rgba(15, 118, 110, 0.14) 86%, transparent 86%);
+  background: linear-gradient(to top, rgba(15, 118, 110, 0.22) 0%, rgba(15, 118, 110, 0.22) 88%, transparent 88%);
   padding-block: 0.1em;
   border-start-start-radius: 3px;
 }
