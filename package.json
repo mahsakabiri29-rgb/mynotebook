@@ -8,6 +8,7 @@
     "astro:dev": "astro dev",
     "api": "node server/api-server.mjs",
     "inbox": "node scripts/watch-inbox.mjs",
+    "content:dry-run": "node scripts/content-intake.mjs --dry-run",
     "build": "astro build",
     "preview": "astro preview"
   },

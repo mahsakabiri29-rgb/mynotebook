@@ -27,4 +27,5 @@ dist-html/
 .fig-pages/
 .autosync.lock
 /data/
+.automation/
 .autosync-log.txt
