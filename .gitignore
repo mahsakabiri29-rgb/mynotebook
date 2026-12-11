@@ -22,5 +22,8 @@ dist-html/
 *.zip
 .dev-log.txt
 .launcher.lock
+
+# خروجی موقت رندر صفحات PDF برای برش شکل‌ها
+.fig-pages/
 .autosync.lock
 .autosync-log.txt

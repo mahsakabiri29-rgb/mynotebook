@@ -522,6 +522,98 @@ a:hover {
   font-size: 0.9rem;
 }
 
+/* هایلایت مقاله — جملهٔ کلیدی عیناً از متن خود مقاله + توضیح فارسی */
+.md-block-highlight {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-inline-start: 3px solid var(--sec-everyone);
+}
+
+.md-block-highlight::before {
+  content: 'هایلایت مقاله — از متن اصلی';
+  color: var(--sec-everyone);
+}
+
+/* پاراگراف اول = نقل‌قول انگلیسی؛ اثر ماژیک با ته‌رنگ در پایین خط */
+.md-block-highlight > p:first-child {
+  direction: ltr;
+  text-align: left;
+  font-size: 0.95rem;
+  line-height: 1.75;
+  color: var(--ink);
+  background: linear-gradient(to top, rgba(15, 118, 110, 0.14) 0%, rgba(15, 118, 110, 0.14) 86%, transparent 86%);
+  padding-block: 0.1em;
+  border-start-start-radius: 3px;
+}
+
+/* پاراگراف‌های بعدی = توضیح فارسی کوتاه */
+.md-block-highlight > p:first-child ~ p {
+  font-size: 0.88rem;
+  color: var(--ink-soft);
+  margin-block-start: 0.55em;
+}
+
+/* بخش جمع‌شوندهٔ «مطالعهٔ کامل» — جزئیات فقط برای خوانندهٔ کنجکاو */
+.md-block-details {
+  background: var(--wash);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 0;
+  margin-block: 1.5em;
+  overflow: hidden;
+}
+
+.md-block-details > summary {
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.85em 1.25em;
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 6%, var(--paper));
+  border-block-end: 1px solid transparent;
+  transition: background 0.2s ease;
+}
+
+.md-block-details > summary::-webkit-details-marker {
+  display: none;
+}
+
+.md-block-details > summary::before {
+  content: '＋';
+  display: inline-block;
+  font-weight: 700;
+  color: var(--accent);
+  transition: transform 0.2s ease;
+}
+
+.md-block-details[open] > summary::before {
+  content: '－';
+}
+
+.md-block-details[open] > summary {
+  border-block-end-color: var(--line);
+}
+
+.md-block-details > summary:hover {
+  background: color-mix(in srgb, var(--accent) 10%, var(--paper));
+}
+
+.md-block-details > summary ~ * {
+  padding-inline: 1.35rem;
+}
+
+.md-block-details > summary ~ *:first-child {
+  margin-block-start: 0.9em;
+}
+
+.md-block-details > summary ~ *:last-child {
+  margin-block-end: 1em;
+}
+
 /* کارت‌های مفهوم: اصطلاح انگلیسی + توضیح فارسی */
 .concept-grid {
   display: grid;
