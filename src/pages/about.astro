@@ -7,12 +7,39 @@ const { author } = SITE;
 
 const personSchema = {
   '@context': 'https://schema.org',
-  '@type': 'Person',
+  '@type': ['Person', 'Dentist'],
   name: 'دکتر مهسا کبیری سامانی',
+  alternateName: ['Mahsa Kabiri Samani', 'دکتر مهسا کبیری', 'Dr. Mahsa Kabiri'],
+  givenName: 'مهسا',
+  familyName: 'کبیری سامانی',
   jobTitle: 'دندان‌پزشک عمومی',
+  description:
+    'دکتر مهسا کبیری سامانی؛ دندان‌پزشک عمومی در شهرکرد، نویسندهٔ سایت Dentotalk و علاقه‌مند به Adhesive Dentistry و رویکرد بایومیمتیک.',
   url: 'https://dentotalk.ir/about',
+  mainEntityOfPage: 'https://dentotalk.ir/about',
+  image: 'https://dentotalk.ir/og.png',
   sameAs: [author.instagramUrl],
-  knowsAbout: ['Adhesive Dentistry', 'Biomimetic Dentistry'],
+  knowsAbout: ['Adhesive Dentistry', 'Biomimetic Dentistry', 'Restorative Dentistry', 'Failure Safe Dentistry'],
+  worksAt: {
+    '@type': 'Dentist',
+    name: 'مطب دکتر مهسا کبیری سامانی',
+    url: 'https://dentotalk.ir/services',
+    telephone: '+98' + author.phone.replace(/^0/, ''),
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: 'چهارراه فصیحی، سعدی شرقی، ساختمان لارا، طبقه دوم',
+      addressLocality: 'شهرکرد',
+      addressRegion: 'چهارمحال و بختیاری',
+      addressCountry: 'IR',
+    },
+  },
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: 'چهارراه فصیحی، سعدی شرقی، ساختمان لارا، طبقه دوم',
+    addressLocality: 'شهرکرد',
+    addressRegion: 'چهارمحال و بختیاری',
+    addressCountry: 'IR',
+  },
 };
 ---
 
