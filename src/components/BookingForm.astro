@@ -1,0 +1,273 @@
+---
+// فرم «رزرو نوبت» — توضیح مختصر مشکل + آپلود عکس دندان؛ ارسال به /api/appointment
+interface Props {
+  serviceTitle?: string;
+}
+
+const { serviceTitle } = Astro.props;
+---
+
+<section class="book" id="book" aria-label="رزرو نوبت">
+  <div class="b-card">
+    <p class="b-k">رزرو نوبت</p>
+    <p class="b-title">
+      مشکلی دارید؟ {serviceTitle ? `مربوط به ${serviceTitle}` : 'خواهش می‌کنم'} —
+      این‌جا برایتان پیش‌نویس نوبت بفرستید.
+    </p>
+    <p class="b-hint">
+      توضیح کوتاهی از مشکل بنویسید و اگر عکسی از دندان دارید، پیوست کنید؛
+      جلسهٔ معاینه سریع‌تر و دقیق‌تر پیش می‌رود. برای تعیین ساعت دقیق، مطب با شما تماس می‌گیرد.
+    </p>
+
+    <form class="b-form" id="book-form" novalidate>
+      <div class="b-row">
+        <label class="b-field">
+          <span>نام و نام خانوادگی <em>*</em></span>
+          <input type="text" name="name" required maxlength="80" autocomplete="name" />
+        </label>
+        <label class="b-field">
+          <span>شماره تماس <em>*</em></span>
+          <input type="tel" name="phone" required maxlength="20" dir="ltr" placeholder="09xxxxxxxxx" autocomplete="tel" />
+        </label>
+      </div>
+
+      <label class="b-field">
+        <span>شرح کوتاه مشکل</span>
+        <textarea name="problem" rows="3" maxlength="1000" placeholder="مثلاً: دندان پایین چپ از چند روز پیش به سرما حساس شده و شب‌ها کمی درد می‌گیرم…"></textarea>
+      </label>
+
+      <label class="b-field b-file">
+        <span class="b-file-label">
+          <strong>عکس دندان</strong>
+          <small>(اختیاری — حداکثر ۳ عکس، هر کدام ۵ مگابایت)</small>
+        </span>
+        <input type="file" name="photos" accept="image/jpeg,image/png,image/webp" multiple />
+        <span class="b-file-hint">یک عکس از بیرون و اگر ممکن است یک عکس از داخل دهان کافی است.</span>
+      </label>
+
+      <!-- فیلد مخفی ضداسپم -->
+      <input type="text" name="website" tabindex="-1" autocomplete="off" class="b-hp" aria-hidden="true" />
+
+      <div class="b-actions">
+        <button type="submit" class="b-btn" id="book-submit">ارسال درخواست نوبت</button>
+        <p class="b-status" id="book-status" role="status" aria-live="polite"></p>
+      </div>
+    </form>
+  </div>
+</section>
+
+<script>
+  const form = document.getElementById('book-form') as HTMLFormElement | null;
+  const btn = document.getElementById('book-submit') as HTMLButtonElement | null;
+  const status = document.getElementById('book-status');
+  const serviceTitle = document.currentScript?.dataset.service || '';
+
+  if (form && btn && status) {
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const fd = new FormData(form);
+      const name = String(fd.get('name') || '').trim();
+      const phone = String(fd.get('phone') || '').trim();
+      const website = String(fd.get('website') || '').trim();
+
+      if (!name || !phone) {
+        status.textContent = 'لطفاً نام و شماره تماس را کامل بنویسید.';
+        status.dataset.state = 'err';
+        return;
+      }
+
+      btn.disabled = true;
+      status.textContent = 'در حال ارسال…';
+      status.dataset.state = '';
+
+      try {
+        const res = await fetch('/api/appointment', {
+          method: 'POST',
+          body: fd,
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) {
+          throw new Error(data.error || 'خطا در ارسال');
+        }
+        form.reset();
+        status.textContent = 'درخواست شما ثبت شد؛ مطب برای تعیین ساعت با شما تماس می‌گیرد.';
+        status.dataset.state = 'ok';
+      } catch {
+        status.textContent = 'ارسال الان ممکن نیست؛ لطفاً کمی بعد دوباره تلاش کنید یا تلفن بزنید.';
+        status.dataset.state = 'err';
+      } finally {
+        btn.disabled = false;
+      }
+    });
+  }
+</script>
+
+<style>
+  .book {
+    margin-block: 2.5rem;
+  }
+
+  .b-card {
+    --b-c: var(--sec-coral, #c2574a);
+    background: linear-gradient(140deg, color-mix(in srgb, var(--b-c) 6%, var(--paper)) 0%, var(--paper) 55%);
+    border: 1px solid color-mix(in srgb, var(--b-c) 35%, var(--line));
+    border-inline-start: 4px solid var(--b-c);
+    border-radius: 14px;
+    padding: 1.35rem 1.5rem 1.5rem;
+  }
+
+  .b-k {
+    font-size: 0.78rem;
+    font-weight: 800;
+    color: var(--b-c);
+    margin-block-end: 0.3rem;
+  }
+
+  .b-title {
+    font-size: 1.02rem;
+    font-weight: 700;
+    color: var(--ink);
+    margin-block-end: 0.35rem;
+  }
+
+  .b-hint {
+    font-size: 0.87rem;
+    color: var(--ink-soft);
+    line-height: 1.85;
+    margin-block-end: 1.15rem;
+  }
+
+  .b-form {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+  }
+
+  .b-row {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.9rem;
+  }
+
+  @media (min-width: 600px) {
+    .b-row {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  .b-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .b-field em {
+    color: var(--b-c);
+    font-style: normal;
+  }
+
+  .b-field input,
+  .b-field textarea {
+    font: inherit;
+    font-weight: 400;
+    color: var(--ink);
+    background: var(--paper);
+    border: 1px solid var(--line-strong);
+    border-radius: 9px;
+    padding: 0.6rem 0.8rem;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .b-field input:focus,
+  .b-field textarea:focus {
+    outline: none;
+    border-color: var(--b-c);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--b-c) 15%, transparent);
+  }
+
+  .b-file {
+    border: 1px dashed var(--line-strong);
+    border-radius: 10px;
+    padding: 0.75rem 0.9rem;
+    background: var(--wash);
+  }
+
+  .b-file-label {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.25rem 0.6rem;
+  }
+
+  .b-file-label small {
+    font-weight: 400;
+    color: var(--ink-faint);
+  }
+
+  .b-file input[type='file'] {
+    font: inherit;
+    font-weight: 400;
+  }
+
+  .b-file-hint {
+    font-size: 0.8rem;
+    font-weight: 400;
+    color: var(--ink-faint);
+  }
+
+  .b-hp {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+    inline-size: 1px;
+    block-size: 1px;
+  }
+
+  .b-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1rem;
+  }
+
+  .b-btn {
+    font: inherit;
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: #fff;
+    background: var(--b-c);
+    border: none;
+    border-radius: 9px;
+    padding: 0.65rem 1.5rem;
+    cursor: pointer;
+    transition: transform 0.15s ease, background 0.2s ease;
+  }
+
+  .b-btn:hover:not(:disabled) {
+    transform: translateY(-1px);
+    filter: brightness(0.95);
+  }
+
+  .b-btn:disabled {
+    opacity: 0.6;
+    cursor: wait;
+  }
+
+  .b-status {
+    font-size: 0.86rem;
+    color: var(--ink-soft);
+  }
+
+  .b-status[data-state='ok'] {
+    color: var(--sec-everyone);
+    font-weight: 600;
+  }
+
+  .b-status[data-state='err'] {
+    color: var(--b-c);
+    font-weight: 600;
+  }
+</style>

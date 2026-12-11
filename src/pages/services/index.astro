@@ -3,6 +3,7 @@
 import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import ContactCTA from '../../components/ContactCTA.astro';
+import BookingForm from '../../components/BookingForm.astro';
 import { SITE } from '../../config';
 
 const services = (await getCollection('services', (p) => !p.data.draft)).sort(
@@ -50,7 +51,8 @@ const dentistSchema = {
     <div class="grid">
       {
         services.map((s) => (
-          <a class="svc reveal" href={`/services/${s.id}`} style={`--d:${0.05 * s.data.order}s`}>
+          <a class:list={['svc', 'reveal', { star: s.data.featured }]} href={`/services/${s.id}`} style={`--d:${0.05 * s.data.order}s`}>
+            {s.data.featured && <span class="star-tag">رویکرد من</span>}
             <span class="n">{String(s.data.order).padStart(2, '0')}</span>
             <h2>{s.data.title}</h2>
             <p>{s.data.description}</p>
@@ -69,6 +71,8 @@ const dentistSchema = {
         {others.map((o) => <li>{o}</li>)}
       </ul>
     </section>
+
+    <BookingForm />
 
     <ContactCTA />
   </section>
@@ -124,6 +128,39 @@ const dentistSchema = {
   .svc:hover {
     transform: translateY(-4px);
     box-shadow: 0 14px 36px -18px color-mix(in srgb, var(--svc-c) 50%, transparent);
+  }
+
+  /* کارت «رویکرد من» — بایومیمتیک: برجسته و پررنگ‌تر */
+  .svc.star {
+    --svc-c: var(--sec-notebook, #6d4c8c);
+    grid-column: 1 / -1;
+    background: linear-gradient(
+      100deg,
+      color-mix(in srgb, var(--svc-c) 12%, var(--raised)) 0%,
+      var(--raised) 85%
+    );
+    border: 1px solid color-mix(in srgb, var(--svc-c) 45%, var(--line));
+    border-block-start: 4px solid var(--svc-c);
+  }
+
+  .svc.star h2 {
+    font-size: 1.3rem;
+  }
+
+  .svc.star .n {
+    color: color-mix(in srgb, var(--svc-c) 85%, var(--ink-soft));
+  }
+
+  .star-tag {
+    position: absolute;
+    inset-block-start: 0.9rem;
+    inset-inline-end: 1rem;
+    font-size: 0.72rem;
+    font-weight: 800;
+    color: #fff;
+    background: var(--svc-c);
+    border-radius: 999px;
+    padding: 0.2em 0.8em;
   }
 
   .svc .n {

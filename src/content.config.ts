@@ -91,6 +91,7 @@ export const collections = {
       title: z.string(),
       description: z.string().default(''),
       order: z.number().default(99),
+      featured: z.boolean().default(false),
       updated: z.coerce.date().optional(),
       tags: z.array(z.string()).default([]),
       draft: z.boolean().default(false),

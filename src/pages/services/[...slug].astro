@@ -4,6 +4,8 @@ import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import Breadcrumb from '../../components/Breadcrumb.astro';
 import ContactCTA from '../../components/ContactCTA.astro';
+import ServiceCases from '../../components/ServiceCases.astro';
+import BookingForm from '../../components/BookingForm.astro';
 import { SITE } from '../../config';
 import { faDate } from '../../lib/format';
 
@@ -51,6 +53,10 @@ const procedureSchema = {
     <div class="prose">
       <Content />
     </div>
+
+    <ServiceCases />
+
+    <BookingForm serviceTitle={post.data.title} />
 
     <ContactCTA />
 

@@ -1,0 +1,92 @@
+---
+// بخش «نمونه‌درمان‌ها» برای صفحات خدمات — کارت‌های تصویری با توضیح کیس
+// تا وقتی عکس واقعی اضافه شود، حالت placeholder تمیز نشان می‌دهد
+interface Props {
+  title?: string;
+}
+
+const { title = 'نمونه‌درمان‌ها' } = Astro.props;
+
+// بعد از آماده شدن عکس‌های واقعی کیس‌ها، این فهرست پر می‌شود:
+// { img: '/images/cases/<file>.jpg', alt: '…', desc: '…' }
+const cases: Array<{ img: string; alt: string; desc: string }> = [];
+---
+
+<section class="cases" aria-label={title}>
+  <h2>{title}</h2>
+
+  {
+    cases.length > 0 ? (
+      <div class="case-grid">
+        {cases.map((c) => (
+          <figure class="case">
+            <img src={c.img} alt={c.alt} loading="lazy" />
+            <figcaption>{c.desc}</figcaption>
+          </figure>
+        ))}
+      </div>
+    ) : (
+      <div class="case-empty">
+        <p>
+          عکس‌های واقعی درمان‌ها (با رعایت محرمانگی بیماران) به‌زودی همین‌جا قرار می‌گیرد — از
+          همان‌جا که کار شروع می‌شود تا نتیجهٔ نهایی.
+        </p>
+      </div>
+    )
+  }
+</section>
+
+<style>
+  .cases {
+    margin-block: 2.5rem;
+    padding-block-start: 1.9rem;
+    border-block-start: 1px solid var(--line);
+  }
+
+  .cases h2 {
+    font-size: 1.15rem;
+    font-weight: 800;
+    margin-block-end: 1rem;
+  }
+
+  .case-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+    gap: 1rem;
+  }
+
+  .case {
+    margin: 0;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    overflow: hidden;
+    background: var(--wash);
+  }
+
+  .case img {
+    display: block;
+    inline-size: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+  }
+
+  .case figcaption {
+    font-size: 0.86rem;
+    color: var(--ink-soft);
+    line-height: 1.8;
+    padding: 0.75rem 0.9rem;
+  }
+
+  .case-empty {
+    border: 2px dashed var(--line-strong);
+    border-radius: 12px;
+    background: var(--wash);
+    padding: 1.4rem 1.5rem;
+  }
+
+  .case-empty p {
+    color: var(--ink-faint);
+    font-size: 0.9rem;
+    line-height: 1.9;
+  }
+</style>

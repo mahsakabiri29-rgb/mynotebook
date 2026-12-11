@@ -106,6 +106,21 @@ a:hover {
   background: #dce6f5;
 }
 
+/* جملات کلیدی — **bold** داخل متن‌ها با رنگ تأکیدی نمایش داده می‌شود
+   تا چشم خواننده همان‌جا بایستد (به‌جز جایی که خودِ رنگ معنی دارد: لینک، سربرگ، دکمه) */
+.prose strong,
+.md-block strong {
+  color: var(--sec-professionals);
+  font-weight: 800;
+}
+
+/* ولی داخل بلوک‌های حرف مقاله، رنگ متن با تنظیم خود بلوک بماند */
+.md-block-evidence strong,
+.md-block-highlight strong,
+.md-block-details strong {
+  color: inherit;
+}
+
 [id] {
   scroll-margin-top: 5rem;
 }
