@@ -12,6 +12,8 @@ interface Props {
 }
 
 const { title, description = SITE.description } = Astro.props;
+// آدرس کامل صفحه برای canonical و og:url (Astro.url.pathspec = /page/)
+const pageUrl = `https://dentotalk.ir${Astro.url.pathname}`;
 ---
 
 <!doctype html>
@@ -23,10 +25,16 @@ const { title, description = SITE.description } = Astro.props;
     <meta name="theme-color" content="#faf8f4" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    <link rel="canonical" href={pageUrl} />
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={SITE.name} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
+    <meta property="og:url" content={pageUrl} />
+    <meta property="og:image" content="https://dentotalk.ir/og.png" />
+    <meta property="og:locale" content="fa_IR" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
   </head>
   <body>
     <Header />

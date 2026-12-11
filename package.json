@@ -10,6 +10,7 @@
     "preview": "astro preview"
   },
   "dependencies": {
+    "@astrojs/sitemap": "^3.7.7",
     "adm-zip": "^0.6.1",
     "astro": "^5.0.0",
     "remark-directive": "^4.0.0",
