@@ -16,6 +16,7 @@
     "adm-zip": "^0.6.1",
     "astro": "^5.0.0",
     "busboy": "^1.6.0",
+    "nodemailer": "^10.6.6",
     "remark-directive": "^4.0.0",
     "unist-util-visit": "^5.2.0",
     "vazirmatn": "^33.0.3"
