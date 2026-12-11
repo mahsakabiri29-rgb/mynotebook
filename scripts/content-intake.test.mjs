@@ -46,6 +46,17 @@ test('private review for five formats, duplicates, unchanged and revised sources
     const originals = await readdir(inbox,{recursive:true});
     run();
     assert.deepEqual(await state(),entries);
+    if (!demo) {
+      const folder = path.join(dir,'برای دندانپزشکان','projects','adhesive dentistry A to Z','new');
+      await mkdir(folder,{recursive:true});
+      const file = path.join(folder,'new-note.md');
+      await writeFile(file,'# یک فصل تازه\n\nنمونهٔ مستقل برای پوشهٔ پروژه');
+      run();
+      const first = (await state())[file];
+      assert.equal(first.review.split(path.sep)[1],'alphabet');
+      run();
+      assert.deepEqual((await state())[file],first);
+    }
     await writeFile(path.join(inbox,'everyone.txt'),samples['everyone.txt']+' نسخهٔ دوم.');
     run();
     assert.notEqual((await state())[path.join(inbox,'everyone.txt')].review,entries[path.join(inbox,'everyone.txt')].review);

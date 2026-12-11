@@ -83,7 +83,7 @@ const desc: Record<number, string> = {
           chapters.map((c, i) => (
             <a class="card reveal" href={`/alphabet/${c.id}`} style={`--d:${i * 0.1}s`}>
               <div class="card-img">
-                <img src={img[c.data.chapter] ?? ''} alt={`SEM مرتبط با فصل ${c.data.chapter}`} loading="lazy" />
+                {img[c.data.chapter] && <img src={img[c.data.chapter]} alt="" loading="lazy" />}
                 <span class="num">{String(c.data.chapter).padStart(2, '0')}</span>
                 <span class={`badge ${STATUS[c.data.status as keyof typeof STATUS].cls}`}>
                   {STATUS[c.data.status as keyof typeof STATUS].fa}

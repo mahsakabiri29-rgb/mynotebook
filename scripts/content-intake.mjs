@@ -16,6 +16,13 @@ const REPORT_DIR = path.join(AUTOMATION_DIR, 'reports');
 const STATE_PATH = path.join(AUTOMATION_DIR, 'content-intake-state.json');
 const REPORT_PATH = path.join(REPORT_DIR, 'latest-report.md');
 const STATE_VERSION = 2;
+const alphabetSource = 'برای دندانپزشکان/projects/adhesive dentistry A to Z';
+// These exact source editions already have chapters, even if a PDF is renamed.
+const publishedAlphabet = new Map([
+  ['21dfb8f1550cb172bda2717d8078a6df3a796022dcb7d5c203147a11449749ee','ch01-deep-caries-removal'],
+  ['58b320b6c267b32befdb0533857c013249a36734acd87fe4344e29cfa9ee6f29','ch02-evolution-adhesive'],
+  ['0815d71add1ca8f87196295cf88868fa49a17b4bc4363a5304cb91c265e9d268','ch03-immediate-dentin-sealing'],
+]);
 
 if (!process.argv.includes('--dry-run')) {
   console.error('This scanner is dry-run only. Run: npm run content:dry-run');
@@ -183,7 +190,17 @@ for (const item of existingFiles) {
 }
 
 if (!(await stat(INBOX)).isDirectory()) throw new Error('مسیر ورودی پوشه نیست.');
-const inputs = (await walk(INBOX)).sort((a,b) => a.relativePath.localeCompare(b.relativePath));
+const inputs = await walk(INBOX);
+const scanRoots = [INBOX];
+const fixture = process.argv.includes('--fixture');
+if (fixture || !process.env.DENTOTALK_CONTENT_INBOX) {
+  const projectFolder = path.join(fixture ? AUTOMATION_DIR : ROOT, alphabetSource);
+  scanRoots.push(projectFolder);
+  for (const input of await walk(projectFolder)) {
+    inputs.push({...input, relativePath: alphabetSource + '/' + input.relativePath, collection: 'alphabet'});
+  }
+}
+inputs.sort((a,b) => a.relativePath.localeCompare(b.relativePath));
 const currentHashes = new Map();
 const bodies = new Map();
 const candidates = [];
@@ -198,6 +215,11 @@ for (const input of inputs) {
     const digest = sha256(buffer);
     const absolute = input.fullPath;
     const previous = state.files[absolute];
+    const knownChapter = publishedAlphabet.get(digest);
+    if (knownChapter && existingContent.some(item=>item.path === 'src/content/alphabet/'+knownChapter+'.md')) {
+      state.files[absolute] = {sha256:digest, status:'published', chapter:knownChapter};
+      continue;
+    }
     if (previous?.sha256 === digest && previous.status === 'review') {
       currentHashes.set(absolute, digest);
       if (previous.bodyHash) bodies.set(previous.bodyHash,absolute);
@@ -228,7 +250,9 @@ for (const input of inputs) {
       pageCount = result.pageCount;
     }
 
-    const route = classify(input.relativePath, text || input.relativePath);
+    const route = input.collection
+      ? {collection:input.collection, confidence:'بالا', reason:'فایل در پوشهٔ منابع پروژهٔ الفبا قرار دارد.'}
+      : classify(input.relativePath, text || input.relativePath);
     const duplicatePath = findExactDuplicate(text, existingContent);
     const doi = text.slice(0,9000).match(/\bdoi\s*:\s*(10\.\d{4,9}\/[\w./-]+)/i)?.[1].toLowerCase();
     const related = doi && existingContent.find(item=>item.doi === doi);
@@ -284,7 +308,7 @@ const lines = [
   '# گزارش آزمایشی دریافت محتوا — DentoTalk',
   '',
   `زمان اجرا: ${now}`,
-  `پوشهٔ بررسی‌شده: ${INBOX}`,
+  `پوشه‌های بررسی‌شده: ${scanRoots.join(' · ')}`,
   `تعداد فایل‌های پشتیبانی‌شده در ورودی: ${inputs.length}`,
   `فایل جدید/تغییریافته برای بازبینی: ${candidates.length}`,
   `خطاهای خواندن: ${errors.length}`,
