@@ -1,0 +1,88 @@
+---
+// صفحهٔ اختصاصی هر خدمت — breadcrumb + متن خدمت + کارت تماس و نوبت + JSON-LD MedicalProcedure
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import ContactCTA from '../../components/ContactCTA.astro';
+import { SITE } from '../../config';
+import { faDate } from '../../lib/format';
+
+export async function getStaticPaths() {
+  const services = await getCollection('services', (p) => !p.data.draft);
+  return services.map((post) => ({
+    params: { slug: post.id },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+
+const procedureSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'MedicalProcedure',
+  name: post.data.title,
+  description: post.data.description,
+  url: `https://dentotalk.ir/services/${post.id}`,
+  procedureType: 'https://schema.org/TherapeuticProcedure',
+  performedBy: {
+    '@type': 'Dentist',
+    name: SITE.author.name,
+    url: 'https://dentotalk.ir/services',
+  },
+  inLanguage: 'fa-IR',
+};
+---
+
+<Base title={`${post.data.title} — خدمات مطب ${SITE.name}`} description={post.data.description}>
+  <script type="application/ld+json" set:html={JSON.stringify(procedureSchema)} />
+
+  <article class="svc-article container">
+    <Breadcrumb items={[{ label: 'خدمات مطب', href: '/services' }, { label: post.data.title }]} />
+
+    <header class="head">
+      <p class="kicker">خدمات مطب · Services</p>
+      <h1>{post.data.title}</h1>
+      {post.data.updated && (
+        <p class="meta">آخرین بازنگری: <time>{faDate(post.data.updated)}</time></p>
+      )}
+    </header>
+
+    <div class="prose">
+      <Content />
+    </div>
+
+    <ContactCTA />
+
+    <nav class="all" aria-label="همهٔ خدمات">
+      <a href="/services">مشاهدهٔ همهٔ خدمات مطب ←</a>
+    </nav>
+  </article>
+</Base>
+
+<style>
+  .svc-article {
+    max-inline-size: calc(var(--prose) + 2 * var(--gutter));
+    padding-block-start: 0.5rem;
+  }
+
+  .head h1 {
+    font-size: clamp(1.9rem, 1.4rem + 2.4vw, 2.7rem);
+    font-weight: 800;
+    margin-block: 0.3rem 0.5rem;
+  }
+
+  .meta {
+    color: var(--ink-faint);
+    font-size: 0.85rem;
+  }
+
+  .all {
+    margin-block: 2rem 3.5rem;
+  }
+
+  .all a {
+    font-weight: 700;
+    font-size: 0.95rem;
+  }
+</style>

@@ -1,0 +1,182 @@
+---
+// هاب «خدمات مطب» — معرفی دکتر مهسا + کارت خدمات + سایر خدمات عمومی + کارت تماس
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import ContactCTA from '../../components/ContactCTA.astro';
+import { SITE } from '../../config';
+
+const services = (await getCollection('services', (p) => !p.data.draft)).sort(
+  (a, b) => a.data.order - b.data.order
+);
+
+const others = [
+  'معاینه، مشاوره و برنامهٔ مراقبت دوره‌ای',
+  'جرم‌گیری و بروساژ',
+  'کشیدن دندان‌های ساده',
+  'پروتزهای متحرک',
+];
+
+const dentistSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Dentist',
+  name: SITE.author.name,
+  description: 'دندان‌پزشک عمومی — شهرکرد',
+  url: 'https://dentotalk.ir/services',
+  telephone: '+98' + SITE.author.phone.replace(/^0/, ''),
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: 'سعدی شرقی، ساختمان لارا، طبقه دوم',
+    addressLocality: 'شهرکرد',
+    addressCountry: 'IR',
+  },
+  sameAs: [SITE.author.instagramUrl],
+};
+---
+
+<Base title={`خدمات مطب — ${SITE.name}`} description="خدمات دندانپزشکی دکتر مهسا کبیری در شهرکرد: ترمیم، درمان ریشه، لمینیت و زیبایی، ایمپلنت، سفید کردن و دندانپزشکی بایومیمتیک.">
+  <script type="application/ld+json" set:html={JSON.stringify(dentistSchema)} />
+
+  <section class="svc-page container">
+    <header class="head">
+      <p class="kicker">خدمات مطب · Services</p>
+      <h1>خدمات دندانپزشکی مطب</h1>
+      <p class="intro">
+        من {SITE.author.name} هستم، دندان‌پزشک عمومی در شهرکرد. این‌جا فهرست خدماتی که در مطب
+        ارائه می‌شود؛ توضیح هر خدمت ساده و بدون اغراق نوشته شده و تشخیص نهایی همیشه پس از معاینه است.
+      </p>
+    </header>
+
+    <div class="grid">
+      {
+        services.map((s) => (
+          <a class="svc reveal" href={`/services/${s.id}`} style={`--d:${0.05 * s.data.order}s`}>
+            <span class="n">{String(s.data.order).padStart(2, '0')}</span>
+            <h2>{s.data.title}</h2>
+            <p>{s.data.description}</p>
+            <span class="more">توضیح خدمت ←</span>
+          </a>
+        ))
+      }
+    </div>
+
+    <section class="others" aria-label="سایر خدمات عمومی">
+      <h2>سایر خدمات عمومی</h2>
+      <p class="o-note">
+        خدمات عمومی مطب به همین‌ها محدود نمی‌شود؛ برای هر خدمتی که در فهرست نیست، در جلسهٔ معاینه با هم صحبت می‌کنیم:
+      </p>
+      <ul>
+        {others.map((o) => <li>{o}</li>)}
+      </ul>
+    </section>
+
+    <ContactCTA />
+  </section>
+</Base>
+
+<style>
+  .svc-page {
+    max-inline-size: 62rem;
+    padding-block-start: clamp(2.6rem, 7vh, 4rem);
+  }
+
+  .head h1 {
+    font-size: clamp(2rem, 1.5rem + 2.4vw, 2.9rem);
+    font-weight: 800;
+    margin-block-end: 0.9rem;
+  }
+
+  .intro {
+    color: var(--ink-soft);
+    max-inline-size: 42rem;
+    font-size: 1.02rem;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16.5rem), 1fr));
+    gap: 1.1rem;
+    margin-block: 2.5rem 1.5rem;
+  }
+
+  .svc {
+    --svc-c: var(--sec-coral, #c2574a);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    background: linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--svc-c) 7%, var(--raised)) 0%,
+      var(--raised) 60%
+    );
+    border: 1px solid color-mix(in srgb, var(--svc-c) 25%, var(--line));
+    border-block-start: 3px solid var(--svc-c);
+    border-radius: 14px;
+    padding: 1.15rem 1.25rem;
+    text-decoration: none;
+    color: inherit;
+    transition:
+      transform 0.2s ease,
+      box-shadow 0.2s ease;
+  }
+
+  .svc:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 36px -18px color-mix(in srgb, var(--svc-c) 50%, transparent);
+  }
+
+  .svc .n {
+    font-size: 0.78rem;
+    font-weight: 800;
+    color: color-mix(in srgb, var(--svc-c) 75%, var(--ink-faint));
+    letter-spacing: 0.06em;
+  }
+
+  .svc h2 {
+    font-size: 1.08rem;
+    font-weight: 800;
+  }
+
+  .svc p {
+    font-size: 0.86rem;
+    color: var(--ink-soft);
+    line-height: 1.85;
+  }
+
+  .svc .more {
+    margin-block-start: auto;
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: var(--svc-c);
+  }
+
+  .others {
+    margin-block: 2.25rem;
+    border: 1px solid var(--line);
+    background: var(--wash);
+    border-radius: 14px;
+    padding: 1.35rem 1.5rem;
+  }
+
+  .others h2 {
+    font-size: 1.05rem;
+    font-weight: 800;
+    margin-block-end: 0.55rem;
+  }
+
+  .o-note {
+    font-size: 0.88rem;
+    color: var(--ink-soft);
+    margin-block-end: 0.75rem;
+  }
+
+  .others ul {
+    margin: 0;
+    padding-inline-start: 1.4em;
+    font-size: 0.92rem;
+    color: var(--ink);
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+    gap: 0.35rem 1.5rem;
+  }
+</style>
