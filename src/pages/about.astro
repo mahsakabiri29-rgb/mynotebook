@@ -1,16 +1,28 @@
 ---
-// صفحهٔ «درباره»: پروفایل نویسنده + فلسفهٔ دفترچه + راه‌های ارتباط
+// «درباره من و داستان Dentotalk» — معرفی دکتر مهسا + فلسفه و روایت شکل‌گیری سایت
 import Base from '../layouts/Base.astro';
 import { SITE } from '../config';
 
 const { author } = SITE;
+
+const personSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: 'دکتر مهسا کبیری سامانی',
+  jobTitle: 'دندان‌پزشک عمومی',
+  url: 'https://dentotalk.ir/about',
+  sameAs: [author.instagramUrl],
+  knowsAbout: ['Adhesive Dentistry', 'Biomimetic Dentistry'],
+};
 ---
 
-<Base title={`درباره — ${SITE.name}`} description="دربارهٔ نویسندهٔ این دفترچه و فلسفهٔ آن">
+<Base title={`درباره من و داستان ${SITE.name} — ${SITE.name}`} description="دربارهٔ دکتر مهسا کبیری و داستان شکل‌گیری Dentotalk: از یک دفترچهٔ یادگیری شخصی به یک فضای عمومی‌تر برای به‌اشتراک‌گذاری مطالب.">
+  <script type="application/ld+json" set:html={JSON.stringify(personSchema)} />
+
   <section class="page container">
     <header class="head">
-      <p class="kicker">پشت‌صحنهٔ دفترچه</p>
-      <h1>درباره</h1>
+      <p class="kicker">پشت‌صحنهٔ Dentotalk</p>
+      <h1>درباره من و داستان Dentotalk</h1>
     </header>
 
     <section class="profile" aria-label="پروفایل">
@@ -38,37 +50,46 @@ const { author } = SITE;
       </dl>
     </section>
 
-    <section class="philosophy prose narrow" aria-label="فلسفهٔ این دفترچه">
-      <h2>این دفترچه برای چیست؟</h2>
+    <section class="story prose narrow" aria-label="داستان Dentotalk">
+      <h2>داستان شکل‌گیری Dentotalk</h2>
       <p>
-        این سایت ابزار تبلیغات نیست؛ موتور یادگیری من است. می‌خواهم با ثبت
-        منظم، منسجم درس بخوانم، انتقادی‌تر فکر کنم و از چیزی که یاد می‌گیرم
-        بپرسم — و رشد حرفه‌ای‌ام را مستند کنم.
+        من در کار روزمره‌ام مدام با سؤال‌های علمی مواجه می‌شوم؛ برای جواب‌دادن به آن‌ها باید مقاله بخوانم،
+        منابع را مقایسه کنم و از حرف‌های مختلف جمع کنم. خواندن مقاله‌ها اما همیشه آسان نیست — هم زمان‌بر است
+        هم خسته‌کننده. پس برای خودم یک دفترچه ساختم: جایی که هر چیزی که می‌خوانم را ساده و مرتب خلاصه کنم،
+        نکته‌هایم و حتی اشتباه‌هایم را ثبت کنم.
       </p>
-      <p>آنچه اینجا منتشر و نگه‌داری می‌شود:</p>
-      <ul>
-        <li>مقاله‌های علمی که می‌خوانم و یادداشت‌هایم دربارهٔ آن‌ها</li>
-        <li>آنچه از دوره‌ها، کتاب‌ها، کیس‌های بالینی و تجربه‌ها می‌آموزم</li>
-        <li>پرسش‌ها، تردیدها و فرضیه‌هایم</li>
-        <li>اشتباه‌ها، سوءبرداشت‌ها و درس‌هایی که از آن‌ها می‌گیرم</li>
-        <li>تغییر نظرات و رویکرد درمانی‌ام در طول زمان</li>
-        <li>تأمل‌های انتقادی و پیوند میان مطالعه‌های مختلف</li>
-      </ul>
-      <p>چند قول مهم:</p>
-      <ul>
-        <li>هر نوشته، نتیجهٔ علمی قطعی نیست؛ اجازهٔ نیمه‌کاره‌ماندن و پرسیدن دارم.</li>
-        <li>شواهد منتشرشده، برداشت شخصی، تجربهٔ بالینی و فرضیهٔ بررسی‌نشده همیشه از هم جدا می‌شوند.</li>
-        <li>اگر شواهد تازه چیزی را عوض کند، متن را به‌روز می‌کنم و تغییرات فکری‌ام را ثبت می‌کنم.</li>
-        <li>اشتباه‌ها و تردیدهایم هرگز به‌شکل واقعیت اثبات‌شده ارائه نمی‌شوند.</li>
-        <li>نوشتهٔ براق از یادگیری صادقانه کم‌اهمیت‌تر است.</li>
-      </ul>
+      <p>
+        کم‌کم بعضی یادداشت‌ها به مقاله تبدیل شدند، بعضی موضوع‌ها به پروژه‌های مطالعاتی مستقل، و فهمیدم
+        بعضی از این مطالب ممکن است برای دندان‌پزشک‌های دیگر — یا حتی بیماران — هم مفید باشد. محدودیت‌های
+        انتشار محتوا در اینستاگرام هم انگیزهٔ داشتن یک فضای مستقل و ماندگار را برایم پررنگ‌تر کرد.
+      </p>
+      <p>
+        این‌طور بود که تصمیم گرفتم این دفترچه را عمومی‌تر کنم؛ اما نکتهٔ اصلی همین‌جاست: فلسفهٔ
+        Dentotalk همچنان یادگیری شخصی من است، نه آموزش دیگران.
+      </p>
       <blockquote>
-        <p>
-          این دفترچه باید شبیه یک دفترچهٔ علمی شخصی باشد که کم‌کم به یک
-          آرشیو ارزشمند دانش تبدیل می‌شود — و Failuresafe اولین پروژهٔ بزرگ
-          آن است، نه تنها هدف آن.
-        </p>
+        <p dir="ltr">I'm not here to teach. I'm here to keep learning.</p>
       </blockquote>
+      <p>
+        این سایت یک آکادمی آموزشی یا مرجع تخصصی نیست؛ من در نقش مدرس ظاهر نمی‌شوم و ادعا نمی‌کنم پاسخ
+        همهٔ سؤال‌ها را می‌دانم. Dentotalk روایتِ مستندِ یک مسیر یادگیری است: مطالعه‌ها، برداشت‌ها،
+        تجربه‌ها، سؤال‌ها، تردیدها و حتی اصلاح باورهای قبلی‌ام. اگر این مطالب برای شما هم مفید باشد،
+        هدف دوم سایت محقق شده است.
+      </p>
+
+      <h2>چند قول مهم به خودم</h2>
+      <ul>
+        <li>هیچ نوشته‌ای این‌جا نتیجهٔ علمی قطعی نیست؛ اجازهٔ نیمه‌کاره‌ماندن و پرسیدن دارم.</li>
+        <li>شواهد منتشرشده، برداشت شخصی، تجربهٔ بالینی و فرضیهٔ بررسی‌نشده همیشه از هم جدا می‌شوند.</li>
+        <li>اگر شواهد تازه نظرم را عوض کنند، متن را به‌روز می‌کنم و تغییر فکری‌ام را ثبت می‌کنم.</li>
+        <li>اشتباه‌ها و تردیدها هرگز به‌شکل واقعیت اثبات‌شده ارائه نمی‌شوند.</li>
+        <li>یادگیری صادقانه از نوشتن براق مهم‌تر است.</li>
+      </ul>
+
+      <p>
+        در کنار این دفترچه، در همان ساختمان مطب در شهرکرد بیمار می‌پذیرم؛
+        <a href="/services">خدمات مطب را این‌جا معرفی کرده‌ام</a>.
+      </p>
     </section>
   </section>
 </Base>
@@ -80,7 +101,7 @@ const { author } = SITE;
   }
 
   .head h1 {
-    font-size: clamp(2rem, 1.5rem + 2.4vw, 2.9rem);
+    font-size: clamp(1.9rem, 1.4rem + 2.4vw, 2.75rem);
     font-weight: 800;
     margin-block-end: 1.75rem;
   }
@@ -136,8 +157,8 @@ const { author } = SITE;
     font-size: 0.98rem;
   }
 
-  /* ── فلسفه ── */
-  .philosophy {
+  /* ── روایت ── */
+  .story {
     margin-block-start: 3rem;
   }
 
@@ -145,35 +166,29 @@ const { author } = SITE;
     max-inline-size: var(--prose);
   }
 
-  .philosophy h2 {
+  .story h2 {
     font-size: 1.35rem;
     margin-block: 1.6em 0.6em;
   }
 
-  .philosophy h2 + p,
-  .philosophy h2 + ul {
-    margin-block-start: 0;
-  }
-
-  .philosophy p + p,
-  .philosophy p + ul,
-  .philosophy ul + p {
-    margin-block-start: 1.05em;
-  }
-
-  .philosophy ul {
-    padding-inline-start: 1.6em;
-  }
-
-  .philosophy li + li {
-    margin-block-start: 0.45em;
-  }
-
-  .philosophy blockquote {
+  .story blockquote {
     margin-block: 1.6em;
     padding: 0.9em 1.3em;
     border-inline-start: 3px solid var(--accent);
     background: var(--accent-wash);
     border-radius: 0 var(--radius) var(--radius) 0;
+  }
+
+  .story blockquote p {
+    font-weight: 700;
+    font-style: italic;
+  }
+
+  .story ul {
+    padding-inline-start: 1.6em;
+  }
+
+  .story li + li {
+    margin-block-start: 0.45em;
   }
 </style>
