@@ -1,8 +1,8 @@
-// Safe content intake scanner. It reads inbox files and site content, then writes
-// a local review report/manifest only. It never edits site content or source files.
+// Source tracking and private review drafts. Approval is a separate command.
 import { createHash } from 'node:crypto';
 import { mkdir, readFile, readdir, stat, writeFile, rename } from 'node:fs/promises';
 import { execFileSync } from 'node:child_process';
+import { writeFileSync, unlinkSync } from 'node:fs';
 import { prepareReview } from './content-review.mjs';
 import path from 'node:path';
 import AdmZip from 'adm-zip';
@@ -165,6 +165,11 @@ function findExactDuplicate(text, existing) {
   return '';
 }
 
+await mkdir(AUTOMATION_DIR,{recursive:true});
+const lock = path.join(AUTOMATION_DIR,'intake.lock');
+try { writeFileSync(lock,String(process.pid),{flag:'wx'}); }
+catch(e) { if(e.code !== 'EEXIST') throw e; throw Error('اسکن دیگری در حال اجراست؛ اگر اجرای قبلی قطع شد، پس از بررسی PID قفل محلی را بردارید.'); }
+process.on('exit',()=>{ try { unlinkSync(lock); } catch {} });
 const state = await readJson(STATE_PATH, { version: STATE_VERSION, files: {} });
 if (state.version !== STATE_VERSION || !state.files) state.files = {};
 const existingFiles = await walk(path.join(ROOT, 'src', 'content'));
@@ -173,7 +178,8 @@ for (const item of existingFiles) {
   if (!['.md', '.mdx'].includes(path.extname(item.fullPath).toLowerCase())) continue;
   const content = await readFile(item.fullPath, 'utf8');
   const body = content.replace(/^---\s*\r?\n[\s\S]*?\r?\n---\s*\r?\n/, '');
-  existingContent.push({ path: path.relative(ROOT, item.fullPath).replaceAll('\\', '/'), normalized: normalize(body), title: frontMatterTitle(content) });
+  const citation = content.match(/^paper:\s*(.+)$/m)?.[1] || '';
+  existingContent.push({ path: path.relative(ROOT, item.fullPath).replaceAll('\\', '/'), normalized: normalize(body), title: frontMatterTitle(content), doi: citation.match(/10\.\d{4,9}\/[\w./-]+/i)?.[0].toLowerCase() });
 }
 
 if (!(await stat(INBOX)).isDirectory()) throw new Error('مسیر ورودی پوشه نیست.');
@@ -224,6 +230,8 @@ for (const input of inputs) {
 
     const route = classify(input.relativePath, text || input.relativePath);
     const duplicatePath = findExactDuplicate(text, existingContent);
+    const doi = text.slice(0,9000).match(/\bdoi\s*:\s*(10\.\d{4,9}\/[\w./-]+)/i)?.[1].toLowerCase();
+    const related = doi && existingContent.find(item=>item.doi === doi);
     const bodyHash = text.trim() ? sha256(normalize(text)) : '';
     const priorHashPath = [...currentHashes.entries()].find(([, hash]) => hash === digest)?.[0] || bodies.get(bodyHash) || '';
     if (bodyHash && !priorHashPath) bodies.set(bodyHash,absolute);
@@ -253,6 +261,7 @@ for (const input of inputs) {
       ...(pageCount ? { pdfPages: pageCount } : {}),
       flags,
       approvalRequired: true,
+      relatedArticle: related?.path || '',
     };
     const review = duplicatePath || priorHashPath ? null : await prepareReview({
       root: AUTOMATION_DIR, record, text, buffer, sourcePath: absolute,
@@ -295,6 +304,7 @@ if (errors.length) {
 lines.push('## پرونده‌های بازبینی محلی', '', ...[...new Set(pending.map(f => f.review))].map(p => '- ' + p), '');
 lines.push('## نگاشت سایت', '', '- «برای همه» → `everyone`', '- پروژه‌های مطالعاتی → `alphabet`، `failsafe` یا `abrz` بر اساس نام/محتوا', '- مطالعات متفرقه → `professionals`', '- دفترچهٔ یادگیری → `notebook`', '', 'فایل‌های تصویر فقط شناسایی می‌شوند؛ OCR، بررسی مجوز و تشخیص اطلاعات بیمار خودکار نیست.', '');
 await writeFile(REPORT_PATH, lines.join('\n'), 'utf8');
+if (candidates.length || errors.length) await writeFile(path.join(REPORT_DIR, now.replaceAll(':','-')+'.md'),lines.join('\n'),'utf8');
 const temporaryState = STATE_PATH + '.' + process.pid;
 await writeFile(temporaryState, JSON.stringify(state, null, 2), 'utf8');
 await rename(temporaryState, STATE_PATH);
