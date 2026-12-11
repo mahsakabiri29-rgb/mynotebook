@@ -9,7 +9,8 @@ import * as pdfjs from 'pdfjs-dist/legacy/build/pdf.mjs';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 const INBOX = path.resolve(process.env.DENTOTALK_CONTENT_INBOX || path.join(ROOT, 'inbox'));
-const AUTOMATION_DIR = path.join(ROOT, '.automation', ...(process.argv.includes('--fixture') ? ['trial'] : []));
+const AUTOMATION_DIR = process.argv.includes('--fixture') ? path.dirname(INBOX) : path.join(ROOT, '.automation');
+if (process.argv.includes('--fixture') && !AUTOMATION_DIR.startsWith(path.join(ROOT,'.automation')+path.sep)) throw Error('Fixture must be private');
 const REPORT_DIR = path.join(AUTOMATION_DIR, 'reports');
 const STATE_PATH = path.join(AUTOMATION_DIR, 'content-intake-state.json');
 const REPORT_PATH = path.join(REPORT_DIR, 'latest-report.md');
