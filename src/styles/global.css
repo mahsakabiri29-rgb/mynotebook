@@ -631,6 +631,25 @@ a:hover {
   line-height: 1.9;
 }
 
+/* لیست‌های مرتب در متن فارسی — شماره‌ها با رقم فارسی نمایش داده شوند
+   (fallback مرورگرهای قدیمی: رقم لاتین) */
+ol {
+  list-style-type: persian;
+}
+
+/* منابع انگلیسی — شمارهٔ لاتین بماند */
+.refs ol {
+  list-style-type: decimal;
+}
+
+/* تیتر کارت‌های مفهوم با محتوای فارسی (کلاس .en) — RTL، هم‌قدِ .ct */
+.concept-grid .concept .en {
+  font-weight: 800;
+  color: var(--accent);
+  font-size: 0.95rem;
+  margin-block-end: 0.3rem;
+}
+
 .concept-grid .concept .ct {
   font-weight: 800;
   color: var(--accent);
