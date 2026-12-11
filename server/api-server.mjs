@@ -144,6 +144,84 @@ const server = http.createServer(async (req, res) => {
   const pathname = url.pathname;
 
   try {
+    // 0. Appointment booking form (multipart: name, phone, problem, up to 3 photos)
+    if (pathname === '/api/appointment' && req.method === 'POST') {
+      const contentType = String(req.headers['content-type'] || '');
+      if (!contentType.includes('multipart/form-data')) {
+        return sendJson(res, 400, { error: 'فرم نامعتبر است.' });
+      }
+
+      // خواندن multipart ساده با Busboy در صورت موجود بودن؛ وگرنه خطای راهنما
+      let Busboy;
+      try {
+        ({ default: Busboy } = await import('busboy'));
+      } catch {
+        return sendJson(res, 500, { error: ' busboy نصب نشده است.' });
+      }
+
+      const bb = Busboy({
+        headers: req.headers,
+        limits: { files: 3, fileSize: 5 * 1024 * 1024 },
+      });
+
+      const fields = {};
+      /** @type {Array<import('nodemailer').SendMailOptions['attachments'][number]>} */
+      const attachments = [];
+
+      await new Promise((resolve, reject) => {
+        bb.on('field', (name, val) => {
+          fields[name] = String(val).slice(0, 1200);
+        });
+        bb.on('file', (name, stream, info) => {
+          const chunks = [];
+          stream.on('data', (c) => chunks.push(c));
+          stream.on('end', () => {
+            if (chunks.length) {
+              attachments.push({
+                filename: `photo-${attachments.length + 1}-${info.filename || 'image'}`.slice(0, 120),
+                content: Buffer.concat(chunks),
+                contentType: info.mimeType || 'application/octet-stream',
+              });
+            }
+          });
+        });
+        bb.on('error', reject);
+        bb.on('close', resolve);
+        req.pipe(bb);
+      });
+
+      if (fields.website) {
+        return sendJson(res, 200, { ok: true }); // honeypot
+      }
+
+      const name = (fields.name || '').trim();
+      const phone = (fields.phone || '').trim();
+      const problem = (fields.problem || '').trim() || '—';
+
+      if (!name || !phone) {
+        return sendJson(res, 400, { error: 'نام و شماره تماس الزامی است.' });
+      }
+
+      if (mailer && ADMIN_EMAIL) {
+        await mailer.sendMail({
+          from: `"Dentotalk نوبت" <${SMTP_USER}>`,
+          to: ADMIN_EMAIL,
+          subject: `درخواست نوبت جدید — ${name}`,
+          html: `<div dir="rtl" style="font-family:Tahoma,sans-serif;line-height:1.9;color:#1c212b;max-width:560px">
+            <h3 style="color:#1b468c">درخواست نوبت جدید از dentotalk.ir</h3>
+            <p><strong>نام:</strong> ${escapeHtml(name)}</p>
+            <p><strong>تلفن:</strong> <span dir="ltr">${escapeHtml(phone)}</span></p>
+            <p><strong>شرح مشکل:</strong></p>
+            <div style="background:#f7f9fc;border:1px solid #e5e8ee;border-radius:10px;padding:12px 16px;margin:12px 0;white-space:pre-wrap">${escapeHtml(problem)}</div>
+            <p>${attachments.length ? `${attachments.length} عکس پیوست دارد.` : 'بدون عکس.'}</p>
+          </div>`,
+          attachments,
+        });
+      }
+
+      return sendJson(res, 201, { ok: true });
+    }
+
     // 1. Visit counter
     if (pathname === '/api/visits' && req.method === 'POST') {
       const body = await readJsonBody(req);
