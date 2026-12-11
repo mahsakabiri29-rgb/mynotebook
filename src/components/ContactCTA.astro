@@ -1,0 +1,103 @@
+---
+// کارت «تماس و نوبت» — اطلاعات واقعی مطب از config؛ در صفحات خدمات استفاده می‌شود
+import { SITE } from '../config';
+---
+
+<aside class="cta" aria-label="تماس با مطب و دریافت نوبت">
+  <p class="cta-k">تماس و نوبت</p>
+  <p class="cta-title">برای مشاوره یا رزرو نوبت با مطب در تماس باشید.</p>
+  <ul class="cta-list">
+    <li>
+      <span class="cta-l">تلفن مطب</span>
+      <a href={SITE.author.phoneHref} class="cta-phone" dir="ltr">{SITE.author.phoneDisplay}</a>
+    </li>
+    <li>
+      <span class="cta-l">نشانی</span>
+      <span>{SITE.author.address}</span>
+    </li>
+    <li>
+      <span class="cta-l">اینستاگرام</span>
+      <a href={SITE.author.instagramUrl} target="_blank" rel="noopener noreferrer" dir="ltr">@{SITE.author.instagram}</a>
+    </li>
+  </ul>
+  <p class="cta-note">
+    تشخیص نوع درمان مناسب شما پس از معاینه و در صورت نیاز رادیوگرافی مشخص می‌شود.
+  </p>
+</aside>
+
+<style>
+  .cta {
+    --cta-c: var(--sec-coral, #c2574a);
+    background: var(--paper);
+    border: 1px solid color-mix(in srgb, var(--cta-c) 35%, var(--line));
+    border-inline-start: 4px solid var(--cta-c);
+    border-radius: 14px;
+    padding: 1.35rem 1.5rem 1.5rem;
+    margin-block: 2.25rem;
+  }
+
+  .cta-k {
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    color: var(--cta-c);
+    margin-block-end: 0.3rem;
+  }
+
+  .cta-title {
+    font-size: 1.02rem;
+    font-weight: 700;
+    color: var(--ink);
+    margin-block-end: 1rem;
+  }
+
+  .cta-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+  }
+
+  .cta-list li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.4rem 0.9rem;
+    font-size: 0.94rem;
+    color: var(--ink);
+  }
+
+  .cta-l {
+    flex: none;
+    min-inline-size: 5.6rem;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--ink-faint);
+  }
+
+  .cta-phone {
+    font-weight: 800;
+    font-size: 1.05rem;
+    color: var(--cta-c);
+    text-decoration: none;
+  }
+
+  .cta-phone:hover {
+    text-decoration: underline;
+  }
+
+  .cta-list a {
+    color: var(--accent);
+    font-weight: 600;
+  }
+
+  .cta-note {
+    margin-block-start: 1.1rem;
+    padding-block-start: 0.9rem;
+    border-block-start: 1px dashed var(--line-strong);
+    font-size: 0.83rem;
+    color: var(--ink-soft);
+  }
+</style>

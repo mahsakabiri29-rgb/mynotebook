@@ -1,0 +1,62 @@
+---
+// برد کرامب (مسیر صفحه) — نان ریزهٔ ناوبری برای صفحات داخلی
+interface Crumb {
+  label: string;
+  href?: string;
+}
+
+interface Props {
+  items: Crumb[];
+}
+
+const { items } = Astro.props;
+---
+
+<nav class="crumbs" aria-label="مسیر صفحه">
+  <a href="/">خانه</a>
+  {
+    items.map((c) => (
+      <>
+        <span class="sep" aria-hidden="true">›</span>
+        {c.href ? <a href={c.href}>{c.label}</a> : <span class="here">{c.label}</span>}
+      </>
+    ))
+  }
+</nav>
+
+<style>
+  .crumbs {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.82rem;
+    color: var(--ink-faint);
+    padding-block: 1.1rem 0.4rem;
+  }
+
+  .crumbs a {
+    color: var(--ink-soft);
+    text-decoration: none;
+    transition: color 0.2s ease;
+  }
+
+  .crumbs a:hover {
+    color: var(--accent);
+    text-decoration: underline;
+  }
+
+  .crumbs .sep {
+    color: var(--line-strong);
+    font-size: 0.75rem;
+  }
+
+  .crumbs .here {
+    color: var(--ink);
+    font-weight: 600;
+    max-inline-size: 22rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+</style>
