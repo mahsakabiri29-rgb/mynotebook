@@ -1,9 +1,11 @@
 ---
-// نمایش یک یادداشت/مقاله: سرصفحه + متن + نشان نوع + مقالهٔ مرجع + منابع + سابقهٔ تغییرات
-import { render } from 'astro:content';
+// نمایش یک یادداشت/مقاله: بردکرامب + سرصفحه + متن + نشان نوع + مقالهٔ مرجع + منابع + مطالب مرتبط
+import { render, getCollection } from 'astro:content';
 import type { CollectionEntry } from 'astro:content';
 import Base from '../layouts/Base.astro';
+import Breadcrumb from './Breadcrumb.astro';
 import Comments from './Comments.astro';
+import ArticleCard from './ArticleCard.astro';
 import { SECTIONS, NOTE_KINDS, type SectionKey, type NoteKind } from '../config';
 import { faDate, readingMinutes, toFa, splitDualTitle } from '../lib/format';
 
@@ -20,14 +22,57 @@ const minutes = readingMinutes(post.body ?? '');
 const backHref = isNotebook ? '/notebook' : section!.href;
 const backLabel = isNotebook ? 'دفترچهٔ یادگیری' : section!.title;
 
+// مطالب مرتبط: بیشترین اشتراک برچسبی با این مطلب، حداکثر ۳ مورد
+const relatedColls = ['everyone', 'professionals', 'failsafe', 'abrz', 'notebook'] as const;
+const others = (
+  await Promise.all(relatedColls.map((c) => getCollection(c, (p) => !p.data.draft)))
+).flat();
+const myTags = post.data.tags.map((t) => t.toLowerCase());
+const related = others
+  .filter((p) => p.id !== post.id || p.collection !== post.collection)
+  .map((p) => ({
+    p,
+    score: p.data.tags.filter((t) => myTags.includes(t.toLowerCase())).length,
+  }))
+  .filter((r) => r.score > 0)
+  .sort((a, b) => b.score - a.score || b.p.data.pubDate.valueOf() - a.p.data.pubDate.valueOf())
+  .slice(0, 3)
+  .map((r) => r.p);
+
 // اگر عنوان شامل «—» باشد (الگوی «عنوان اصلی — پرسش فارسی»)، دو تکه را
 // جدا نمایش می‌دهیم: تکهٔ انگلیسی LTR و پرسش فارسی RTL — با طراحی دوخطی.
 const titleParts = splitDualTitle(post.data.title);
+
+const articleSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: post.data.title,
+  description: post.data.description || undefined,
+  datePublished: post.data.pubDate.toISOString(),
+  dateModified: (post.data.updated ?? post.data.pubDate).toISOString(),
+  inLanguage: 'fa-IR',
+  author: {
+    '@type': 'Person',
+    name: 'دکتر مهسا کبیری سامانی',
+  },
+  publisher: {
+    '@type': 'Person',
+    name: 'دکتر مهسا کبیری سامانی',
+  },
+  mainEntityOfPage: `https://dentotalk.ir${Astro.url.pathname}`,
+};
 ---
 
 <Base title={`${post.data.title} — `} description={post.data.description}>
+  <script type="application/ld+json" set:html={JSON.stringify(articleSchema)} />
   <div class="progress" aria-hidden="true"><span id="pbar"></span></div>
   <article class="article container">
+    <Breadcrumb
+      items={[
+        { label: backLabel, href: backHref },
+        ...(titleParts ? [{ label: titleParts.fa }] : []),
+      ]}
+    />
     <header class="head">
       <p class="kicker">
         {isNotebook ? <span class="kind-badge">{kindLabel}</span> : section!.title}
@@ -110,6 +155,17 @@ const titleParts = splitDualTitle(post.data.title);
     }
 
     <Comments slug={Astro.url.pathname} title={post.data.title} />
+
+    {
+      related.length > 0 && (
+        <section class="related" aria-label="مطالب مرتبط">
+          <h2>مطالب مرتبط</h2>
+          {related.map((p) => (
+            <ArticleCard post={p} />
+          ))}
+        </section>
+      )
+    }
 
     <p class="back">
       <a href={backHref}>بازگشت به {backLabel}</a>
