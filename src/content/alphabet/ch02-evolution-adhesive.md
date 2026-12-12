@@ -54,21 +54,18 @@ changelog:
 **بازطراحی آموزشی (برای مرور سریع):**
 
 <!-- ⚠️ تصویر آموزشی — بازطراحی ساده‌شدهٔ Fig 1 مقاله؛ تصویر واقعی مقاله نیست -->
-<figure class="anim reveal">
-  <svg viewBox="0 0 660 210" style="max-width:660px;direction:rtl;display:block;margin-inline:auto;overflow:visible">
-    <line x1="30" y1="105" x2="630" y2="105" stroke="#0f3a4a" stroke-width="2.5"/>
-    <g font-size="10" text-anchor="middle">
-      <circle cx="60" cy="105" r="6" fill="#5d8dab"/><text x="60" y="82" font-weight="700" fill="#0f3a4a">۱۹۵۱</text><text x="60" y="128" fill="#5b6472">Hagger: GPDM</text>
-      <circle cx="160" cy="105" r="6" fill="#17706e"/><text x="160" y="82" font-weight="700" fill="#0f3a4a">۱۹۵۵</text><text x="160" y="128" fill="#5b6472">Buonocore: acid-etch</text>
-      <circle cx="262" cy="105" r="6" fill="#8a93a3"/><text x="262" y="82" font-weight="700" fill="#0f3a4a">۱۹۷۹–۸۴</text><text x="262" y="128" fill="#5b6472">total-etch · hybrid layer · 10-MDP</text>
-      <circle cx="375" cy="105" r="6" fill="#1b4079"/><text x="375" y="82" font-weight="700" fill="#0f3a4a">اوایل ۱۹۹۰</text><text x="375" y="128" fill="#5b6472">3-step E&amp;R (نسل ۴)</text>
-      <circle cx="470" cy="105" r="6" fill="#1b4079"/><text x="470" y="82" font-weight="700" fill="#0f3a4a">دههٔ ۲۰۰۰</text><text x="470" y="128" fill="#5b6472">ساده‌سازی: 2-step E&amp;R · 2-SE · 1-SE</text>
-      <circle cx="565" cy="105" r="6" fill="#0f3a4a"/><text x="565" y="82" font-weight="700" fill="#0f3a4a">۲۰۱۰ →</text><text x="565" y="128" fill="#5b6472">Universal · self-adhesive</text>
-    </g>
-    <path d="M60 60 C 200 20, 460 20, 590 55" fill="none" stroke="#17706e" stroke-width="1.6" stroke-dasharray="5 4"/>
-    <text x="320" y="24" text-anchor="middle" font-size="10.5" font-weight="700" fill="#17706e">هدف مشترک همهٔ نسل‌ها: bonding ساده‌تر، باند قوی‌تر و بادوام‌تر به dentin</text>
-  </svg>
-  <figcaption>تصویر آموزشی (بازطراحی ساده‌شدهٔ خط زمانی Fig 1 مقاله — تصویر واقعی مقاله نیست): شش ایستگاه کلیدی از ۱۹۵۱ تا امروز.</figcaption>
+<figure id="adhesive-history" class="adhesive-history" aria-labelledby="history-title">
+  <h3 id="history-title">خط زمانی تکامل ادهزیوها</h3>
+  <p>هدف مشترک همهٔ نسل‌ها، bonding ساده‌تر و باند قوی‌تر و بادوام‌تر به dentin است.</p>
+  <ol>
+    <li><strong>۱۹۵۱</strong><span dir="ltr">Hagger · GPDM</span></li>
+    <li><strong>۱۹۵۵</strong><span dir="ltr">Buonocore · acid-etch</span></li>
+    <li><strong>۱۹۷۹ تا ۱۹۸۴</strong><span dir="ltr">Total-etch · hybrid layer · <bdi dir="ltr">10-MDP</bdi></span></li>
+    <li><strong>اوایل دههٔ ۱۹۹۰</strong><span>نسل ۴ · <bdi dir="ltr">3-step E&amp;R</bdi></span></li>
+    <li><strong>دههٔ ۲۰۰۰</strong><span>ساده‌سازی · <span dir="ltr"><bdi dir="ltr">2-step E&amp;R</bdi> · <bdi dir="ltr">2-SE</bdi> · <bdi dir="ltr">1-SE</bdi></span></span></li>
+    <li><strong>از ۲۰۱۰</strong><span dir="ltr">Universal · self-adhesive</span></li>
+  </ol>
+  <figcaption>مرور آموزشی شش ایستگاه بر اساس شکل ۱ مقالهٔ <bdi>Van Meerbeek</bdi> و همکاران (۲۰۲۰)</figcaption>
 </figure>
 
 ## ۴. یافته‌ها و پیام‌های کلیدی

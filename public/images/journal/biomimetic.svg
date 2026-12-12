@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 200" stroke-linecap="round" stroke-linejoin="round">
+  <title>بازسازی لایه‌های یک کاسپ با الگوی دندان طبیعی</title>
+  <defs>
+    <pattern id="dots" width="6" height="6" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r=".95" fill="#396678" opacity=".34"/>
+    </pattern>
+    <linearGradient id="dentin" x1="0" x2="0.8" y1="0" y2="1">
+      <stop stop-color="#ffe4a8"/><stop offset="1" stop-color="#eeb461"/>
+    </linearGradient>
+    <pattern id="hatch" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(32)">
+      <path d="M1 0V4" stroke="#193754" stroke-width=".8" opacity=".38"/>
+    </pattern>
+  </defs>
+  <rect width="360" height="200" fill="#e9f4f1"/>
+  <circle cx="174" cy="100" r="85" fill="#c2e4dc"/>
+  <circle cx="184" cy="100" r="92" fill="none" stroke="#779aa1"/>
+  <circle cx="243" cy="122" r="55" fill="url(#dots)"/>
+  <circle cx="67" cy="133" r="4" fill="#207d79"/>
+  <circle cx="288" cy="59" r="5" fill="#ed9876" stroke="#193754"/>
+  <g stroke="#193754" stroke-width="2.6" fill="none">
+    <!-- Natural crown, roots and the preserved contour of the cusp -->
+    <path d="M174 51C158 49 151 36 130 40C104 44 100 69 113 94Q121 108 123 119C125 137 129 156 142 175C149 185 157 183 157 171C156 144 162 122 174 122C187 122 193 142 196 168C198 186 208 186 215 167C222 148 222 129 226 112Q229 99 235 89L209 86Q192 84 190 69L188 58Z" fill="#fffdf5"/>
+    <path d="M114 53Q105 67 117 95L125 109L137 104Q115 83 119 65ZM125 115Q136 162 147 176Q134 158 130 112Z" fill="url(#hatch)" stroke="none"/>
+    <path d="M145 175C128 141 134 121 125 96C118 75 119 55 133 55C151 55 157 69 177 66L188 64C190 83 200 88 220 88Q213 109 211 137Q209 156 203 174C199 126 186 111 173 111C152 111 147 139 150 175Z" fill="url(#dentin)" stroke="#91633d" stroke-width="1.7"/>
+    <path d="M150 177Q144 132 151 111C155 98 144 81 139 71C156 77 161 88 173 88C181 88 184 82 188 81Q188 91 199 97C205 105 205 136 204 173C200 120 188 106 174 105Q148 102 150 177Z" fill="#ec9077" stroke-width="1.9"/>
+    <path d="M150 156Q154 89 173 97Q199 92 203 155M170 96L155 85" stroke="#b65646" stroke-width="1.2"/>
+    <path d="M129 69L135 75M124 78L141 88M126 89L141 95M130 102L144 103M134 116L144 112M136 128L142 122M152 65L160 75M173 71V81M182 71L179 78M213 94L208 99M211 105L208 108" stroke="#ab7a43" stroke-width="1.15"/>
+    <path d="M120 105L128 103M214 105L227 107M164 48Q178 51 178 56" stroke-width="1.65"/>
+    <!-- The lifted fragment follows the same outer layer and dentin boundary -->
+    <path d="M188 58L206 36M235 89L253 67M220 88L238 66" stroke="#176963" stroke-width="1.7" stroke-dasharray="3 4"/>
+    <path d="M206 36C219 33 230 15 246 23C261 30 264 50 253 67L227 64Q210 62 208 47Z" fill="#fbfffc"/>
+    <path d="M208 43C220 44 235 29 240 39Q246 47 238 65L227 64Q211 62 208 47Z" fill="#80cbb8" stroke="#146962" stroke-width="1.9"/>
+    <path d="M215 47Q231 45 235 41M236 48L222 54M235 56L231 59" stroke="#25726e" stroke-width="1.5"/>
+    <path d="M206 36L208 47Q210 62 227 64L253 67" stroke="#193754"/>
+    <path d="M238 25Q252 26 255 40" stroke="#a2d4d0" stroke-width="3.1"/>
+    <path d="M90 41V59M81 50H99M102 32V40M98 36H106" stroke="#216c6e" stroke-width="2.1"/>
+  </g>
+</svg>

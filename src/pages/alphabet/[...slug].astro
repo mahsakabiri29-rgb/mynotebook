@@ -43,10 +43,15 @@ const total = (await getCollection('alphabet', (p) => !p.data.draft)).length;
           فصل {toFa(post.data.chapter)} از {toFa(total)}
           <span class="sep">·</span>
           <a href="/alphabet">الفبای ادهزیو دنتیستری</a>
+          <span class="sep">·</span>
+          <a href="/alphabet#timeline">خط زمانی الفبا</a>
         </p>
         <span class={`badge ${st.cls}`}>{st.fa}</span>
         <h1>{post.data.title}</h1>
         {post.data.description && <p class="dek"><ScientificText text={post.data.description} /></p>}
+        {post.id === 'ch02-evolution-adhesive' && (
+          <a class="history-link" href="#adhesive-history">مشاهدهٔ خط زمانی تکامل ادهزیوها ↓</a>
+        )}
         <p class="meta">
           <time datetime={post.data.pubDate.toISOString()}>{faDate(post.data.pubDate)}</time>
           {
@@ -228,6 +233,51 @@ const total = (await getCollection('alphabet', (p) => !p.data.draft)).length;
     line-height: 1.85;
   }
 
+  .history-link {display:inline-block; margin-block-end:.8rem; color:var(--p-petrol); font-weight:700; font-size:.94rem;}
+
+  .chapter :global(.adhesive-history) {
+    scroll-margin-block-start:8.5rem;
+    margin-inline:0;
+    text-align:start;
+    padding:clamp(1rem, 3vw, 1.65rem);
+    background:#f4f9f8;
+  }
+  .chapter :global(.adhesive-history h3) {margin:0 0 .4rem; color:var(--p-petrol);}
+  .chapter :global(.adhesive-history p) {font-size:.95rem; color:var(--ink-soft);}
+  .chapter :global(.adhesive-history ol) {list-style:none; margin:1.5rem .5rem 0 0; padding:0;}
+  .chapter :global(.adhesive-history li) {
+    position:relative;
+    display:grid;
+    grid-template-columns:8rem minmax(0,1fr);
+    gap:0 .6rem;
+    padding:0 1.25rem 1.1rem 0;
+    margin:0;
+    font-size:1rem;
+  }
+  .chapter :global(.adhesive-history li:not(:last-child)::after) {
+    content:'';
+    position:absolute;
+    inset:.9rem 0 -.9rem auto;
+    border-inline-start:2px solid #9ebfba;
+  }
+  .chapter :global(.adhesive-history li::before) {
+    content:'';
+    position:absolute;
+    z-index:1;
+    top:.65rem;
+    right:-.29rem;
+    width:.72rem;
+    height:.72rem;
+    border-radius:50%;
+    background:#146962;
+    box-shadow:0 0 0 3px #f4f9f8, 0 0 0 4px #75a89f;
+  }
+  .chapter :global(.adhesive-history bdi) {white-space:nowrap;}
+  .chapter :global(.adhesive-history strong) {color:#11665f;}
+  .chapter :global(.adhesive-history span) {text-align:right; overflow-wrap:anywhere;}
+  @media (max-width:38rem) {
+    .chapter :global(.adhesive-history li) {grid-template-columns:1fr;}
+  }
   .paper strong {
     color: var(--p-petrol);
   }

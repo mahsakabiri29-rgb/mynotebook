@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 200" stroke-linecap="round" stroke-linejoin="round">
+  <title>پوستهٔ سرامیکی نازک، روبه‌روی دندان پیشین</title>
+  <defs>
+    <pattern id="dots" width="6" height="6" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r=".95" fill="#396678" opacity=".34"/>
+    </pattern>
+    <linearGradient id="enamel" x1="0" y1="0" x2=".22" y2="1">
+      <stop stop-color="#f6e5c7"/><stop offset=".6" stop-color="#fffdf6"/><stop offset="1" stop-color="#e5eef0"/>
+    </linearGradient>
+    <linearGradient id="shell" x1="0" x2="1" y1="0" y2=".6">
+      <stop stop-color="#d5efed"/><stop offset=".36" stop-color="#fff"/><stop offset=".8" stop-color="#f3fcfa"/><stop offset="1" stop-color="#bad9e0"/>
+    </linearGradient>
+  </defs>
+  <rect width="360" height="200" fill="#eff3f7"/>
+  <circle cx="174" cy="100" r="85" fill="#cfdee9"/>
+  <circle cx="184" cy="100" r="92" fill="none" stroke="#779aa1"/>
+  <circle cx="243" cy="122" r="55" fill="url(#dots)"/>
+  <circle cx="67" cy="133" r="4" fill="#207d79"/>
+  <circle cx="288" cy="59" r="5" fill="#ed9876" stroke="#193754"/>
+  <g stroke="#193754" stroke-width="2.6" fill="none">
+    <!-- Gingival margin and adjacent anterior teeth -->
+    <path d="M83 51Q84 29 104 29Q176 17 251 33Q272 35 271 57Q271 70 251 82L95 81Q82 81 83 51Z" fill="#efaa99"/>
+    <path d="M89 66Q109 38 135 66Q163 16 198 65Q228 22 266 64" stroke="#ce786e" stroke-width="2.8"/>
+    <path d="M92 68C99 53 114 50 126 61C138 72 138 89 137 114Q137 127 129 129L106 127Q98 127 96 118Q89 85 92 68Z" fill="url(#enamel)"/>
+    <path d="M139 119C135 98 133 72 143 58C153 41 177 40 188 56Q200 69 198 106L197 126Q197 135 187 136L150 135Q140 134 139 119Z" fill="#f3d9ae"/>
+    <path d="M199 127L200 78C202 39 230 38 246 54C258 68 257 98 252 123Q251 134 239 134L208 136Q200 135 199 127Z" fill="url(#enamel)"/>
+    <path d="M97 77Q97 67 103 64M208 74Q208 58 222 56" stroke="white" stroke-width="5"/>
+    <path d="M121 65Q131 71 131 103M243 63Q251 75 245 95M181 61Q194 74 190 105" stroke="#c3a77f" stroke-opacity=".6" stroke-width="2"/>
+    <path d="M146 87Q146 54 164 54Q190 53 190 96L189 123Q189 129 184 129H156Q147 129 147 122Z" stroke="#af7945" stroke-dasharray="4 4" stroke-width="1.6"/>
+    <!-- The thin, slightly curved veneer sits in front of one incisor -->
+    <path d="M166 93Q168 146 199 158M159 103L166 93L176 102" stroke="#17635f" stroke-width="3.1"/>
+    <g transform="rotate(-12 230 139)">
+      <path d="M205 118C214 76 255 83 261 117Q268 145 259 176L216 179Q205 180 201 171Q197 135 205 118Z" fill="#87c7c5"/>
+      <path d="M210 119Q217 88 239 91C271 94 269 145 261 173Q259 177 252 177L219 177Q211 177 210 172Q204 141 210 119Z" fill="url(#shell)" stroke-width="2.3"/>
+      <path d="M213 166Q233 170 260 164M256 120Q259 140 255 153" stroke="#acd4d8" stroke-width="2"/>
+      <path d="M217 125Q218 109 230 103" stroke="white" stroke-width="5"/>
+    </g>
+    <path d="M275 105Q276 118 286 119Q276 120 275 133Q274 120 264 119Q274 118 275 105Z" fill="#edbb72" stroke-width="1.65"/>
+  </g>
+</svg>

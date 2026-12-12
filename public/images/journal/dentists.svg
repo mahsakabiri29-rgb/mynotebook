@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 200" stroke-linecap="round" stroke-linejoin="round">
+  <title>آینهٔ دندان‌پزشکی روی یادداشت مطالعهٔ دندان</title>
+  <defs>
+    <pattern id="dots" width="6" height="6" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r=".95" fill="#396678" opacity=".34"/>
+    </pattern>
+    <linearGradient id="glass" x1="0" x2="1" y1="0" y2="1">
+      <stop stop-color="#9bc9cc"/><stop offset=".48" stop-color="#e6f4f3"/><stop offset="1" stop-color="#9fc6d7"/>
+    </linearGradient>
+    <linearGradient id="steel">
+      <stop stop-color="#7b9dad"/><stop offset=".25" stop-color="#fff"/><stop offset=".64" stop-color="#c5dae0"/><stop offset="1" stop-color="#628698"/>
+    </linearGradient>
+    <pattern id="grip" width="5" height="6" patternUnits="userSpaceOnUse">
+      <path d="M0 0L5 6M5 0L0 6" stroke="#396379" stroke-width=".85"/>
+    </pattern>
+  </defs>
+  <rect width="360" height="200" fill="#ecf1f6"/>
+  <circle cx="174" cy="100" r="85" fill="#c2e2e1"/>
+  <circle cx="184" cy="100" r="92" fill="none" stroke="#779aa1"/>
+  <circle cx="243" cy="122" r="55" fill="url(#dots)"/>
+  <circle cx="67" cy="133" r="4" fill="#207d79"/>
+  <circle cx="288" cy="59" r="5" fill="#ed9876" stroke="#193754"/>
+  <g stroke="#193754" stroke-width="2.6" fill="none">
+    <!-- Paper and index tab -->
+    <g transform="rotate(10 201 102)">
+      <rect x="149" y="34" width="106" height="139" rx="6" fill="#287873"/>
+      <rect x="142" y="26" width="106" height="139" rx="4" fill="#fffdf5" stroke-width="2.4"/>
+      <path d="M215 26V50L223 44L231 50V26Z" fill="#f3a681" stroke-width="2"/>
+      <path d="M156 44H201M157 54H185" stroke-width="4"/>
+      <path d="M205 73H232M199 82H232M203 91H220M204 104H232M194 113H227M164 139H232M164 148H208" stroke="#668693" stroke-width="2.1"/>
+      <path d="M178 130L190 122L203 126L216 115L226 122L234 113" stroke="#19766f" stroke-width="2.5"/>
+      <circle cx="216" cy="115" r="3" fill="#ed9876" stroke-width="1.5"/>
+    </g>
+    <!-- Round dental mirror, angled shank and a cross-hatched handle -->
+    <path d="M138 90L148 118Q149 122 156 122L179 122L179 128L155 128Q145 128 142 122L132 92Z" fill="#c6dce1"/>
+    <g transform="translate(178 125) rotate(-56) scale(.91 1.14)">
+      <path d="M-5 -3H5L10 11V77Q10 86 0 86Q-10 86 -10 77V11Z" fill="url(#steel)"/>
+      <path d="M-9 19H9V65H-9Z" fill="url(#grip)" stroke-width="1.5"/>
+      <path d="M-8 10H8M-9 14H9M-9 69H9M-9 73H9" stroke-width="1.75"/>
+    </g>
+    <g transform="translate(129 77) rotate(-22) scale(.86 .78) translate(-137 -82)">
+    <circle cx="137" cy="86" r="48" fill="#5a899c"/>
+    <circle cx="137" cy="82" r="48" fill="#dfeced" stroke-width="3"/>
+    <circle cx="137" cy="82" r="41.5" fill="url(#glass)" stroke-width="1.7"/>
+    <path d="M101 78Q103 59 121 51M151 115Q164 110 169 99" stroke="#fff" stroke-width="3.1"/>
+    <g transform="rotate(-12 136 84)">
+      <path d="M137 60Q117 48 112 66Q109 73 117 86C120 92 120 111 126 111C131 111 130 87 137 87C144 87 142 110 149 110C155 110 154 94 158 85C172 57 152 51 137 60Z" fill="#fffdf5" stroke-width="2.4"/>
+      <path d="M132 58Q138 59 142 64M139 61L134 64" stroke-width="1.6"/>
+      <path d="M118 69Q120 61 125 62M155 73L152 82" stroke="#99cfc0" stroke-width="2.8"/>
+    </g>
+    </g>
+  </g>
+</svg>

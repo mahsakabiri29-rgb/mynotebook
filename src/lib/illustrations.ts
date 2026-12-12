@@ -1,6 +1,6 @@
 // Stable source ids, independent of order and translated heading text.
 const artwork: Record<string, string> = {
-  everyone:'brush', professionals:'study', notebook:'journal', services:'care',
+  everyone:'brush', professionals:'dentists', notebook:'journal', services:'care',
   alphabet:'bonding', failsafe:'repair', abrz:'layer', projects:'chemistry', reading:'reading',
   'ch01-deep-caries-removal':'focus', 'ch02-evolution-adhesive':'clock',
   'ch03-immediate-dentin-sealing':'bonding', 'ch03-self-etch-adhesives':'vial',
@@ -15,8 +15,8 @@ const artwork: Record<string, string> = {
   'idea-documentation-photo-protocol':'focus','lesson-rubber-dam-isodam':'care',
   'lesson-cavity-engineering-focus':'focus','lesson-success-vs-survival':'reading',
   'open-question-endodontically-treated-teeth':'root',
-  biomimetic:'layer', filling:'repair', implant:'implant', 'root-canal':'root',
-  veneers:'bonding', whitening:'care'
+  biomimetic:'biomimetic', filling:'repair', implant:'implant', 'root-canal':'root',
+  veneers:'veneers', whitening:'care'
 };
 export function illustration(section:string, id:string) {
   return Object.hasOwn(artwork, id) ? artwork[id] : artwork[section] ?? 'reading';

@@ -13,6 +13,8 @@ const chapters = (await getCollection('alphabet', (p) => !p.data.draft)).sort(
   (a, b) => a.data.chapter - b.data.chapter
 );
 
+const evolution = chapters.find(c => c.id === 'ch02-evolution-adhesive');
+
 const notes = (await getCollection('notebook', (p) => !p.data.draft))
   .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
   .slice(0, 4);
@@ -45,6 +47,16 @@ const desc: Record<string, string> = {
           <p class="k">پروژهٔ آموزشی · دفترچهٔ علمی من</p>
           <h1>The Alphabet of<br />Adhesive Dentistry</h1>
           <p class="fa-title">الفبای ادهزیو دنتیستری</p>
+          <nav class="chapter-nav" aria-label="دسترسی سریع به الفبای ادهزیو">
+            <a href="#timeline">
+              <svg width="22" height="18" viewBox="0 0 22 18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                <path d="M1 9H21 M4 9V4 M11 9V14 M18 9V4" />
+                <circle cx="4" cy="3" r="1.65" /><circle cx="11" cy="15" r="1.65" /><circle cx="18" cy="3" r="1.65" />
+              </svg>
+              خط زمانی الفبا
+            </a>
+            <a href="#chapters">فهرست فصل‌ها</a>
+          </nav>
           <p class="lede">
             این پروژه نه یک دورهٔ تجاری است و نه مرجع کامل؛ سندِ زندهٔ یک مسیر
             یادگیری مستمر است: خواندن مقاله‌های معتبر، تحلیل انتقادی شواهد،
@@ -68,6 +80,15 @@ const desc: Record<string, string> = {
       </div>
     </section>
 
+    <div class="container">
+      <PaperTimeline chapters={chapters} />
+      {evolution && (
+        <a class="evolution" href={`/alphabet/${evolution.id}#adhesive-history`}>
+          خط زمانی تکامل ادهزیوها در فصل {toFa(evolution.data.chapter)} ←
+        </a>
+      )}
+    </div>
+
     <!-- ── مسیر یادگیری ── -->
     <section class="container path reveal">
       <h2>مسیر یادگیری هر فصل</h2>
@@ -79,7 +100,7 @@ const desc: Record<string, string> = {
     </section>
 
     <!-- ── فصل‌ها ── -->
-    <section class="container chapters" aria-label="فصل‌ها">
+    <section id="chapters" class="container chapters" aria-label="فصل‌ها">
       <h2>فصل‌ها</h2>
       <div class="grid">
         {
@@ -108,10 +129,7 @@ const desc: Record<string, string> = {
       <p class="future">فصل‌های بعدی با پیش رفتن مسیر مطالعه به این فهرست اضافه می‌شوند.</p>
     </section>
 
-    <div class="container">
-      <PaperTimeline chapters={chapters} />
-      <ProjectNotes project="alphabet" />
-    </div>
+    <div class="container"><ProjectNotes project="alphabet" /></div>
 
     <!-- ── آخرین یادداشت‌ها ── -->
     <section class="container notes" aria-label="آخرین یادداشت‌ها">
@@ -162,7 +180,7 @@ const desc: Record<string, string> = {
     display: grid;
     grid-template-columns: 1fr;
     gap: 2.2rem;
-    padding-block: clamp(2.8rem, 9vh, 4.8rem);
+    padding-block: clamp(1.65rem, 5vh, 3rem);
     align-items: center;
   }
 
@@ -200,6 +218,42 @@ const desc: Record<string, string> = {
     font-size: 1.03rem;
     line-height: 2.05;
     max-inline-size: 34rem;
+  }
+
+  .chapter-nav {
+    display:flex;
+    flex-wrap:wrap;
+    gap:.6rem;
+    margin-block-end:1.1rem;
+  }
+
+  .chapter-nav a {
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:.55rem;
+    min-height:2.75rem;
+    border-radius:.6rem;
+    background:var(--p-petrol);
+    color:white;
+    font-weight:750;
+    font-size:.93rem;
+    padding:.3rem 1rem;
+    text-decoration:none;
+  }
+
+  .chapter-nav a + a {
+    background:#fff;
+    color:var(--p-petrol);
+    border:1px solid var(--p-line);
+  }
+
+  .chapter-nav a:hover {text-decoration:underline;}
+  .evolution {display:inline-block; font-size:.93rem; font-weight:700; color:#146962;}
+  #chapters {scroll-margin-block-start:6.5rem;}
+
+  @media(max-width:26rem){
+    .chapter-nav a {font-size:.84rem; padding:.3rem .6rem;}
   }
 
   .hero-meta {
