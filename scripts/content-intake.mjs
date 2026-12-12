@@ -22,6 +22,7 @@ const publishedAlphabet = new Map([
   ['21dfb8f1550cb172bda2717d8078a6df3a796022dcb7d5c203147a11449749ee','ch01-deep-caries-removal'],
   ['58b320b6c267b32befdb0533857c013249a36734acd87fe4344e29cfa9ee6f29','ch02-evolution-adhesive'],
   ['0815d71add1ca8f87196295cf88868fa49a17b4bc4363a5304cb91c265e9d268','ch03-immediate-dentin-sealing'],
+  ['5af1a85bf74f255a5692f04b76ce9f4f21107b5f3ef0f2d0c90f741451cc2181','ch03-self-etch-adhesives'],
 ]);
 
 if (!process.argv.includes('--dry-run')) {

@@ -21,15 +21,15 @@ const STATUS = {
 } as const;
 
 const img: Record<string, string> = {
-  1: '/images/alphabet/ch01-cover.png',
-  2: '/images/alphabet/ch02-cover.png',
-  3: '/images/alphabet/ch03-cover.png',
+  'ch01-deep-caries-removal': '/images/alphabet/ch01-cover.png',
+  'ch02-evolution-adhesive': '/images/alphabet/ch02-cover.png',
+  'ch03-immediate-dentin-sealing': '/images/alphabet/ch03-cover.png',
 };
 
-const desc: Record<number, string> = {
-  1: 'کجا باید تراش را متوقف کرد؟ شواهدِ انتخاب endpoint در حذف پوسیدگی عمیق.',
-  2: 'از acid-etch بونوکور (۱۹۵۵) تا restoratives خودچسبنده — تاریخ تحول adhesiveها.',
-  3: 'چرا دنتین تازه‌تراشیده را همان جلسهٔ تراش seal کنیم؟ چهار دلیل Magne + پروتکل کامل IDS.',
+const desc: Record<string, string> = {
+  'ch01-deep-caries-removal': 'کجا باید تراش را متوقف کرد؟ شواهدِ انتخاب endpoint در حذف پوسیدگی عمیق.',
+  'ch02-evolution-adhesive': 'از acid-etch بونوکور (۱۹۵۵) تا restoratives خودچسبنده — تاریخ تحول adhesiveها.',
+  'ch03-immediate-dentin-sealing': 'چرا دنتین تازه‌تراشیده را همان جلسهٔ تراش seal کنیم؟ چهار دلیل Magne + پروتکل کامل IDS.',
 };
 ---
 
@@ -83,7 +83,7 @@ const desc: Record<number, string> = {
           chapters.map((c, i) => (
             <a class="card reveal" href={`/alphabet/${c.id}`} style={`--d:${i * 0.1}s`}>
               <div class="card-img">
-                {img[c.data.chapter] && <img src={img[c.data.chapter]} alt="" loading="lazy" />}
+                {img[c.id] && <img src={img[c.id]} alt="" loading="lazy" />}
                 <span class="num">{String(c.data.chapter).padStart(2, '0')}</span>
                 <span class={`badge ${STATUS[c.data.status as keyof typeof STATUS].cls}`}>
                   {STATUS[c.data.status as keyof typeof STATUS].fa}
@@ -92,7 +92,7 @@ const desc: Record<number, string> = {
               <div class="card-body">
                 <p class="ch-k">Chapter {String(c.data.chapter).padStart(2, '0')}</p>
                 <h3>{c.data.title}</h3>
-                <p class="ch-d">{desc[c.data.chapter] ?? c.data.description}</p>
+                <p class="ch-d">{desc[c.id] ?? c.data.description}</p>
                 <p class="ch-meta">
                   <time datetime={c.data.pubDate.toISOString()}>{faDate(c.data.pubDate)}</time>
                   <span class="go">ورود به فصل ←</span>
@@ -319,6 +319,15 @@ const desc: Record<number, string> = {
   .card:hover .card-img img {
     filter: grayscale(0%);
     transform: scale(1.04);
+  }
+
+  .card-img .num:first-child {
+    inset: 0;
+    display: grid;
+    place-items: center;
+    font-size: 4.5rem;
+    background: var(--p-petrol);
+    text-shadow: none;
   }
 
   .card-img .num {
