@@ -3,6 +3,7 @@
 import { getCollection, render } from 'astro:content';
 import Artwork from '../../components/Artwork.astro';
 import { practice, siteUrl } from '../../lib/seo';
+import { servicePhoto } from '../../lib/service-photos';
 import Base from '../../layouts/Base.astro';
 import Breadcrumb from '../../components/Breadcrumb.astro';
 import ContactCTA from '../../components/ContactCTA.astro';
@@ -21,6 +22,7 @@ export async function getStaticPaths() {
 
 const { post } = Astro.props;
 const { Content } = await render(post);
+const hasPhoto = Boolean(servicePhoto(post.id));
 
 const procedureSchema = {
   '@context': 'https://schema.org',
@@ -40,13 +42,15 @@ const procedureSchema = {
     <Breadcrumb items={[{ label: 'خدمات مطب', href: '/services' }, { label: post.data.title }]} />
 
     <header class="head">
-      <Artwork section={post.collection} id={post.id} variant="heading" />
+      {!hasPhoto && <Artwork section={post.collection} id={post.id} variant="heading" />}
       <p class="kicker">خدمات مطب · Services</p>
       <h1>{post.data.title}</h1>
       {post.data.updated && (
         <p class="meta">آخرین بازنگری: <time>{faDate(post.data.updated)}</time></p>
       )}
     </header>
+
+    {hasPhoto && <Artwork section={post.collection} id={post.id} variant="service-hero" />}
 
     <div class="prose">
       <Content />

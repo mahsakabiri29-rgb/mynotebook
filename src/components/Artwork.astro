@@ -1,20 +1,34 @@
 ---
 import { illustration } from '../lib/illustrations';
+import { servicePhoto } from '../lib/service-photos';
 interface Props {
   section: string;
   id?: string;
-  variant?: 'thumb' | 'lead' | 'cover' | 'badge' | 'heading';
+  variant?: 'thumb' | 'lead' | 'cover' | 'badge' | 'heading' | 'service-hero';
 }
 const { section, id = '', variant = 'cover' } = Astro.props;
 const key = illustration(section, id);
+const hero = variant === 'service-hero';
+const photo = section === 'services' && (hero || variant === 'cover') ? servicePhoto(id) : undefined;
+const photoPath = photo && `/images/services/${photo.slug}`;
+const sizes = hero
+  ? '(max-width: 48rem) calc(100vw - 2.5rem), 42rem'
+  : id === 'biomimetic'
+    ? '(max-width: 42rem) calc(100vw - 5rem), 15rem'
+    : '(max-width: 37rem) calc(100vw - 5rem), 18rem';
 ---
 <img
-  class:list={['art', variant]}
-  src={'/images/journal/' + key + '.svg'}
-  width="360" height="200"
-  alt="" aria-hidden="true"
-  loading={variant === 'heading' || variant === 'lead' ? 'eager' : 'lazy'}
+  class:list={['art', variant, { photo }]}
+  src={photoPath ? `${photoPath}-${hero ? 960 : 480}.webp` : `/images/journal/${key}.svg`}
+  srcset={photoPath ? `${photoPath}-480.webp 480w, ${photoPath}-960.webp 960w` : undefined}
+  sizes={photo ? sizes : undefined}
+  width={photo?.width ?? 360}
+  height={photo?.height ?? 200}
+  alt={photo?.alt ?? ''}
+  aria-hidden={photo ? undefined : 'true'}
+  loading={hero || variant === 'heading' || variant === 'lead' ? 'eager' : 'lazy'}
   decoding="async"
+  style={photo && { '--photo-position': photo.position, '--photo-mobile-position': photo.mobilePosition }}
 />
 <style>
   .art {display:block;max-inline-size:100%;height:auto;object-fit:cover;border-radius:10px;}
@@ -23,9 +37,14 @@ const key = illustration(section, id);
   .heading {inline-size:10rem;}
   .badge {inline-size:6.25rem;aspect-ratio:1.14;float:left;margin:0 1rem .5rem 0;}
   .cover {inline-size:100%; aspect-ratio:1.92; margin-block-end:1rem;}
+  .photo {object-position:var(--photo-position);}
+  .service-hero {inline-size:100%; aspect-ratio:1.66; margin-block:1.25rem 1.65rem;}
   @media(max-width:38rem) {
     .thumb {inline-size:4.7rem; aspect-ratio:1; border-radius:8px;}
     .badge {inline-size:4.3rem; margin-inline-start:.6rem;}
     .lead,.heading {inline-size:6.2rem;aspect-ratio:1.2;margin:0 .9rem .5rem 0;}
+    .photo {object-position:var(--photo-mobile-position);}
+    .photo.cover {aspect-ratio:1.72;}
+    .service-hero {aspect-ratio:1.35; margin-block:1rem 1.25rem;}
   }
 </style>

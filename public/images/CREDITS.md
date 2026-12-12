@@ -20,3 +20,11 @@
   https://commons.wikimedia.org/wiki/File:SEM_of_smear_plug.jpg
 - `alphabet/sem-dentin-moist.jpg` — Pinkmanggis، «SEM of dentin that was kept moist after rinsing off the etchant»، Wikimedia Commons، مجوز CC BY-SA 4.0
   https://commons.wikimedia.org/wiki/File:SEM_of_dentin_that_was_kept_moist_after_rinsing_off_the_etchant.jpg
+
+## عکس‌های صفحات خدمات مطب
+
+نسخه‌های ۴۸۰ و ۹۶۰ پیکسلی از عکس‌های ارسالی دنتوتاک تهیه شده‌اند. مسئول سایت مجوز انتشار هر سه عکس را تأیید کرده است. نام عکاس در اطلاعات همراه فایل‌ها ذکر نشده است.
+
+- `services/root-canal-*.webp` — رادیوگرافی دندان در دستکش آبی.
+- `services/veneers-*.webp` — نمای نزدیک لبخند.
+- `services/biomimetic-*.webp` — دندان‌های آسیاب روی زمینهٔ آبی.
