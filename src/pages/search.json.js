@@ -27,6 +27,7 @@ function urlOf(p) {
 // سبک‌سازی مارک‌داون برای متن قابل‌جستجو
 const clean = (s) =>
   (s || '')
+    .replace(/<!--\s*dentotalk-source:\s*[a-f0-9]{64}\s*-->/g, '')
     .replace(/:::[a-z]+\s*$/gm, '')
     .replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')
     .replace(/[#>*`|]/g, ' ')
