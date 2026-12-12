@@ -22,7 +22,8 @@ export async function getStaticPaths() {
 
 const { post } = Astro.props;
 const { Content } = await render(post);
-const hasPhoto = Boolean(servicePhoto(post.id));
+const photo = servicePhoto(post.id);
+const hasComparison = post.id === 'filling';
 
 const procedureSchema = {
   '@context': 'https://schema.org',
@@ -42,7 +43,7 @@ const procedureSchema = {
     <Breadcrumb items={[{ label: 'خدمات مطب', href: '/services' }, { label: post.data.title }]} />
 
     <header class="head">
-      {!hasPhoto && <Artwork section={post.collection} id={post.id} variant="heading" />}
+      {!photo && !hasComparison && <Artwork section={post.collection} id={post.id} variant="heading" />}
       <p class="kicker">خدمات مطب · Services</p>
       <h1>{post.data.title}</h1>
       {post.data.updated && (
@@ -50,13 +51,24 @@ const procedureSchema = {
       )}
     </header>
 
-    {hasPhoto && <Artwork section={post.collection} id={post.id} variant="service-hero" />}
+    {photo && (
+      <figure class:list={['service-photo', { 'credited-photo': photo.credit }]}>
+        <Artwork section={post.collection} id={post.id} variant="service-hero" />
+        {photo.credit && (
+          <figcaption class="photo-credit">
+            عکس از <a href={photo.credit.source} lang="en" dir="ltr">{photo.credit.author}</a>
+            <span aria-hidden="true"> · </span>
+            <a href={photo.credit.licenseUrl} lang="en" dir="ltr">{photo.credit.license}</a>
+          </figcaption>
+        )}
+      </figure>
+    )}
+
+    {hasComparison && <ServiceCases />}
 
     <div class="prose">
       <Content />
     </div>
-
-    <ServiceCases />
 
     <BookingForm serviceTitle={post.data.title} />
 
@@ -84,6 +96,15 @@ const procedureSchema = {
     color: var(--ink-faint);
     font-size: 0.85rem;
   }
+
+  .service-photo { margin-inline: 0; }
+  .credited-photo :global(img.service-hero) { margin-block-end: 0.35rem; }
+  .photo-credit {
+    margin-block-end: 1.65rem;
+    color: var(--ink-soft);
+    font-size: 0.8rem;
+  }
+  .photo-credit a { color: inherit; }
 
   .all {
     margin-block: 2rem 3.5rem;

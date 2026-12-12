@@ -28,3 +28,8 @@
 - `services/root-canal-*.webp` — رادیوگرافی دندان در دستکش آبی.
 - `services/veneers-*.webp` — نمای نزدیک لبخند.
 - `services/biomimetic-*.webp` — دندان‌های آسیاب روی زمینهٔ آبی.
+
+- `services/filling-before.webp` و `services/filling-after.webp` — عکس‌های ارسالی دنتوتاک از دندان ۵. انتشار برش‌ها با رضایت بیمار تأیید شده است.
+- `services/practice-portrait.webp` و `mahsa-kabiri.webp` — عکس‌های دکتر مهسا کبیری سامانی، ارسالی صاحب سایت برای انتشار در صفحهٔ خدمات و صفحهٔ اصلی. کادر عکس حین کار به دندان‌پزشک محدود شده است.
+- `services/implant-*.webp` — Tiia Monto، «Dental implants»، [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Dental_implants.jpg)، [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). تغییر اندازه و تبدیل به WebP، با برش نمایشی در کارت.
+- `services/whitening-*.webp` — Jameswasswa، «Preparing Teeth Whitening Materials for Dental Treatment»، [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Preparing_Teeth_Whitening_Materials_for_Dental_Treatment.jpg)، [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). تغییر اندازه و تبدیل به WebP، با برش نمایشی در کارت. نسخه‌های WebP زیر همین مجوز عرضه می‌شوند.
