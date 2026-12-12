@@ -1,6 +1,6 @@
 ---
 title: 'Li 2010 — نقش مونومرهای عملکردی در باند به مینا: ABRZ و عملکرد باند'
-description: 'MDP در هر جزء adhesive که باشد ABRZ می‌سازد؛ بدون MDR هیچ ABRZای نیست — و P–P مستعد erosion قیفی‌شکل در حاشیه.'
+description: 'در گروه‌های این مطالعه، ABRZ با وجود MDP در پرایمر یا باند دیده شد. گروه P–P بدون MDP در حاشیه الگوی فرسایش قیفی‌شکل داشت.'
 pubDate: 2026-11-11
 kind: reading-note
 paper: 'Li N, Nikaido T, Takagaki T, Sadr A, Makishi P, Chen J, Tagami J. The role of functional monomers in bonding to enamel: Acid–base resistant zone and bonding performance. Journal of Dentistry 2010;38(9):722–730. DOI: 10.1016/j.jdent.2010.05.015'
@@ -112,10 +112,8 @@ primer با Phenyl-P (اسیدی‌تر، pH=1.3) → اچ عمیق‌تر و م
 :::interpretation
 
 ۱. این مقاله برای پروژهٔ [ABRZ](/professionals/abrz) سنگ بناست: نشان می‌دهد
-   ABRZ روی مینا یک خاصیت سیستم MDP است، نه یک پدیدهٔ عمومی هر adhesive —
-   و در غیاب مونومر مناسب، حاشیه در برابر چالش اسیدی عریان می‌شود (erosion
-   قیفی‌شکل P–P؛ تصویر دقیقاً همان چیزی است که در secondary carries حاشیه‌ای
-   می‌ترسیم).
+   در فرمول‌های آزمایش‌شده، ABRZ روی مینا در گروه‌های حاوی MDP دیده شد.
+   فرسایش قیفی‌شکل گروه P–P یادآور پوسیدگی ثانویهٔ حاشیه‌ای است. این الگو در نمونه‌های آزمایشگاهی ثبت شد و بروز پوسیدگی در بیماران را نشان نمی‌دهد.
 
 ۲. نکتهٔ ظریف: bond strength و ABRZ لزوماً با هم هم‌راستا نیستند — P–M
    ضخیم‌ترین ABRZ را داشت ولی bond strength اش با P–P (بدون ABRZ مؤثر) تفاوت
@@ -141,7 +139,7 @@ primer با Phenyl-P (اسیدی‌تر، pH=1.3) → اچ عمیق‌تر و م
   عاج) — پروتکل نوپا.
 - فقط یک جفت مونومر (MDP/Phenyl-P) و یک خانوادهٔ فرمولاسیون؛ تعمیم به
   مونومرهای دیگر (مثل 4-MET) مستند نیست.
-- پیوند ABRZ با secondary carries بالینی، باز هم در این مقاله فرض است نه
+- پیوند ABRZ با secondary caries بالینی، باز هم در این مقاله فرض است نه
   نتیجه.
 
 :::

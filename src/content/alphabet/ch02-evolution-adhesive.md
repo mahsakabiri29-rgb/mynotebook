@@ -74,7 +74,7 @@ changelog:
 
 :::evidence
 
-هر مادهٔ چسبنده به بافت دندان روی سه پایه استوار است: **SURFACE WETTING** (تنجیدن سطح؛ تنش سطحی مایع باید کمتر از انرژی سطحی بستر باشد)، **MICRORETENTION** (interlocking میکرومکانیکال — با roughening مکانیکی یا self-etch شیمیایی) و **CHEMICAL INTERACTION** (مستقیم‌ترین تماس ممکن بین اتم‌ها و مولکول‌ها؛ باند بالاتر نمی‌دهد اما افت باند با aging را مهار می‌کند). برای bonding بادوام باید clinically از هر سه به‌طور بهینه استفاده کرد.
+مقاله برای اتصال به بافت دندان سه مفهوم را بررسی می‌کند. **SURFACE WETTING** یعنی ترشوندگی سطح و پخش‌شدن مادهٔ چسبنده روی آن. **MICRORETENTION** گیر میکرومکانیکی در ناهمواری‌های ریز سطح است. **CHEMICAL INTERACTION** به برهم‌کنش شیمیایی مادهٔ چسبنده با بافت دندان اشاره دارد و می‌تواند در پایداری اتصال نقش داشته باشد.
 
 :::
 
@@ -141,7 +141,7 @@ changelog:
 <div class="concept"><p class="ct">Nanoleakage</p><p>نفوذ یون‌ها/مولکول‌های کوچک به hybrid layerهای اشباع‌نشدهٔ رزین، بدون gap حاشیه‌ای (Sano 1995) — مکانیسم اصلی تخریب باند روی dentin.</p></div>
 <div class="concept"><p class="ct">AD Concept</p><p>مفهوم Adhesion–Decalcification (Yoshida 2001): سرنوشت مولکول اسیدی با HAp به پایداری نمک monomer-Ca بستگی دارد — مسیر adhesion در برابر مسیر decalcification.</p></div>
 <div class="concept"><p class="ct">10-MDP &amp; Nanolayering</p><p>مؤثرترین مونومر عملکردی امروز: پیوند یونی پایدار به Caِ HAp + خودآرایی در لایه‌های نانومتری ~۴ نانومتری نمک 10-MDP-Ca — پایهٔ شیمیایی باند بادوام mild SEها.</p></div>
-<div class="concept"><p class="ct">Selective Enamel Etching</p><p>اچ انخابتیِ فقط enamel با فسفریک پیش از mild SE — جبران ضعف self-etch روی enamel، بدون آسیب به dentin.</p></div>
+<div class="concept"><p class="ct">Selective Enamel Etching</p><p>اچ انتخابی مینا با اسید فسفریک پیش از کاربرد ادهزیو سلف‌اچ ملایم. در این روش اسید فسفریک به مینا محدود می‌شود.</p></div>
 <div class="concept"><p class="ct">Universal Adhesives</p><p>نسل ۸: یک بطری، سه مود استفاده (E&R / SE / combined)؛ ساده اما با چهار CON مستند — لایهٔ نازک، HEMA، محدودیت pH برای silane، حساسیت hydrolytic 10-MDP.</p></div>
 <div class="concept"><p class="ct">Gold Standard</p><p>عنوانی که مقاله بر پایهٔ «شواهد lab + RCT بلندمدت» به Optibond FL (E&R) و Clearfil SE Bond (SE) می‌دهد — نه بر اساس تبلیغ.</p></div>
 <div class="concept"><p class="ct">AFR</p><p>Annual Failure Rate — نرخ شکست سالانه؛ در متاآنالیزهای lesionهای class-V بدون retention، معیار مقایسهٔ بالینی adhesives.</p></div>
