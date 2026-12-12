@@ -3,7 +3,10 @@
 import { render, getCollection } from 'astro:content';
 import type { CollectionEntry } from 'astro:content';
 import Base from '../layouts/Base.astro';
+import ScientificText from './ScientificText.astro';
+import Artwork from './Artwork.astro';
 import Breadcrumb from './Breadcrumb.astro';
+import NoteDestinations from './NoteDestinations.astro';
 import Comments from './Comments.astro';
 import ArticleCard from './ArticleCard.astro';
 import { SECTIONS, NOTE_KINDS, type SectionKey, type NoteKind } from '../config';
@@ -74,6 +77,7 @@ const articleSchema = {
       ]}
     />
     <header class="head">
+      <Artwork section={post.collection} id={post.id} variant="heading" />
       <p class="kicker">
         {isNotebook ? <span class="kind-badge">{kindLabel}</span> : section!.title}
         {post.data.kind !== 'article' && !isNotebook && (
@@ -92,7 +96,7 @@ const articleSchema = {
           <h1>{post.data.title}</h1>
         )
       }
-      {post.data.description && <p class="dek">{post.data.description}</p>}
+      {post.data.description && <p class="dek"><ScientificText text={post.data.description} /></p>}
       <p class="meta">
         <time datetime={post.data.pubDate.toISOString()}>
           {faDate(post.data.pubDate)}
@@ -124,6 +128,7 @@ const articleSchema = {
 
     <div class="prose">
       <Content />
+        <NoteDestinations notes={post.data.projectNotes} />
     </div>
 
     {
@@ -193,7 +198,8 @@ const articleSchema = {
   }
 
   .head {
-    padding-block: clamp(3rem, 8vh, 4.25rem) 2.25rem;
+    display:flow-root;
+    padding-block: 2rem;
   }
 
   .head h1 {

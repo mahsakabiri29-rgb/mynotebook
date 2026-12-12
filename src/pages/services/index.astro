@@ -1,6 +1,7 @@
 ---
 // هاب «خدمات مطب» — معرفی دکتر مهسا + کارت خدمات + سایر خدمات عمومی + کارت تماس
 import { getCollection } from 'astro:content';
+import Artwork from '../../components/Artwork.astro';
 import Base from '../../layouts/Base.astro';
 import ContactCTA from '../../components/ContactCTA.astro';
 import BookingForm from '../../components/BookingForm.astro';
@@ -39,6 +40,7 @@ const dentistSchema = {
 
   <section class="svc-page container">
     <header class="head">
+      <Artwork section="services" variant="lead" />
       <p class="kicker">خدمات مطب · Services</p>
       <h1>خدمات دندانپزشکی مطب</h1>
       <p class="intro">
@@ -53,6 +55,7 @@ const dentistSchema = {
         services.map((s) => (
           <a class:list={['svc', 'reveal', { star: s.data.featured }]} href={`/services/${s.id}`} style={`--d:${0.05 * s.data.order}s`}>
             {s.data.featured && <span class="star-tag">رویکرد من</span>}
+            <Artwork section="services" id={s.id} />
             <span class="n">{String(s.data.order).padStart(2, '0')}</span>
             <h2>{s.data.title}</h2>
             <p>{s.data.description}</p>
@@ -141,6 +144,17 @@ const dentistSchema = {
     );
     border: 1px solid color-mix(in srgb, var(--svc-c) 45%, var(--line));
     border-block-start: 4px solid var(--svc-c);
+  }
+
+  @media(min-width:42rem) {
+    .svc.star {
+      display:grid;
+      grid-template-columns: minmax(0,1fr) min(29%,15rem);
+      align-items:center;
+      gap:.35rem 1.5rem;
+    }
+    .svc.star :global(img.art) {grid-column:2; grid-row:1 / 5; margin:0;}
+    .svc.star .star-tag {inset-inline-start:3.3rem; inset-inline-end:auto; inset-block-start:1rem;}
   }
 
   .svc.star h2 {

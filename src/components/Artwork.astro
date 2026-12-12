@@ -1,0 +1,31 @@
+---
+import { illustration } from '../lib/illustrations';
+interface Props {
+  section: string;
+  id?: string;
+  variant?: 'thumb' | 'lead' | 'cover' | 'badge' | 'heading';
+}
+const { section, id = '', variant = 'cover' } = Astro.props;
+const key = illustration(section, id);
+---
+<img
+  class:list={['art', variant]}
+  src={'/images/journal/' + key + '.svg'}
+  width="360" height="200"
+  alt="" aria-hidden="true"
+  loading={variant === 'heading' || variant === 'lead' ? 'eager' : 'lazy'}
+  decoding="async"
+/>
+<style>
+  .art {display:block;max-inline-size:100%;height:auto;object-fit:cover;border-radius:10px;}
+  .thumb {inline-size:clamp(7.5rem,15vw,11rem);aspect-ratio:1.45; margin-block-start:.28rem;}
+  .lead,.heading {inline-size:clamp(10rem,21vw,16rem);float:left;margin:0 1.65rem 1rem 0;}
+  .heading {inline-size:10rem;}
+  .badge {inline-size:6.25rem;aspect-ratio:1.14;float:left;margin:0 1rem .5rem 0;}
+  .cover {inline-size:100%; aspect-ratio:1.92; margin-block-end:1rem;}
+  @media(max-width:38rem) {
+    .thumb {inline-size:4.7rem; aspect-ratio:1; border-radius:8px;}
+    .badge {inline-size:4.3rem; margin-inline-start:.6rem;}
+    .lead,.heading {inline-size:6.2rem;aspect-ratio:1.2;margin:0 .9rem .5rem 0;}
+  }
+</style>

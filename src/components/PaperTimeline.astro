@@ -1,0 +1,54 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { toFa } from '../lib/format';
+
+interface Props { chapters: CollectionEntry<'alphabet'>[] }
+// Match the journal's year;volume pattern, never the DOI or post date.
+const papers = Astro.props.chapters.flatMap(({ id, data }) => {
+  const match = data.paper.match(/\b((?:19|20)\d{2})\s*;\s*\d+/);
+  return match ? [{ id, title:data.title, year:Number(match[1]), number:data.chapter }] : [];
+}).sort((a,b) => a.year-b.year || a.number-b.number);
+---
+{papers.length>1 && (
+  <section class="timeline reveal" aria-labelledby="years-heading">
+    <h2 id="years-heading">مقاله‌های مرجع به ترتیب انتشار</h2>
+    <ol>
+      {papers.map(p => (
+        <li>
+          <a href={'/alphabet/'+p.id}>
+            <time datetime={String(p.year)}>{toFa(p.year)}</time>
+            <span class="number">فصل {toFa(p.number)}</span>
+            <bdi>{p.title}</bdi>
+          </a>
+        </li>
+      ))}
+    </ol>
+  </section>
+)}
+<style>
+  .timeline {margin-block:2.5rem 3rem;}
+  h2 {font-size:1.16rem; color:var(--p-petrol);}
+  ol {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));row-gap:1.35rem;list-style:none;padding:0;}
+  li {position:relative; border-block-start:2px solid #8db4b6;}
+  a {display:block;padding:1.15rem 0 0 1rem;text-decoration:none;line-height:1.65;color:var(--p-petrol);}
+  a::before {content:'';position:absolute;top:-.55rem;right:0;width:1rem;height:1rem;border-radius:50%;border:3px solid white;background:#146962;box-shadow:0 0 0 1px #146962;}
+  a:is(:hover,:focus-visible)::before {background:#d78454;}
+  time {font-weight:800;font-size:1.22rem;}
+  .number {font-size:.84rem;margin-inline-start:.6rem; color:var(--ink-soft);}
+  bdi {display:block; text-align:right; font-size:.9rem; margin-block-start:.25rem;}
+  a:is(:hover,:focus-visible) bdi {text-decoration:underline;}
+  @media(max-width:57rem) {
+    ol {display:block;padding-inline-start:.6rem;}
+    li {border:0;border-inline-start:2px solid #8db4b6;}
+    li:last-child {border-color:transparent;}
+    a {position:relative;top:-.75rem;padding:0 1.45rem 1.1rem 0;}
+    a::before {right:-.55rem;top:.4rem;}
+  }
+  @media(prefers-reduced-motion:no-preference) {
+    .timeline.in a::before {animation:show-dot .5s ease-out backwards;}
+    .timeline.in li:nth-child(2) a::before {animation-delay:.15s;}
+    .timeline.in li:nth-child(3) a::before {animation-delay:.3s;}
+    .timeline.in li:nth-child(4) a::before {animation-delay:.45s;}
+    @keyframes show-dot {from {transform:scale(0)} to {transform:scale(1)}}
+  }
+</style>

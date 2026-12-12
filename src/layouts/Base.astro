@@ -9,9 +9,10 @@ import { SITE } from '../config';
 interface Props {
   title: string;
   description?: string;
+  noindex?: boolean;
 }
 
-const { title, description = SITE.description } = Astro.props;
+const { title, description = SITE.description, noindex = false } = Astro.props;
 // آدرس کامل صفحه برای canonical و og:url (Astro.url.pathspec = /page/)
 const pageUrl = `https://dentotalk.ir${Astro.url.pathname}`;
 ---
@@ -25,12 +26,12 @@ const pageUrl = `https://dentotalk.ir${Astro.url.pathname}`;
     <meta name="theme-color" content="#faf8f4" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={pageUrl} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={pageUrl} />}
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={SITE.name} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:url" content={pageUrl} />
+    {!noindex && <meta property="og:url" content={pageUrl} />}
     <meta property="og:image" content="https://dentotalk.ir/og.png" />
     <meta property="og:locale" content="fa_IR" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />

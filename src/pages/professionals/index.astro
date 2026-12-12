@@ -5,6 +5,7 @@
 //   ۲. کتابخانه مطالعاتی → /professionals/reading-room
 //   ۳. دفترچه یادگیری    → /notebook
 import { getCollection } from 'astro:content';
+import Artwork from '../../components/Artwork.astro';
 import Base from '../../layouts/Base.astro';
 import { SITE, SECTIONS, CORE_TAGS } from '../../config';
 import { toFa } from '../../lib/format';
@@ -21,6 +22,7 @@ const [profPosts, notebookPosts, failsafePosts, abrzPosts, alphabetPosts] = awai
 
 const doors = [
   {
+    art: 'projects',
     num: '01',
     en: 'Projects',
     title: 'پروژه‌های مطالعاتی',
@@ -30,6 +32,7 @@ const doors = [
     unit: 'پروژهٔ فعال',
   },
   {
+    art: 'reading',
     num: '02',
     en: 'Reading Room',
     title: 'مطالعات و مقالات',
@@ -39,6 +42,7 @@ const doors = [
     unit: 'مطلب',
   },
   {
+    art: 'notebook',
     num: '03',
     en: 'Learning Journal',
     title: 'دفترچه یادگیری',
@@ -52,6 +56,7 @@ const doors = [
 
 <Base title={`${meta.title} — ${SITE.name}`} description={meta.description}>
   <header class="container page-head">
+    <Artwork section="professionals" variant="lead" />
     <p class="kicker">For Dentists</p>
     <h1>{meta.title}</h1>
     <p class="intro">{meta.intro}</p>
@@ -62,6 +67,7 @@ const doors = [
     {
       doors.map((d, i) => (
         <a class="door reveal" href={d.href} style={`--d:${0.08 + i * 0.1}s`}>
+          <Artwork section={d.art} />
           <p class="d-kicker" dir="ltr">
             {d.num} · {d.en}
           </p>
@@ -116,10 +122,10 @@ const doors = [
   .door {
     display: flex;
     flex-direction: column;
-    background: var(--accent-wash);
-    border: 1px solid #c7d6ee;
+    background: var(--paper);
+    border: 1px solid var(--line-strong);
     border-radius: var(--radius);
-    padding: 1.6rem 1.7rem;
+    padding: 1.1rem 1.2rem;
     text-decoration: none;
     color: inherit;
     min-block-size: 13rem;

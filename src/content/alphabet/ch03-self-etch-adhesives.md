@@ -7,6 +7,10 @@ chapter: 3
 status: reading
 paper: 'Van Meerbeek B, Yoshihara K, Yoshida Y, Mine A, De Munck J, Van Landuyt KL. State of the art of self-etch adhesives. Dental Materials. 2011;27:17–28. DOI: 10.1016/j.dental.2010.10.023.'
 tags: [Alphabet, Adhesive, Restorative]
+projectNotes:
+  - project: abrz
+    point: 'در آزمایش‌های گزارش‌شده، نمک حاصل از واکنش 10-MDP با کلسیم در برابر هیدرولیز نسبتاً پایدار بود.'
+    locator: 'ص ۲۳، شکل ۷ و توضیح آن'
 ---
 
 ## ۱. معرفی مقاله

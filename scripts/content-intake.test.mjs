@@ -39,6 +39,9 @@ test('private review for five formats, duplicates, unchanged and revised sources
     const entries = await state();
     assert.equal(Object.values(entries).filter(v=>v.status==='review').length,5);
     assert.equal(Object.values(entries).filter(v=>v.status==='duplicate').length,1);
+    const review = JSON.parse(await readFile(path.join(dir,entries[path.join(inbox,'study.docx')].review,'source.json'),'utf8'));
+    assert.deepEqual(review.projectReview.map(item=>item.project),['alphabet','abrz','failsafe']);
+    assert.ok(review.projectReview.every(item=>item.decision==='pending'));
     const draft = async f=>readFile(path.join(dir,entries[path.join(inbox,f)].review,'draft.md'),'utf8');
     assert.match(await draft('study.docx'),/\| ستون \|/);
     assert.match(await draft('abrz/source.pdf'),/صفحهٔ 1.*Objective/);

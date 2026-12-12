@@ -10,9 +10,9 @@
   --paper: #ffffff;        /* پس‌زمینهٔ سفید خالص */
   --raised: #ffffff;       /* سطح کارت‌ها */
   --wash: #f7f9fc;         /* ته‌رنگ بسیار ملایم خاکستری-آبی */
-  --ink: #1c212b;          /* متن اصلی (تقریباً سیاهِ سرد) */
-  --ink-soft: #5b6472;     /* متن فرعی (خاکستری سرد) */
-  --ink-faint: #8a93a3;    /* متن کم‌رنگ */
+  --ink: #162f48;          /* متن اصلی (تقریباً سیاهِ سرد) */
+  --ink-soft: #435971;     /* متن فرعی (خاکستری سرد) */
+  --ink-faint: #5c6e80;    /* متن کم‌رنگ */
   --line: #e5e8ee;         /* خط‌های مویی */
   --line-strong: #cdd3dd;  /* خط تأکیدی */
   --accent: #1b468c;       /* سرمه‌ای زنده */
@@ -58,10 +58,6 @@ body {
   line-height: 1.95;      /* ارتفاع سطر فراخ؛ لازمهٔ خوانایی خط فارسی */
   color: var(--ink);
   background-color: var(--paper);
-  background-image:
-    radial-gradient(56rem 24rem at 85% 0%, rgba(15, 118, 110, 0.065) 0%, transparent 65%),
-    radial-gradient(50rem 22rem at 15% 2%, rgba(27, 70, 140, 0.065) 0%, transparent 65%);
-  background-repeat: no-repeat;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
@@ -154,19 +150,8 @@ a:hover {
 
 /* ── موشن: نمایان‌سازی هنگام اسکرول ───────────────────────── */
 
-.reveal {
-  opacity: 0;
-  transform: translateY(14px);
-  transition:
-    opacity 0.6s ease,
-    transform 0.6s ease;
-  transition-delay: var(--d, 0s);
-}
-
-.reveal.in {
-  opacity: 1;
-  transform: none;
-}
+.reveal.in {animation: rise-in .45s ease-out var(--d, 0s) backwards;}
+@keyframes rise-in {from {opacity:0;transform:translateY(8px)} to {opacity:1;transform:none}}
 
 /* ── موشن‌گرافیک: صحنه‌های SVG بخش‌ها ─────────────────────── */
 
@@ -326,6 +311,44 @@ a:hover {
 
 .prose > * + * {
   margin-block-start: 1.05em;
+}
+
+header:has(> .art.lead),header:has(> .art.heading) {display:flow-root;}
+
+/* Use the heading anchors Astro already generates. Keep the text readable without artwork. */
+.prose h2::before {
+  content:var(--cue, none);
+  display:inline-block;
+  vertical-align:middle;
+  inline-size:2.25rem;
+  block-size:2.25rem;
+  margin-inline-end:.65rem;
+  border-radius:50%;
+  background:var(--cue-image) center/cover;
+}
+.prose h2:is([id*="معرفی-مقاله"], [id*="مطالعهٔ-بیشتر"], [id*="منابع"], [id*="ارجاع"]) {
+  --cue: '';
+  --cue-image: url('/images/journal/reading.svg');
+}
+.prose h2:is([id*="سؤال"], [id*="پرسش"], [id*="ارزیابی-انتقادی"]) {
+  --cue: '';
+  --cue-image: url('/images/journal/focus.svg');
+}
+.prose h2:is([id*="روش-مطالعه"], [id*="طراحی-مطالعه"], [id*="یافته"], [id*="نتایج"]) {
+  --cue: '';
+  --cue-image: url('/images/journal/study.svg');
+}
+.prose h2:is([id*="یادداشت"], [id*="برداشت"], [id*="تجربه"]) {
+  --cue: '';
+  --cue-image: url('/images/journal/journal.svg');
+}
+.prose h2:is([id*="پیامد"], [id*="بالینی"], [id*="ترمیم"], [id*="مراقبت"]) {
+  --cue: '';
+  --cue-image: url('/images/journal/care.svg');
+}
+.prose h2:is([id*="مفاهیم"], [id*="یادگیری-تصویری"], [id*="پیشزمینه"]) {
+  --cue: '';
+  --cue-image: url('/images/journal/chemistry.svg');
 }
 
 .prose h2 {
@@ -713,14 +736,13 @@ ol {
   block-size: 1.05rem;
   border-radius: 5px;
   background: var(--bar, var(--accent));
-  inline-size: 0;
-  transition: inline-size 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
-  transition-delay: var(--bd, 0s);
+  inline-size: var(--w, 50%); transform-origin: right;
 }
 
 /* میله‌ها فقط وقتی شکل وارد دید شد رشد می‌کنند */
-.chart.in .bar {
-  inline-size: var(--w, 50%);
+@media(prefers-reduced-motion:no-preference) {
+  .chart.in .bar {animation:draw-bar .85s var(--bd, 0s) ease-out backwards;}
+  @keyframes draw-bar {from {transform:scaleX(0)} to {transform:scaleX(1)}}
 }
 
 .chart .val {
@@ -910,7 +932,8 @@ mark {
   *::before,
   *::after {
     transition-duration: 0.01ms !important;
-    animation-duration: 0.01ms !important;
+    animation: none !important;
+    transition-delay: 0s !important;
   }
 
   .chart .bar {

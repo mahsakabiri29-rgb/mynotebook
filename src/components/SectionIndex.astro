@@ -1,6 +1,7 @@
 ---
 // صفحهٔ فهرست هر بخش: سرصفحهٔ بخش + فهرست یادداشت‌ها
 import { getCollection } from 'astro:content';
+import Artwork from './Artwork.astro';
 import ArticleCard from './ArticleCard.astro';
 import { SECTIONS } from '../config';
 
@@ -17,6 +18,7 @@ const posts = (await getCollection(section, (p) => !p.data.draft)).sort(
 
 <section class="section-page container">
   <header class="head">
+    <Artwork section={section} variant="lead" />
     <p class="kicker">{meta.kicker}</p>
     <h1>{meta.title}</h1>
     <p class="intro">{meta.intro}</p>

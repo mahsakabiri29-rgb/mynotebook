@@ -1,6 +1,7 @@
 ---
 // صفحهٔ «دفترچهٔ یادگیری»: همهٔ یادداشت‌های کوتاه، تازه‌به‌قدیم
 import { getCollection } from 'astro:content';
+import Artwork from '../../components/Artwork.astro';
 import Base from '../../layouts/Base.astro';
 import ArticleCard from '../../components/ArticleCard.astro';
 import { SITE } from '../../config';
@@ -16,6 +17,7 @@ const notes = (await getCollection('notebook', (p) => !p.data.draft)).sort(
 <Base title={`دفترچهٔ یادگیری — ${SITE.name}`} description={description}>
   <section class="section-page container">
     <header class="head">
+      <Artwork section="notebook" variant="lead" />
       <p class="kicker">موتور یادگیری</p>
       <h1>دفترچهٔ یادگیری</h1>
       <p class="intro">{description}</p>

@@ -1,6 +1,7 @@
 ---
 // صفحهٔ «کتابخانه مطالعاتی | Reading Room» — آرشیو مقالات و منابع علمی
 import { getCollection } from 'astro:content';
+import Artwork from '../../components/Artwork.astro';
 import Base from '../../layouts/Base.astro';
 import ArticleCard from '../../components/ArticleCard.astro';
 import { SITE } from '../../config';
@@ -13,6 +14,7 @@ const posts = (await getCollection('professionals', (p) => !p.data.draft)).sort(
 
 <Base title={`کتابخانه مطالعاتی — ${SITE.name}`} description="آرشیو مقالات و منابع علمی">
   <header class="container page-head">
+    <Artwork section="reading" variant="lead" />
     <p class="kicker">
       <a href="/professionals">برای دندانپزشکان</a> · <span dir="ltr">Reading Room</span>
     </p>

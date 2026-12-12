@@ -11,7 +11,7 @@
     "content:dry-run": "node scripts/content-intake.mjs --dry-run",
     "content:preview": "node scripts/content-release.mjs",
     "content:check": "node scripts/content-quality.mjs",
-    "test": "node --test scripts/content-intake.test.mjs",
+    "test": "node --test scripts/content-intake.test.mjs scripts/project-notes.test.mjs",
     "build": "astro build",
     "preview": "astro preview"
   },

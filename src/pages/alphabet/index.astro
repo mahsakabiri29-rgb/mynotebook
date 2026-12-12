@@ -2,6 +2,9 @@
 // صفحهٔ پروژهٔ «الفبای ادهزیو دنتیستری» — طراحی editorial با پالت اختصاصی:
 // آبی نفتی، آبی خاکستری #5d8dab، سفید، بژ گرم و خاکستری سرد
 import { getCollection } from 'astro:content';
+import { illustration } from '../../lib/illustrations';
+import PaperTimeline from '../../components/PaperTimeline.astro';
+import ProjectNotes from '../../components/ProjectNotes.astro';
 import Base from '../../layouts/Base.astro';
 import { SITE } from '../../config';
 import { faDate, toFa } from '../../lib/format';
@@ -83,7 +86,7 @@ const desc: Record<string, string> = {
           chapters.map((c, i) => (
             <a class="card reveal" href={`/alphabet/${c.id}`} style={`--d:${i * 0.1}s`}>
               <div class="card-img">
-                {img[c.id] && <img src={img[c.id]} alt="" loading="lazy" />}
+                <img src={img[c.id] ?? `/images/journal/${illustration("alphabet",c.id)}.svg`} alt="" loading="lazy" width="360" height="200" />
                 <span class="num">{String(c.data.chapter).padStart(2, '0')}</span>
                 <span class={`badge ${STATUS[c.data.status as keyof typeof STATUS].cls}`}>
                   {STATUS[c.data.status as keyof typeof STATUS].fa}
@@ -104,6 +107,11 @@ const desc: Record<string, string> = {
       </div>
       <p class="future">فصل‌های بعدی با پیش رفتن مسیر مطالعه به این فهرست اضافه می‌شوند.</p>
     </section>
+
+    <div class="container">
+      <PaperTimeline chapters={chapters} />
+      <ProjectNotes project="alphabet" />
+    </div>
 
     <!-- ── آخرین یادداشت‌ها ── -->
     <section class="container notes" aria-label="آخرین یادداشت‌ها">
@@ -131,7 +139,7 @@ const desc: Record<string, string> = {
   .alpha {
     --p-petrol: #0f3a4a;
     --p-petrol-deep: #0a2a37;
-    --p-blue: #5d8dab;
+    --p-blue: #356985;
     --p-beige: #f3ecdf;
     --p-beige-deep: #e9dfc9;
     --p-gray: #5b6472;
@@ -277,9 +285,11 @@ const desc: Record<string, string> = {
 
   .grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+    grid-template-columns:repeat(2,minmax(0,1fr));
     gap: 1.4rem;
   }
+
+  @media(max-width:42rem) { .grid {grid-template-columns:1fr;} }
 
   .card {
     display: block;
@@ -321,20 +331,14 @@ const desc: Record<string, string> = {
     transform: scale(1.04);
   }
 
-  .card-img .num:first-child {
-    inset: 0;
-    display: grid;
-    place-items: center;
-    font-size: 4.5rem;
-    background: var(--p-petrol);
-    text-shadow: none;
-  }
-
   .card-img .num {
     position: absolute;
     inset-block-start: 0.6rem;
     inset-inline-start: 0.8rem;
-    font-size: 2.1rem;
+    background:var(--p-petrol);
+    font-size:1.2rem;
+    padding:.15rem .65rem;
+    border-radius:.4rem;
     font-weight: 800;
     color: #ffffff;
     text-shadow: 0 2px 12px rgba(0, 0, 0, 0.55);

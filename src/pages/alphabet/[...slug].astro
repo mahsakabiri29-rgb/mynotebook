@@ -1,7 +1,10 @@
 ---
 // صفحهٔ اختصاصی هر فصل پروژهٔ «الفبای ادهزیو دنتیستری» — طراحی مجله‌ای با پالت پروژه
 import { getCollection, render } from 'astro:content';
+import ScientificText from '../../components/ScientificText.astro';
+import Artwork from '../../components/Artwork.astro';
 import Base from '../../layouts/Base.astro';
+import NoteDestinations from '../../components/NoteDestinations.astro';
 import Comments from '../../components/Comments.astro';
 import Breadcrumb from '../../components/Breadcrumb.astro';
 import { SITE } from '../../config';
@@ -35,6 +38,7 @@ const total = (await getCollection('alphabet', (p) => !p.data.draft)).length;
     <!-- سرصفحهٔ فصل — بژ گرم -->
     <header class="ch-head">
       <div class="container inner">
+        <Artwork section="alphabet" id={post.id} variant="heading" />
         <p class="ch-k">
           فصل {toFa(post.data.chapter)} از {toFa(total)}
           <span class="sep">·</span>
@@ -42,7 +46,7 @@ const total = (await getCollection('alphabet', (p) => !p.data.draft)).length;
         </p>
         <span class={`badge ${st.cls}`}>{st.fa}</span>
         <h1>{post.data.title}</h1>
-        {post.data.description && <p class="dek">{post.data.description}</p>}
+        {post.data.description && <p class="dek"><ScientificText text={post.data.description} /></p>}
         <p class="meta">
           <time datetime={post.data.pubDate.toISOString()}>{faDate(post.data.pubDate)}</time>
           {
@@ -78,6 +82,7 @@ const total = (await getCollection('alphabet', (p) => !p.data.draft)).length;
       />
       <div class="prose">
         <Content />
+        <NoteDestinations notes={post.data.projectNotes} />
       </div>
 
       {
@@ -134,7 +139,7 @@ const total = (await getCollection('alphabet', (p) => !p.data.draft)).length;
 <style>
   .chapter {
     --p-petrol: #0f3a4a;
-    --p-blue: #5d8dab;
+    --p-blue: #356985;
     --p-beige: #f3ecdf;
     --p-beige-deep: #e9dfc9;
     --p-gray: #5b6472;

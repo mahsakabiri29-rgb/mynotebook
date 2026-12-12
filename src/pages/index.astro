@@ -2,6 +2,8 @@
 // صفحهٔ اصلی Dentotalk — A personal learning journal
 // هفت بخش: هویت → دو مسیر → یادداشت‌های یادگیری → مطالعات و مقالات → پروژه‌ها → خدمات مطب → درباره
 import { getCollection } from 'astro:content';
+import Artwork from '../components/Artwork.astro';
+import ReadingChart from '../components/ReadingChart.astro';
 import Base from '../layouts/Base.astro';
 import ArticleCard from '../components/ArticleCard.astro';
 import { SITE, SECTIONS, CORE_TAGS } from '../config';
@@ -45,20 +47,35 @@ const gates = [
   },
 ];
 
+const chart = [
+  ['everyone', 'برای همه', '#207d79'],
+  ['professionals', 'مطالعات', '#315c83'],
+  ['notebook', 'دفترچه', '#b9744c'],
+  ['alphabet', 'الفبای ادهزیو', '#78709a'],
+  ['abrz', 'ABRZ', '#78b5ae'],
+  ['failsafe', 'Failure Safe', '#16334c'],
+] as const;
+const chartItems = chart.map(([key,title,color]) => ({
+  title, color, count: all.filter(p=>p.collection===key).length,
+  href: key==='notebook' ? '/notebook' : key==='professionals' ? '/professionals/reading-room' : SECTIONS[key].href,
+}));
 const projects = [
   {
+    id: 'failsafe',
     href: SECTIONS.failsafe.href,
     en: 'Failure Safe Dentistry',
     fa: 'هیچ درمانی همیشگی نیست؛ پس طوری درمان کنیم که اگر خراب شد، دندان قابل نجات بماند.',
     count: all.filter((p) => p.collection === 'failsafe').length,
   },
   {
+    id: 'abrz',
     href: SECTIONS.abrz.href,
     en: 'ABRZ',
     fa: 'لایه‌ای مقاوم در برابر اسید و باز، در مرز ترمیم و دندان؛ از مفهوم تا شواهد.',
     count: all.filter((p) => p.collection === 'abrz').length,
   },
   {
+    id: 'alphabet',
     href: SECTIONS.alphabet.href,
     en: 'Alphabet of Adhesive Dentistry',
     fa: 'فصل‌به‌فصل، قدم‌به‌قدم در دنیای دندان‌پزشکی ادهزیو.',
@@ -90,15 +107,18 @@ const hrefOf = (p: AnyPost) =>
 
   <!-- بخش اول: هویت -->
   <section class="container hero">
-    <p class="kicker reveal" dir="ltr">A personal learning journal</p>
-    <h1 class="title reveal" style="--d:.06s" dir="ltr">Dentotalk</h1>
-    <p class="slogan reveal" style="--d:.1s" dir="ltr">Learning in progress.</p>
-    <p class="lede reveal" style="--d:.14s">
+    <div class="hero-copy">
+    <p class="kicker">دفترچهٔ یادگیری یک دندان‌پزشک</p>
+    <h1 class="title" dir="ltr">Dentotalk<span aria-hidden="true">.</span></h1>
+    <p class="slogan" dir="ltr">Learning in progress.</p>
+    <p class="lede">
       من دکتر مهسا کبیری‌ام، دندان‌پزشک عمومی. این سایت از یک نیاز سادهٔ خودم شروع شد: جای امنی
-      برای نگه‌داشتن آنچه از مقاله‌ها یاد می‌گیرم. کم‌کم بعضی یادداشت‌ها به پروژه تبدیل شد و بعضی هم
-      دیدیم ممکن است برای شما هم به کار بیاید. Dentotalk مدرسه یا آکادمی نیست؛ مثل روزنوشتِ کسی است
+      برای نگه‌داشتن آنچه از مقاله‌ها یاد می‌گیرم. کم‌کم بعضی یادداشت‌ها به پروژه تبدیل شد و دیدم بعضی از آن‌ها
+      ممکن است برای شما هم به کار بیاید. Dentotalk مدرسه یا آکادمی نیست؛ مثل روزنوشتِ کسی است
       که مسیر یادگیری‌اش را با شما در میان می‌گذارد.
     </p>
+    </div>
+    <img class="hero-illustration" src="/images/journal/hero.svg" width="550" height="390" alt="دفترچهٔ باز با طرح یک دندان، نمودار و مداد" fetchpriority="high" />
   </section>
 
   <!-- بخش دوم: دو مسیر اصلی -->
@@ -106,6 +126,7 @@ const hrefOf = (p: AnyPost) =>
     {
       gates.map((g, i) => (
         <a class="gate reveal" href={g.href} style={`--sec:${g.color};--d:${0.1 + i * 0.12}s`}>
+          <Artwork section={g.id} variant="badge" />
           <p class="g-kicker">
             {g.title} <span class="g-en" dir="ltr">{g.enTitle}</span>
           </p>
@@ -149,6 +170,7 @@ const hrefOf = (p: AnyPost) =>
       {
         projects.map((pr) => (
           <a class="p-card" href={pr.href}>
+            <Artwork section={pr.id} />
             <span class="p-en" dir="ltr">{pr.en}</span>
             <span class="p-fa">{pr.fa}</span>
             <span class="p-count">{toFa(pr.count)} یادداشت</span>
@@ -157,6 +179,8 @@ const hrefOf = (p: AnyPost) =>
       }
     </div>
   </section>
+
+  <div class="container"><ReadingChart items={chartItems} /></div>
 
   <!-- بخش ششم: خدمات مطب -->
   <section class="container svc-strip reveal" aria-label="خدمات مطب" style="--d:.22s">
@@ -185,7 +209,7 @@ const hrefOf = (p: AnyPost) =>
   /* ── نوار تاریخ ── */
   .dateline {
     border-block-end: 1px solid var(--line);
-    background: linear-gradient(90deg, #ecf5f4 0%, var(--wash) 30%, #edf2fa 65%, #f2eef6 100%);
+    background: #f5f8f8;
   }
 
   .dateline .inner {
@@ -208,101 +232,47 @@ const hrefOf = (p: AnyPost) =>
     }
   }
 
-  /* ── هویت ── */
   .hero {
-    padding-block: clamp(2rem, 6vh, 3.2rem) 1.6rem;
+    display:grid;
+    grid-template-columns: minmax(0,1.14fr) minmax(0,1fr);
+    gap:clamp(1.25rem,5vw,4.5rem);
+    padding-block:clamp(2rem,4vw,3.8rem);
+    align-items:center;
   }
-
-  .title {
-    font-size: clamp(2.4rem, 1.7rem + 3.4vw, 3.6rem);
-    font-weight: 800;
-    margin-block: 0.3rem 0.35rem;
-    letter-spacing: -0.01em;
-    background: linear-gradient(100deg, var(--accent) 0%, var(--sec-everyone) 45%, var(--sec-notebook) 88%);
-    background-size: 220% 100%;
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-    animation: gradientShift 9s ease-in-out infinite;
+  .hero .kicker {color:#116b66; font-size:.94rem;}
+  .title {font-size:clamp(3.2rem,6.1vw,5.2rem);line-height:1.04;font-weight:800;
+    color:var(--ink); text-align:right; margin-block:.6rem .2rem; letter-spacing:-.04em;}
+  .title span {color:var(--sec-everyone);}
+  .slogan {color:#366776;font:italic 1.18rem Georgia,serif;text-align:right;letter-spacing:.025em;}
+  .lede {font-size:1.02rem;line-height:2.05;color:var(--ink-soft);margin-block-start:1.25rem;}
+  .hero-illustration {display:block;inline-size:100%;height:auto;}
+  .gates {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.35rem;padding-block-end:2.6rem;}
+  .gate {display:block; padding:1.55rem 1.7rem 1.25rem; text-decoration:none; color:inherit;
+    background:color-mix(in srgb,var(--sec) 4%,white);border-radius:16px;
+    border:1px solid color-mix(in srgb,var(--sec) 17%,white);transition:border-color .22s ease;}
+  .gate:hover,.gate:focus-visible {border-color:var(--sec);}
+  .g-kicker {color:var(--sec); font-size:1.26rem;font-weight:800;}
+  .g-en {font-size:.77rem; font-weight:500; color:var(--ink-faint);margin-inline-start:.55rem;}
+  .g-count {font-size:.82rem;color:var(--ink-soft);margin-block-end:.6rem;}
+  .g-text {color:var(--ink-soft);font-size:.93rem;line-height:1.9;}
+  .more {display:inline-block;color:var(--sec);font-size:.93rem;font-weight:750;margin-block-start:.9rem;transition:transform .2s ease;}
+  .gate:hover .more {transform:translateX(-4px);}
+  @media(max-width:48rem){
+    .hero {grid-template-columns:minmax(0,1fr);gap:0;position:relative;padding-block:2rem 1.5rem;}
+    .hero-illustration {position:absolute;width:clamp(7.5rem,31vw,11.3rem);inset-inline-end:var(--gutter);top:2.45rem;}
+    .hero .kicker {font-size:.82rem;}
+    .title {font-size:clamp(2.35rem,9vw,3.5rem);}
+    .slogan {font-size:1rem;}
+    .lede {font-size:.95rem;line-height:1.95;}
+    .gates {grid-template-columns:1fr;gap:1rem;padding-block-end:1.8rem;}
+    .gate {padding:1.15rem 1.2rem;}
+    .g-kicker {font-size:1.13rem;}
+    .gate .more {margin-block-start:.6rem;}
   }
-
-  .slogan {
-    font-size: 1.05rem;
-    font-weight: 600;
-    color: var(--sec-notebook);
-    letter-spacing: 0.01em;
-    margin-block-end: 0.9rem;
-  }
-
-  .lede {
-    font-size: 1.02rem;
-    color: var(--ink-soft);
-    max-inline-size: 44rem;
-    line-height: 2;
-  }
-
-  /* ── دو مسیر ── */
-  .gates {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
-    gap: 1.25rem;
-    padding-block-end: 2.25rem;
-  }
-
-  .gate {
-    display: block;
-    background: linear-gradient(180deg, color-mix(in srgb, var(--sec, var(--accent)) 8%, var(--raised)) 0%, var(--raised) 58%);
-    border: 1px solid color-mix(in srgb, var(--sec, var(--accent)) 22%, var(--line));
-    border-block-start: 4px solid var(--sec, var(--accent));
-    border-radius: var(--radius);
-    padding: 1.3rem 1.5rem;
-    text-decoration: none;
-    color: inherit;
-    transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
-  }
-
-  .gate:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 14px 36px -18px color-mix(in srgb, var(--sec) 50%, transparent);
-  }
-
-  .g-en {
-    font-size: 0.8rem;
-    font-weight: 600;
-    color: var(--ink-faint);
-    margin-inline-start: 0.45rem;
-  }
-
-  .g-kicker {
-    color: var(--sec, var(--accent));
-    font-weight: 800;
-    font-size: 1.08rem;
-    margin-block: 0 0.15rem;
-  }
-
-  .g-count {
-    color: var(--ink-faint);
-    font-size: 0.8rem;
-    margin-block-end: 0.6rem;
-  }
-
-  .g-text {
-    color: var(--ink-soft);
-    font-size: 0.92rem;
-    line-height: 1.9;
-  }
-
-  .gate .more {
-    display: inline-block;
-    margin-block-start: 0.9rem;
-    color: var(--sec, var(--accent));
-    font-weight: 700;
-    font-size: 0.9rem;
-    transition: transform 0.2s ease;
-  }
-
-  .gate:hover .more {
-    transform: translateX(-4px);
+  @media(max-width:23rem){
+    .hero-illustration {width:6.25rem;top:3.85rem;}
+    .title {font-size:2.1rem;}
+    .g-en {display:none;}
   }
 
   /* ── بلوک‌های فهرست ── */

@@ -1,4 +1,5 @@
 import path from 'node:path';
+import { reviewProjects } from '../src/lib/project-notes.mjs';
 import { access, mkdir, mkdtemp, writeFile, rename, rm } from 'node:fs/promises';
 import AdmZip from 'adm-zip';
 
@@ -71,7 +72,7 @@ export async function prepareReview({ root, record, text, buffer, sourcePath }) 
       'kind: ' + (record.kind === 'pdf' ? 'reading-note' : 'article')];
     if (record.proposedCollection === 'alphabet') meta.push('chapter: 0', 'status: reading'); // assign actual chapter during review
     await writeFile(path.join(tmp,'draft.md'),[...meta,'---','',body,''].join('\n'));
-    await writeFile(path.join(tmp,'source.json'),JSON.stringify({...record,sourcePath},null,2));
+    await writeFile(path.join(tmp,'source.json'),JSON.stringify({...record,sourcePath,projectReview:reviewProjects(text,record.proposedCollection)},null,2));
     await rename(tmp,target);
   } finally { await rm(tmp,{recursive:true,force:true}); }
   return relative;

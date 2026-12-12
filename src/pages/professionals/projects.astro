@@ -2,6 +2,7 @@
 // صفحهٔ «پروژه‌ها | Projects» — فهرست پروژه‌های مطالعاتی موضوعی و بلندمدت.
 // هر پروژه وارد صفحهٔ مخصوص خودش می‌شود.
 import { getCollection } from 'astro:content';
+import Artwork from '../../components/Artwork.astro';
 import Base from '../../layouts/Base.astro';
 import { SITE, SECTIONS } from '../../config';
 import { toFa } from '../../lib/format';
@@ -33,6 +34,7 @@ const projects = [
 
 <Base title={`پروژه‌های مطالعاتی — ${SITE.name}`} description="پروژه‌های مطالعاتی دکتر مهسا کبیری: Failure Safe Dentistry، ABRZ و الفبای ادهزیو">
   <header class="container page-head">
+    <Artwork section="projects" variant="lead" />
     <p class="kicker">
       <a href="/professionals">برای دندانپزشکان</a> · <span dir="ltr">Projects</span>
     </p>
@@ -44,6 +46,7 @@ const projects = [
     {
       projects.map((p) => (
         <a class="project" href={p.href}>
+          <Artwork section={p.slug} />
           <div class="project-top">
             <span class="project-kicker">{p.kicker}</span>
             <span class="project-count">{toFa(p.count)} مورد</span>
@@ -88,17 +91,17 @@ const projects = [
   .project-grid {
     padding-block: 2.2rem 3rem;
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+    grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));
     gap: 1rem;
   }
 
   .project {
     display: flex;
     flex-direction: column;
-    background: var(--accent-wash);
+    background:var(--paper);
     border: 1px solid #c7d6ee;
     border-radius: var(--radius);
-    padding: 1.35rem 1.5rem;
+    padding: 1rem 1.15rem;
     text-decoration: none;
     color: inherit;
     transition:
@@ -112,6 +115,7 @@ const projects = [
   }
 
   .project-future {
+    grid-column:1 / -1;
     background: var(--wash);
     border: 1px dashed var(--line);
     cursor: default;

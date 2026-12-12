@@ -1,0 +1,15 @@
+---
+import { SECTIONS } from '../config';
+interface Props { notes: { project: 'failsafe' | 'abrz' | 'alphabet' }[] }
+const targets = [...new Set(Astro.props.notes.map(n => n.project))];
+---
+{targets.length > 0 && (
+  <nav class="targets" aria-label="پروژه‌های مرتبط">
+    <span>نکته‌ای از این مطلب در</span>
+    {targets.map(id => <a data-project-target href={SECTIONS[id].href + '#project-notes'}><bdi>{SECTIONS[id].title}</bdi> ←</a>)}
+  </nav>
+)}
+<style>
+  .targets {display:flex; flex-wrap:wrap; align-items:baseline; gap:.45rem 1rem; font-size:.93rem; padding-block:1rem; border-block:1px solid var(--line); margin-block:1.5rem;}
+  .targets a {font-weight:750;color:#10625c;}
+</style>

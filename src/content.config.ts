@@ -21,7 +21,16 @@ import { glob } from 'astro/loaders';
 //  ---
 // ─────────────────────────────────────────────────────────────
 
+// Reviewed points travel with their source. A reference number is 1-based, otherwise use paper.
+const projectNotes = z.array(z.object({
+  project: z.enum(['alphabet', 'abrz', 'failsafe']),
+  point: z.string().trim().min(1),
+  locator: z.string().trim().min(1),
+  reference: z.number().int().positive().optional(),
+}).strict()).default([]);
+
 const entrySchema = z.object({
+  projectNotes,
   title: z.string(),
   description: z.string().default(''),
   pubDate: z.coerce.date(),
@@ -71,6 +80,7 @@ export const collections = {
       title: z.string(),
       description: z.string().default(''),
       pubDate: z.coerce.date(),
+      projectNotes,
       chapter: z.number(),
       status: z.enum(['not-started', 'reading', 'completed']).default('not-started'),
       paper: z.string().default(''),

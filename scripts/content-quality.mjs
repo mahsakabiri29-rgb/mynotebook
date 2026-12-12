@@ -14,6 +14,7 @@ export async function inspectBuild(dir, expected = '') {
   const maps = (await Promise.all(paths.filter(p=>/^sitemap-\d+\.xml$/.test(p)).map(p=>readFile(path.join(dir,p),'utf8')))).join('');
   if (!maps || !files.has('sitemap-index.xml')) errors.push('sitemap missing');
   for (const item of index) if (!pageFile(item.u)) errors.push('search.json → ' + item.u);
+  const targets = new Set(), sources = new Set();
   let sectionListed = false;
   const category = expected.split('/').slice(0,-1).join('/');
   const listing = category === '/professionals' ? '/professionals/reading-room' : category;
@@ -37,12 +38,19 @@ export async function inspectBuild(dir, expected = '') {
       links++;
       if (n.tagName === 'img') images++;
       if (expected && route.replace(/\/$/,'') === listing && url.pathname.replace(/\/$/,'') === expected) sectionListed = true;
+      const key = route.replace(/\/$/,'');
+      const linked = url.pathname.replace(/\/$/,'');
+      if ('data-project-target' in a) targets.add(key + ' → ' + linked);
+      if ('data-note-source' in a) sources.add(linked + ' → ' + key);
       const target = pageFile(decodeURIComponent(url.pathname));
       if (!target) errors.push(file + ' → ' + raw);
     }
     if (expected && route.replace(/\/$/,'') === expected && (!description?.trim() || canonical?.replace(/\/$/,'') !== origin+expected)) errors.push('page metadata');
   }
   if (expected && (!sectionListed || !index.some(i=>i.u === expected) || !maps.includes(origin + expected + '/<') && !maps.includes(origin + expected + '<'))) errors.push('category/search/sitemap missing: '+expected);
+  for (const pair of new Set([...targets,...sources])) {
+    if (!targets.has(pair) || !sources.has(pair)) errors.push('Incomplete project note: ' + pair);
+  }
   return {pages,links,images,errors:[...new Set(errors)]};
 }
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

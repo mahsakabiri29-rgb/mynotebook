@@ -1,6 +1,7 @@
 ---
 // صفحهٔ اختصاصی هر خدمت — breadcrumb + متن خدمت + کارت تماس و نوبت + JSON-LD MedicalProcedure
 import { getCollection, render } from 'astro:content';
+import Artwork from '../../components/Artwork.astro';
 import Base from '../../layouts/Base.astro';
 import Breadcrumb from '../../components/Breadcrumb.astro';
 import ContactCTA from '../../components/ContactCTA.astro';
@@ -43,6 +44,7 @@ const procedureSchema = {
     <Breadcrumb items={[{ label: 'خدمات مطب', href: '/services' }, { label: post.data.title }]} />
 
     <header class="head">
+      <Artwork section={post.collection} id={post.id} variant="heading" />
       <p class="kicker">خدمات مطب · Services</p>
       <h1>{post.data.title}</h1>
       {post.data.updated && (

@@ -1,0 +1,40 @@
+---
+import ScientificText from './ScientificText.astro';
+import { getCollection } from 'astro:content';
+import { SECTIONS } from '../config';
+import { collectNotes } from '../lib/project-notes.mjs';
+
+interface Props { project: 'alphabet' | 'failsafe' | 'abrz' }
+const { project } = Astro.props;
+const collections = ['everyone', 'notebook', 'professionals', 'alphabet', 'abrz', 'failsafe'] as const;
+const posts = (await Promise.all(collections.map(c => getCollection(c, p => !p.data.draft)))).flat();
+const notes = collectNotes(posts, project);
+const href = (post: typeof posts[number]) =>
+  (post.collection === 'notebook' ? '/notebook' : SECTIONS[post.collection].href) + '/' + post.id;
+---
+{notes.length > 0 && (
+  <section class="cross" id="project-notes" aria-labelledby="cross-heading">
+    <h2 id="cross-heading">نکته‌های مرتبط از دیگر مطالعات</h2>
+    {notes.map(({ post, point, locator, citation, doi }) => (
+      <article class="note" data-project-note={project}>
+        <p dir="auto"><ScientificText text={point} /></p>
+        <div class="from">
+          <a data-note-source href={href(post)}>{post.data.title}</a>
+          <span>{locator}</span>
+        </div>
+        <cite dir="auto">{citation}</cite>
+        {doi && <a class="source" href={'https://doi.org/' + doi}>اصل مقاله ↗</a>}
+      </article>
+    ))}
+  </section>
+)}
+<style>
+  .cross {margin-block:2.5rem; scroll-margin-block-start:10rem;}
+  .cross h2 {font-size:1.16rem; margin-block-end:1rem;}
+  .note {background:#f1f7f6; border-inline-start:3px solid #19776e; padding:1.3rem clamp(1rem,3vw,1.8rem); margin-block:1rem; border-radius:8px; overflow-wrap:anywhere;}
+  .note p {font-weight:600; color:var(--ink);}
+  .from {display:flex; flex-wrap:wrap; gap:.3rem 1rem; margin-block:.55rem; font-size:.91rem; color:#38585c;}
+  .from a,.source {font-weight:700; color:#10625c;}
+  cite {display:block; font-size:.81rem; font-style:normal; color:#425468; line-height:1.7;}
+  .source {display:inline-block; margin-block-start:.35rem; font-size:.85rem;}
+</style>

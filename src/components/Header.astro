@@ -26,7 +26,14 @@ const isActive = (href: string) => {
 
 <header class="masthead">
   <div class="container inner">
-    <a class="brand" href="/">{SITE.name}</a>
+    <a class="brand" href="/">
+      <svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true">
+        <path fill="#d2ede6" d="M16 9Q9 5 2 6V25Q10 24 16 28Q23 24 30 25V6Q23 5 16 9Z" />
+        <path fill="white" d="M16 7Q9 3 4 4V22Q11 22 16 26Q22 22 28 22V4Q23 3 16 7Z"/>
+        <path d="M16 7V26M8 10L13 11M8 14L13 15M20 11L25 10M20 15L25 14" stroke="#237970"/>
+      </svg>
+      {SITE.name}
+    </a>
     <nav aria-label="ناوبری اصلی">
       <ul>
         {
@@ -73,8 +80,7 @@ const isActive = (href: string) => {
     background: color-mix(in srgb, var(--paper) 90%, transparent);
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
-    border-block-start: 3px solid transparent;
-    border-image: linear-gradient(90deg, var(--sec-everyone), var(--sec-professionals), var(--sec-notebook)) 1 0 0 0;
+    border-block-start: 3px solid var(--ink);
     border-block-end: 1px solid var(--line);
   }
 
@@ -88,7 +94,10 @@ const isActive = (href: string) => {
   }
 
   .brand {
-    font-size: 1.12rem;
+    display:flex;
+    gap:.55rem;
+    align-items:center;
+    font-size:1.26rem;
     font-weight: 800;
     color: var(--ink);
     text-decoration: none;
@@ -173,9 +182,11 @@ const isActive = (href: string) => {
   }
 
   @media (max-width: 48rem) {
-    .search {
-      order: 3;
-      flex-basis: 100%;
-    }
+    .inner {gap:.6rem; padding-block:.7rem;}
+    nav {order:3; width:100%;}
+    nav ul {gap:.55rem;justify-content:space-between;}
+    nav a {font-size:clamp(.71rem,3.16vw,.91rem);}
+    .brand {font-size:1.05rem;}
+    .search {flex:1; min-inline-size:0; max-inline-size:14rem;}
   }
 </style>

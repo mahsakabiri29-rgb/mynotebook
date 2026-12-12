@@ -1,6 +1,8 @@
 ---
 // صفحهٔ پروژهٔ ABRZ (داخل بخش «برای دندان‌پزشکان»): معرفی ایده + فهرست یادداشت‌ها
 import { getCollection } from 'astro:content';
+import ProjectNotes from '../../../components/ProjectNotes.astro';
+import Artwork from '../../../components/Artwork.astro';
 import Base from '../../../layouts/Base.astro';
 import ArticleCard from '../../../components/ArticleCard.astro';
 import { SITE, SECTIONS } from '../../../config';
@@ -14,10 +16,12 @@ const posts = (await getCollection('abrz', (p) => !p.data.draft)).sort(
 <Base title={`${meta.title} — ${SITE.name}`} description={meta.description}>
   <section class="section-page container">
     <header class="head">
+      <Artwork section="abrz" variant="lead" />
       <p class="kicker">{meta.kicker}</p>
       <h1>{meta.title}</h1>
       <p class="intro">{meta.intro}</p>
     </header>
+    <ProjectNotes project="abrz" />
 
     <div class="list">
       <h2 class="list-title">یادداشت‌های این پروژه</h2>

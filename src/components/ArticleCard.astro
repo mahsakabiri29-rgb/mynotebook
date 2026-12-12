@@ -1,5 +1,7 @@
 ---
 // کارت یادداشت در فهرست‌ها: نشان بخش/نوع، عنوان، خلاصه، تاریخ و زمان مطالعه
+import ScientificText from './ScientificText.astro';
+import Artwork from './Artwork.astro';
 import type { CollectionEntry } from 'astro:content';
 import { SECTIONS, NOTE_KINDS, type SectionKey, type NoteKind } from '../config';
 import { faDate, readingMinutes, toFa, splitDualTitle } from '../lib/format';
@@ -27,6 +29,8 @@ const titleParts = splitDualTitle(post.data.title);
 ---
 
 <article class="entry">
+  <Artwork section={post.collection} id={post.id} variant="thumb" />
+  <div class="summary">
   {
     showKicker && (
       <p class="kicker">
@@ -50,7 +54,7 @@ const titleParts = splitDualTitle(post.data.title);
       }
     </a>
   </h3>
-  {post.data.description && <p class="dek">{post.data.description}</p>}
+  {post.data.description && <p class="dek"><ScientificText text={post.data.description} /></p>}
   <p class="meta">
     <time datetime={post.data.pubDate.toISOString()}>
       {faDate(post.data.pubDate)}
@@ -58,11 +62,25 @@ const titleParts = splitDualTitle(post.data.title);
     <span aria-hidden="true">·</span>
     <span>{toFa(minutes)} دقیقه مطالعه</span>
   </p>
+  </div>
 </article>
 
 <style>
   .entry {
-    padding-block: 1.5rem;
+    display:grid;
+    position:relative;
+    grid-template-columns:auto minmax(0,1fr);
+    gap:clamp(.85rem,2.4vw,1.8rem);
+    padding-block:1.55rem;
+  }
+  .title a::after {position:absolute;inset:0;content:"";}
+  .entry:hover .title a {color:var(--accent);}
+  .summary {overflow-wrap:anywhere;}
+  @media(max-width:33rem) {
+    .entry {display:block; padding-block:1.2rem;}
+    .entry :global(img.thumb) {float:left; margin:0 .9rem .5rem 0;}
+    .entry .title {font-size:1.08rem;}
+    .entry .dek {font-size:.92rem;}
   }
 
   /* بین کارت‌های پشت‌سرهم یک خط مویی می‌افتد */
