@@ -8,7 +8,7 @@ import VisitCounter from './VisitCounter.astro';
 <footer class="site-footer">
   <div class="container inner">
     <div class="identity">
-      <p class="name">{SITE.author.name}</p>
+      <p class="name"><a href="/about/" rel="author">{SITE.author.name}</a></p>
       <p class="role">{SITE.author.title}</p>
       <p class="tagline">{SITE.tagline}</p>
       <VisitCounter />
@@ -55,6 +55,9 @@ import VisitCounter from './VisitCounter.astro';
     font-weight: 800;
     font-size: 1.05rem;
   }
+
+  .name a {color:inherit; text-decoration:none;}
+  .name a:hover, .name a:focus-visible {text-decoration:underline;}
 
   .role {
     color: var(--accent);

@@ -2,6 +2,7 @@
 // صفحهٔ اختصاصی هر خدمت — breadcrumb + متن خدمت + کارت تماس و نوبت + JSON-LD MedicalProcedure
 import { getCollection, render } from 'astro:content';
 import Artwork from '../../components/Artwork.astro';
+import { practice, siteUrl } from '../../lib/seo';
 import Base from '../../layouts/Base.astro';
 import Breadcrumb from '../../components/Breadcrumb.astro';
 import ContactCTA from '../../components/ContactCTA.astro';
@@ -26,19 +27,14 @@ const procedureSchema = {
   '@type': 'MedicalProcedure',
   name: post.data.title,
   description: post.data.description,
-  url: `https://dentotalk.ir/services/${post.id}`,
+  url: siteUrl(Astro.url.pathname),
   procedureType: 'https://schema.org/TherapeuticProcedure',
-  performedBy: {
-    '@type': 'Dentist',
-    name: SITE.author.name,
-    url: 'https://dentotalk.ir/services',
-  },
+  performedBy: practice,
   inLanguage: 'fa-IR',
 };
 ---
 
-<Base title={`${post.data.title} — خدمات مطب ${SITE.name}`} description={post.data.description}>
-  <script type="application/ld+json" set:html={JSON.stringify(procedureSchema)} />
+<Base title={`${post.data.title} — خدمات مطب ${SITE.name}`} description={post.data.description} structuredData={procedureSchema}>
 
   <article class="svc-article container">
     <Breadcrumb items={[{ label: 'خدمات مطب', href: '/services' }, { label: post.data.title }]} />

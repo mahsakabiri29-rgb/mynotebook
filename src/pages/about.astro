@@ -3,60 +3,27 @@
 import Artwork from '../components/Artwork.astro';
 import Base from '../layouts/Base.astro';
 import { SITE } from '../config';
+import { profile } from '../lib/seo';
 
 const { author } = SITE;
 
-const personSchema = {
-  '@context': 'https://schema.org',
-  '@type': ['Person', 'Dentist'],
-  name: 'دکتر مهسا کبیری سامانی',
-  alternateName: ['Mahsa Kabiri Samani', 'دکتر مهسا کبیری', 'Dr. Mahsa Kabiri'],
-  givenName: 'مهسا',
-  familyName: 'کبیری سامانی',
-  jobTitle: 'دندان‌پزشک عمومی',
-  description:
-    'دکتر مهسا کبیری سامانی؛ دندان‌پزشک عمومی در شهرکرد، نویسندهٔ سایت Dentotalk و علاقه‌مند به Adhesive Dentistry و رویکرد بایومیمتیک.',
-  url: 'https://dentotalk.ir/about',
-  mainEntityOfPage: 'https://dentotalk.ir/about',
-  image: 'https://dentotalk.ir/og.png',
-  sameAs: [author.instagramUrl],
-  knowsAbout: ['Adhesive Dentistry', 'Biomimetic Dentistry', 'Restorative Dentistry', 'Failure Safe Dentistry'],
-  worksAt: {
-    '@type': 'Dentist',
-    name: 'مطب دکتر مهسا کبیری سامانی',
-    url: 'https://dentotalk.ir/services',
-    telephone: '+98' + author.phone.replace(/^0/, ''),
-    address: {
-      '@type': 'PostalAddress',
-      streetAddress: 'چهارراه فصیحی، سعدی شرقی، ساختمان لارا، طبقه دوم',
-      addressLocality: 'شهرکرد',
-      addressRegion: 'چهارمحال و بختیاری',
-      addressCountry: 'IR',
-    },
-  },
-  address: {
-    '@type': 'PostalAddress',
-    streetAddress: 'چهارراه فصیحی، سعدی شرقی، ساختمان لارا، طبقه دوم',
-    addressLocality: 'شهرکرد',
-    addressRegion: 'چهارمحال و بختیاری',
-    addressCountry: 'IR',
-  },
-};
 ---
 
-<Base title={`درباره من و داستان ${SITE.name} — ${SITE.name}`} description="دربارهٔ دکتر مهسا کبیری و داستان شکل‌گیری Dentotalk: از یک دفترچهٔ یادگیری شخصی به یک فضای عمومی‌تر برای به‌اشتراک‌گذاری مطالب.">
-  <script type="application/ld+json" set:html={JSON.stringify(personSchema)} />
-
-  <section class="page container">
+<Base
+  title={`${author.name} | دندانپزشک عمومی در ${author.city} | ${SITE.name}`}
+  description={`معرفی ${author.shortName}، دندان‌پزشک عمومی در شهرکرد و نویسندهٔ ${SITE.name}. داستان شکل‌گیری دفترچه، علایق مطالعاتی و راه‌های تماس با مطب.`}
+  structuredData={profile}
+>
+  <section id="author" class="page container">
     <header class="head">
       <Artwork section="notebook" variant="lead" />
-      <p class="kicker">پشت‌صحنهٔ Dentotalk</p>
-      <h1>درباره من و داستان Dentotalk</h1>
+      <p class="kicker">دربارهٔ من و داستان Dentotalk</p>
+      <h1>{author.name}</h1>
     </header>
 
     <section class="profile" aria-label="پروفایل">
-      <h2 class="name">{author.name}</h2>
-      <p class="title">{author.title}</p>
+      <h2 class="name">{author.title} در {author.city}</h2>
+      <p class="title">یادداشت‌های این دفترچه را با نام «{author.shortName}» می‌نویسم.</p>
       <p class="interest">{author.interest}</p>
 
       <dl class="details">

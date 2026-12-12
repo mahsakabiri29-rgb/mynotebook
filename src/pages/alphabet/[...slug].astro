@@ -3,6 +3,8 @@
 import { getCollection, render } from 'astro:content';
 import ScientificText from '../../components/ScientificText.astro';
 import Artwork from '../../components/Artwork.astro';
+import Byline from '../../components/Byline.astro';
+import { articleSchema } from '../../lib/seo';
 import Base from '../../layouts/Base.astro';
 import NoteDestinations from '../../components/NoteDestinations.astro';
 import Comments from '../../components/Comments.astro';
@@ -31,7 +33,11 @@ const st = STATUS[post.data.status as keyof typeof STATUS];
 const total = (await getCollection('alphabet', (p) => !p.data.draft)).length;
 ---
 
-<Base title={`${post.data.title} — The Alphabet of Adhesive Dentistry — ${SITE.name}`} description={post.data.description}>
+<Base
+  title={`${post.data.title} — The Alphabet of Adhesive Dentistry — ${SITE.name}`}
+  description={post.data.description}
+  structuredData={articleSchema(post.data, Astro.url.pathname)}
+>
   <div class="progress" aria-hidden="true"><span id="pbar"></span></div>
 
   <article class="chapter">
@@ -53,6 +59,7 @@ const total = (await getCollection('alphabet', (p) => !p.data.draft)).length;
           <a class="history-link" href="#adhesive-history">مشاهدهٔ خط زمانی تکامل ادهزیوها ↓</a>
         )}
         <p class="meta">
+          <Byline />
           <time datetime={post.data.pubDate.toISOString()}>{faDate(post.data.pubDate)}</time>
           {
             post.data.updated && (

@@ -2,6 +2,7 @@
 // صفحهٔ اصلی Dentotalk — A personal learning journal
 // هفت بخش: هویت → دو مسیر → یادداشت‌های یادگیری → مطالعات و مقالات → پروژه‌ها → خدمات مطب → درباره
 import { getCollection } from 'astro:content';
+import { website } from '../lib/seo';
 import Artwork from '../components/Artwork.astro';
 import ReadingChart from '../components/ReadingChart.astro';
 import Base from '../layouts/Base.astro';
@@ -95,7 +96,11 @@ const hrefOf = (p: AnyPost) =>
           : `/${p.collection}/${p.id}`;
 ---
 
-<Base title={`${SITE.name} — A personal learning journal`} description={SITE.description}>
+<Base
+  title={`${SITE.name} | دفترچهٔ ${SITE.author.name}، دندانپزشک شهرکرد`}
+  description={SITE.description}
+  structuredData={website}
+>
   <!-- نوار تاریخ -->
   <div class="dateline">
     <div class="container inner">
@@ -112,7 +117,7 @@ const hrefOf = (p: AnyPost) =>
     <h1 class="title" dir="ltr">Dentotalk<span aria-hidden="true">.</span></h1>
     <p class="slogan" dir="ltr">Learning in progress.</p>
     <p class="lede">
-      من دکتر مهسا کبیری‌ام، دندان‌پزشک عمومی. این سایت از یک نیاز سادهٔ خودم شروع شد: جای امنی
+      من <a href="/about/" rel="author">{SITE.author.name}</a> هستم، دندان‌پزشک عمومی در شهرکرد. این سایت از یک نیاز سادهٔ خودم شروع شد. جایی می‌خواستم
       برای نگه‌داشتن آنچه از مقاله‌ها یاد می‌گیرم. کم‌کم بعضی یادداشت‌ها به پروژه تبدیل شد و دیدم بعضی از آن‌ها
       ممکن است برای شما هم به کار بیاید. Dentotalk مدرسه یا آکادمی نیست؛ مثل روزنوشتِ کسی است
       که مسیر یادگیری‌اش را با شما در میان می‌گذارد.
@@ -245,6 +250,7 @@ const hrefOf = (p: AnyPost) =>
   .title span {color:var(--sec-everyone);}
   .slogan {color:#366776;font:italic 1.18rem Georgia,serif;text-align:right;letter-spacing:.025em;}
   .lede {font-size:1.02rem;line-height:2.05;color:var(--ink-soft);margin-block-start:1.25rem;}
+  .lede a {font-weight:700; color:#155f61; text-decoration-color:#8fb7b5;}
   .hero-illustration {display:block;inline-size:100%;height:auto;}
   .gates {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.35rem;padding-block-end:2.6rem;}
   .gate {display:block; padding:1.55rem 1.7rem 1.25rem; text-decoration:none; color:inherit;

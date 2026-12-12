@@ -5,16 +5,18 @@ import 'vazirmatn/Vazirmatn-font-face.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { SITE } from '../config';
+import { siteUrl } from '../lib/seo';
 
 interface Props {
   title: string;
   description?: string;
   noindex?: boolean;
+  structuredData?: object;
 }
 
-const { title, description = SITE.description, noindex = false } = Astro.props;
+const { title, description = SITE.description, noindex = false, structuredData } = Astro.props;
 // آدرس کامل صفحه برای canonical و og:url (Astro.url.pathspec = /page/)
-const pageUrl = `https://dentotalk.ir${Astro.url.pathname}`;
+const pageUrl = siteUrl(Astro.url.pathname);
 ---
 
 <!doctype html>
@@ -26,6 +28,10 @@ const pageUrl = `https://dentotalk.ir${Astro.url.pathname}`;
     <meta name="theme-color" content="#faf8f4" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    <meta name="author" content={SITE.author.name} />
+    {structuredData && (
+      <script type="application/ld+json" set:html={JSON.stringify(structuredData).replace(/</g, '\\u003c')} />
+    )}
     {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={pageUrl} />}
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={SITE.name} />

@@ -3,6 +3,14 @@
 //  هر تغییری در نام‌ها فقط همین‌جا اعمال می‌شود.
 // ─────────────────────────────────────────────────────────────
 
+const givenName = 'مهسا';
+const familyName = 'کبیری سامانی';
+const fullName = `${givenName} ${familyName}`;
+const shortFullName = `${givenName} کبیری`;
+const prefix = 'دکتر';
+const city = 'شهرکرد';
+const streetAddress = 'چهارراه فصیحی، سعدی شرقی، ساختمان لارا، طبقه دوم';
+
 export const SITE = {
   name: 'Dentotalk',
   enTagline: 'A personal learning journal.',
@@ -12,7 +20,9 @@ export const SITE = {
   description:
     'دفترچهٔ یادگیری شخصی دکتر مهسا کبیری؛ ثبت مقاله‌هایی که می‌خوانم، پرسش‌های بازم، اشتباه‌ها و درس‌هایم — جداکردن شواهد از برداشت شخصی.',
   author: {
-    name: 'دکتر مهسا کبیری سامانی',
+    givenName, familyName, fullName, shortFullName, prefix,
+    name: `${prefix} ${fullName}`,
+    shortName: `${prefix} ${shortFullName}`,
     title: 'دندان‌پزشک عمومی',
     interest: 'علاقه‌مند به Adhesive Dentistry',
     instagram: 'dr.mahsakabiri.s',
@@ -20,7 +30,8 @@ export const SITE = {
     phone: '09379412904',
     phoneDisplay: '۰۹۳۷ ۹۴۱ ۲۹۰۴',
     phoneHref: 'tel:+989379412904',
-    address: 'شهرکرد، چهارراه فصیحی، سعدی شرقی، ساختمان لارا، طبقه دوم',
+    city, streetAddress,
+    address: `${city}، ${streetAddress}`,
   },
 };
 

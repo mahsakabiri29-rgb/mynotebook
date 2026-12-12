@@ -2,6 +2,7 @@
 // هاب «خدمات مطب» — معرفی دکتر مهسا + کارت خدمات + سایر خدمات عمومی + کارت تماس
 import { getCollection } from 'astro:content';
 import Artwork from '../../components/Artwork.astro';
+import { practice } from '../../lib/seo';
 import Base from '../../layouts/Base.astro';
 import ContactCTA from '../../components/ContactCTA.astro';
 import BookingForm from '../../components/BookingForm.astro';
@@ -18,33 +19,22 @@ const others = [
   'پروتزهای متحرک',
 ];
 
-const dentistSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'Dentist',
-  name: SITE.author.name,
-  description: 'دندان‌پزشک عمومی — شهرکرد',
-  url: 'https://dentotalk.ir/services',
-  telephone: '+98' + SITE.author.phone.replace(/^0/, ''),
-  address: {
-    '@type': 'PostalAddress',
-    streetAddress: 'سعدی شرقی، ساختمان لارا، طبقه دوم',
-    addressLocality: 'شهرکرد',
-    addressCountry: 'IR',
-  },
-  sameAs: [SITE.author.instagramUrl],
-};
+const dentistSchema = { '@context': 'https://schema.org', ...practice };
 ---
 
-<Base title={`خدمات مطب — ${SITE.name}`} description="خدمات دندانپزشکی دکتر مهسا کبیری در شهرکرد: ترمیم، درمان ریشه، لمینیت و زیبایی، ایمپلنت، سفید کردن و دندانپزشکی بایومیمتیک.">
-  <script type="application/ld+json" set:html={JSON.stringify(dentistSchema)} />
+<Base
+  title={`خدمات مطب ${SITE.author.shortName} در شهرکرد | ${SITE.name}`}
+  description={`خدمات دندانپزشکی ${SITE.author.name} در شهرکرد، از ترمیم و درمان ریشه تا لمینیت، ایمپلنت و سفید کردن دندان. نشانی و اطلاعات تماس مطب.`}
+  structuredData={dentistSchema}
+>
 
-  <section class="svc-page container">
+  <section id="practice" class="svc-page container">
     <header class="head">
       <Artwork section="services" variant="lead" />
       <p class="kicker">خدمات مطب · Services</p>
       <h1>خدمات دندانپزشکی مطب</h1>
       <p class="intro">
-        من {SITE.author.name} هستم، دندان‌پزشک عمومی در شهرکرد. در این صفحه خدماتی را که در مطب انجام
+        من <a href="/about/">{SITE.author.name}</a> هستم، دندان‌پزشک عمومی در شهرکرد. در این صفحه خدماتی را که در مطب انجام
         می‌دهم فهرست کرده‌ام؛ توضیح هر کدام ساده و بی‌اغراق نوشته شده و دربارهٔ هزینه و جزئیات، در جلسهٔ
         معاینه با هم حرف می‌زنیم.
       </p>
