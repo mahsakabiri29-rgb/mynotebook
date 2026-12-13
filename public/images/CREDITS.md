@@ -1,5 +1,8 @@
 # اعتبار تصاویر (Attribution)
 
+- `education/rubber-dam-model.webp` — Bin im Garten، «Phantomkopf 011»، [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Phantomkopf_011.JPG)، [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). برش و تبدیل به WebP تحت همان مجوز.
+- `education/missing-tooth-movement.webp` — شکل آموزشی تهیه‌شده برای دنتوتاک بر پایهٔ مطالعات Craddock و همکاران دربارهٔ [دندان‌های مجاور](https://pubmed.ncbi.nlm.nih.gov/17672834/) و [دندان مقابل](https://pubmed.ncbi.nlm.nih.gov/17559530/).
+
 تصاویر از Wikimedia Commons دانلود و در سایت استفاده شده‌اند:
 
 - `tooth-anatomy.png` — BruceBlaus، «Blausen 0863 ToothAnatomy 02»، Wikimedia Commons، مجوز CC BY 3.0

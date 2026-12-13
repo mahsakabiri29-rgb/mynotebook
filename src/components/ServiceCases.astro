@@ -18,7 +18,7 @@ const cases = isComparison ? [fillingComparison] : clinicalCases(serviceId);
       <div class="case" id={example.id}>
         {!compact && (isComparison ? <h2>{example.title}</h2> : <h3>{example.title}</h3>)}
         {example.summary && <p>{example.summary}</p>}
-        <div class="pair">
+        <div class:list={['pair', { 'three-stages': example.id === 'case-4' }]}>
           {example.photos.map(photo => (
             <figure>
               <img
@@ -55,4 +55,8 @@ const cases = isComparison ? [fillingComparison] : clinicalCases(serviceId);
   .gallery img {aspect-ratio:4 / 3; object-fit:contain; background:var(--wash);}
   .gallery figure {min-inline-size:0;}
   .gallery figcaption {font-size:.77rem;}
+  .three-stages {grid-template-columns:repeat(3,minmax(0,1fr));}
+  @media (max-width: 36rem) {
+    .three-stages {grid-template-columns:minmax(0,1fr);}
+  }
 </style>

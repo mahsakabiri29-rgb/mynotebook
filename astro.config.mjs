@@ -5,6 +5,7 @@ import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import remarkDirective from 'remark-directive';
 import remarkBlocks from './src/lib/remark-blocks.mjs';
+import remarkTopicLinks, { activeTopicLinks } from './src/lib/remark-topic-links.mjs';
 
 // https://astro.build/config
 export default defineConfig({
@@ -12,7 +13,7 @@ export default defineConfig({
   site: 'https://dentotalk.ir',
   integrations: [sitemap()],
   markdown: {
-    remarkPlugins: [remarkDirective, remarkBlocks],
+    remarkPlugins: [remarkDirective, remarkBlocks, [remarkTopicLinks, activeTopicLinks()]],
   },
   vite: {
     server: {
