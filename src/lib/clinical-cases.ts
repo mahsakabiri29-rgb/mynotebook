@@ -20,12 +20,48 @@ const toothFive = [
 
 export const fillingComparison: ClinicalCase = { title: 'ترمیم دندان ۵، قبل و بعد', photos: toothFive };
 
+function clinicalPhoto(name: string, width: number, height: number, label: string, alt: string): CasePhoto {
+  return { file: '/images/services/cases/' + name + '.webp', width, height, label, alt };
+}
+
 const serviceCases: Record<string, ClinicalCase[]> = {
-  biomimetic: [{
-    id: 'case-2',
-    title: 'کیس ۲ · ترمیم دندان ۵',
-    photos: toothFive,
-  }],
+  biomimetic: [
+    {
+      id: 'case-1',
+      title: 'کیس ۱ · بازسازی دندان با پوسیدگی عمیق',
+      summary: 'بیمار درد و حساسیت به سرما داشت. در بررسی دندان، پوسیدگیِ بسیار نزدیک به پالپ تشخیص داده شد. این دندان با رویکرد بایومیمتیک و بدون نیاز به درمان ریشه بازسازی شد.',
+      photos: [
+        clinicalPhoto('bio-pulp-during', 619, 800, 'حین درمان', 'نمای نزدیک دندان در حین درمان با رابردم آبی'),
+        clinicalPhoto('bio-pulp-after', 351, 234, 'پس از بازسازی', 'نمای نزدیک دندان‌ها پس از بازسازی'),
+      ],
+    },
+    {
+      id: 'case-2',
+      title: 'کیس ۲ · ترمیم دندان ۵',
+      summary: 'دندان ۵ درد داشت و به سرما حساس بود. پوسیدگی بسیار نزدیک به پالپ بود. در این مورد، دندان با رویکرد بایومیمتیک و بدون نیاز به درمان ریشه بازسازی شد.',
+      photos: [
+        toothFive[0],
+        clinicalPhoto('bio-tooth5-during', 454, 506, 'حین درمان', 'نمای نزدیک دندان ۵ در میانهٔ درمان'),
+        toothFive[1],
+      ],
+    },
+    {
+      id: 'case-3',
+      title: 'کیس ۳ · بازسازی دندان آسیاب',
+      photos: [
+        clinicalPhoto('bio-molar-before', 660, 800, 'نمای ترمیم فلزی', 'دندان آسیاب با ترمیم فلزی و رابردم آبی'),
+        clinicalPhoto('bio-molar-after', 559, 800, 'نمای ترمیم هم‌رنگ', 'سطح جوندهٔ دندان آسیاب با ترمیم هم‌رنگ دندان'),
+      ],
+    },
+    {
+      id: 'case-4',
+      title: 'کیس ۴ · نمای سطح جوندهٔ دندان آسیاب',
+      photos: [
+        clinicalPhoto('bio-details-wide', 375, 374, 'نمای بازتر', 'سطح جوندهٔ دندان آسیاب در کنار دندان مجاور'),
+        clinicalPhoto('bio-details-close', 850, 782, 'نمای نزدیک', 'نمای نزدیک شیارهای سطح جوندهٔ دندان آسیاب'),
+      ],
+    },
+  ],
 };
 
 export function clinicalCases(serviceId: string): ClinicalCase[] {
