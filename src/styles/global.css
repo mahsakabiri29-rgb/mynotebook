@@ -446,6 +446,20 @@ header:has(> .art.lead),header:has(> .art.heading) {display:flow-root;}
   margin-block: 2.6em;
 }
 
+.prose .article-video {
+  max-inline-size: 24rem;
+  margin-inline: auto;
+}
+
+.article-video video {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  max-block-size: min(72svh, 42rem);
+  background: #10243a;
+  border-radius: 12px;
+}
+
 .prose img {
   max-inline-size: 100%;
   height: auto;

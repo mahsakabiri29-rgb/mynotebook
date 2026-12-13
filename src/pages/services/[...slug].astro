@@ -8,6 +8,7 @@ import Base from '../../layouts/Base.astro';
 import Breadcrumb from '../../components/Breadcrumb.astro';
 import ContactCTA from '../../components/ContactCTA.astro';
 import ServiceCases from '../../components/ServiceCases.astro';
+import { clinicalCases } from '../../lib/clinical-cases';
 import BookingForm from '../../components/BookingForm.astro';
 import { SITE } from '../../config';
 import { faDate } from '../../lib/format';
@@ -24,6 +25,7 @@ const { post } = Astro.props;
 const { Content } = await render(post);
 const photo = servicePhoto(post.id);
 const hasComparison = post.id === 'filling';
+const hasCases = hasComparison || clinicalCases(post.id).length > 0;
 
 const procedureSchema = {
   '@context': 'https://schema.org',
@@ -49,6 +51,7 @@ const procedureSchema = {
       {post.data.updated && (
         <p class="meta">آخرین بازنگری: <time>{faDate(post.data.updated)}</time></p>
       )}
+      {hasCases && <a class="case-link" href="#cases">نمونه‌درمان‌ها ↓</a>}
     </header>
 
     {photo && (
@@ -64,11 +67,11 @@ const procedureSchema = {
       </figure>
     )}
 
-    {hasComparison && <ServiceCases />}
-
     <div class="prose">
       <Content />
     </div>
+
+    {hasCases && <ServiceCases serviceId={post.id} />}
 
     <BookingForm serviceTitle={post.data.title} />
 
@@ -96,6 +99,21 @@ const procedureSchema = {
     color: var(--ink-faint);
     font-size: 0.85rem;
   }
+
+  .case-link {
+    display:inline-flex;
+    align-items:center;
+    min-block-size:44px;
+    margin-block:.45rem 1rem;
+    padding-inline:1rem;
+    border:1px solid var(--line);
+    border-radius:.65rem;
+    color:var(--ink);
+    background:var(--wash);
+    font-weight:700;
+    text-decoration:none;
+  }
+  .case-link:hover { text-decoration:underline; }
 
   .service-photo { margin-inline: 0; }
   .credited-photo :global(img.service-hero) { margin-block-end: 0.35rem; }

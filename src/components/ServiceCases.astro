@@ -1,35 +1,44 @@
 ---
+import { clinicalCases, fillingComparison } from '../lib/clinical-cases';
+
 interface Props {
   compact?: boolean;
+  serviceId?: string;
 }
 
-const { compact = false } = Astro.props;
-const images = [
-  { file: 'filling-before.webp', caption: 'قبل از ترمیم' },
-  { file: 'filling-after.webp', caption: 'بعد از ترمیم' },
-];
+const { compact = false, serviceId = 'filling' } = Astro.props;
+const isComparison = serviceId === 'filling';
+const cases = isComparison ? [fillingComparison] : clinicalCases(serviceId);
 ---
 
-<div class:list={['comparison', { compact }]}>
-  {!compact && <h2>ترمیم دندان ۵، قبل و بعد</h2>}
-  <div class="pair">
-    {images.map(({ file, caption }) => (
-      <figure>
-        <img
-          src={'/images/services/' + file}
-          width="324" height="432"
-          alt={`نمای نزدیک دندان ۵ ${caption}`}
-          loading={compact ? 'lazy' : 'eager'}
-          decoding="async"
-        />
-        <figcaption>{caption}</figcaption>
-      </figure>
+{cases.length > 0 && (
+  <div id={compact ? undefined : 'cases'} class:list={['comparison', { compact, gallery: !isComparison }]}>
+    {!isComparison && <h2>نمونه‌درمان‌ها</h2>}
+    {cases.map(example => (
+      <div class="case" id={example.id}>
+        {!compact && (isComparison ? <h2>{example.title}</h2> : <h3>{example.title}</h3>)}
+        {example.summary && <p>{example.summary}</p>}
+        <div class="pair">
+          {example.photos.map(photo => (
+            <figure>
+              <img
+                src={photo.file}
+                width={photo.width} height={photo.height}
+                alt={photo.alt}
+                loading={isComparison && !compact ? 'eager' : 'lazy'}
+                decoding="async"
+              />
+              <figcaption>{photo.label}</figcaption>
+            </figure>
+          ))}
+        </div>
+      </div>
     ))}
   </div>
-</div>
+)}
 
 <style>
-  .comparison {margin-block:1.35rem 1.9rem; max-inline-size:42rem; margin-inline:auto;}
+  .comparison {scroll-margin-block-start:8rem; margin-block:1.35rem 1.9rem; max-inline-size:42rem; margin-inline:auto;}
   .comparison h2 {font-size:1.02rem; font-weight:800; margin-block-end:0.65rem;}
   .pair {display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(0.35rem,2vw,0.9rem);}
   figure {margin:0; border-radius:12px; overflow:hidden; background:var(--wash); border:1px solid var(--line);}
@@ -38,4 +47,12 @@ const images = [
   .compact {margin:0 0 0.75rem; max-inline-size:none;}
   .compact figure {border-radius:8px;}
   .compact figcaption {font-size:0.72rem; padding:0.3rem 0.15rem;}
+  .gallery {max-inline-size:none; margin-block:2rem 2.5rem;}
+  .gallery h2 {font-size:1.35rem; margin-block-end:1rem;}
+  .gallery .case {scroll-margin-block-start:8rem; margin-block-end:1rem; padding:clamp(.65rem,2.4vw,1.15rem); border:1px solid var(--line); border-radius:14px;}
+  .gallery h3 {font-size:1rem; margin-block-end:.5rem;}
+  .gallery p {font-size:.92rem; color:var(--ink-soft); margin-block-end:.8rem;}
+  .gallery img {aspect-ratio:4 / 3; object-fit:contain; background:var(--wash);}
+  .gallery figure {min-inline-size:0;}
+  .gallery figcaption {font-size:.77rem;}
 </style>
