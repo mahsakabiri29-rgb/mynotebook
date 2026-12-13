@@ -64,6 +64,19 @@ const serviceCases: Record<string, ClinicalCase[]> = {
       ],
     },
   ],
+  veneers: [
+    {
+      id: 'case-1',
+      title: 'کیس ۱ · لمینیت دندان‌های جلو',
+      photos: [
+        clinicalPhoto('laminate-front-before', 710, 298, 'قبل از درمان', 'نمای روبه‌روی دندان‌های جلو پیش از لمینیت'),
+        clinicalPhoto('laminate-front-after', 850, 357, 'بعد از درمان', 'نمای روبه‌روی دندان‌های جلو پس از لمینیت'),
+        clinicalPhoto('laminate-detail', 850, 381, 'نمای نزدیک دندان‌های جلو', 'نمای نزدیک شکل و بافت دندان‌های جلو پس از لمینیت'),
+        clinicalPhoto('laminate-alternate', 850, 382, 'نمای مورب دندان‌های جلو', 'شکل و لبهٔ دندان‌های جلو پس از لمینیت از زاویه‌ای دیگر'),
+        clinicalPhoto('laminate-side', 650, 730, 'نمای کنار', 'دندان‌های جلو پس از لمینیت از زاویهٔ کنار'),
+      ],
+    },
+  ],
 };
 
 export function clinicalCases(serviceId: string): ClinicalCase[] {
