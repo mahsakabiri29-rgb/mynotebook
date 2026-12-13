@@ -4,6 +4,7 @@ import { mkdir, readFile, readdir, stat, writeFile, rename } from 'node:fs/promi
 import { execFileSync } from 'node:child_process';
 import { writeFileSync, unlinkSync } from 'node:fs';
 import { prepareReview } from './content-review.mjs';
+import { scanClinicalCases } from './clinical-intake.mjs';
 import path from 'node:path';
 import AdmZip from 'adm-zip';
 import * as pdfjs from 'pdfjs-dist/legacy/build/pdf.mjs';
@@ -17,6 +18,7 @@ const STATE_PATH = path.join(AUTOMATION_DIR, 'content-intake-state.json');
 const REPORT_PATH = path.join(REPORT_DIR, 'latest-report.md');
 const STATE_VERSION = 2;
 const alphabetSource = 'برای دندانپزشکان/projects/adhesive dentistry A to Z';
+const clinicalSource = 'خدمات مطب';
 // These exact source editions already have chapters, even if a PDF is renamed.
 const publishedAlphabet = new Map([
   ['21dfb8f1550cb172bda2717d8078a6df3a796022dcb7d5c203147a11449749ee','ch01-deep-caries-removal'],
@@ -194,18 +196,28 @@ if (!(await stat(INBOX)).isDirectory()) throw new Error('مسیر ورودی پ�
 const inputs = await walk(INBOX);
 const scanRoots = [INBOX];
 const fixture = process.argv.includes('--fixture');
+let clinicalPending = null;
+let clinicalError = null;
 if (fixture || !process.env.DENTOTALK_CONTENT_INBOX) {
-  const projectFolder = path.join(fixture ? AUTOMATION_DIR : ROOT, alphabetSource);
+  const sourceRoot = fixture ? AUTOMATION_DIR : ROOT;
+  const projectFolder = path.join(sourceRoot, alphabetSource);
   scanRoots.push(projectFolder);
   for (const input of await walk(projectFolder)) {
     inputs.push({...input, relativePath: alphabetSource + '/' + input.relativePath, collection: 'alphabet'});
+  }
+  const officeFolder = path.join(sourceRoot, clinicalSource);
+  scanRoots.push(officeFolder);
+  try {
+    clinicalPending = await scanClinicalCases(await walk(officeFolder), AUTOMATION_DIR, imageExts);
+  } catch (error) {
+    clinicalError = { source: clinicalSource, error: error.message };
   }
 }
 inputs.sort((a,b) => a.relativePath.localeCompare(b.relativePath));
 const currentHashes = new Map();
 const bodies = new Map();
 const candidates = [];
-const errors = [];
+const errors = clinicalError ? [clinicalError] : [];
 
 for (const input of inputs) {
   const extension = path.extname(input.fullPath).toLowerCase();
@@ -312,6 +324,7 @@ const lines = [
   `پوشه‌های بررسی‌شده: ${scanRoots.join(' · ')}`,
   `تعداد فایل‌های پشتیبانی‌شده در ورودی: ${inputs.length}`,
   `فایل جدید/تغییریافته برای بازبینی: ${candidates.length}`,
+  ...(clinicalPending === null ? [] : [`نمونه‌درمان در صف خصوصی: ${clinicalPending} · clinical-review/latest.json`]),
   `خطاهای خواندن: ${errors.length}`,
   '',
   '> اجرای آزمایشی فقط گزارش و فهرست محلی می‌سازد. هیچ محتوای سایت یا فایل اصلی تغییر نکرده است.',
@@ -319,7 +332,7 @@ const lines = [
   '',
 ];
 
-if (candidates.length === 0) lines.push('در این اجرا فایل جدید یا تغییریافته‌ای پیدا نشد؛ سایت بدون تغییر باقی ماند.', '');
+if (candidates.length === 0 && !clinicalPending && !errors.length) lines.push('در این اجرا فایل جدید یا تغییریافته‌ای پیدا نشد؛ سایت بدون تغییر باقی ماند.', '');
 for (const item of candidates) {
   lines.push(`## ${item.title}`, '', `- فایل: \`${item.source}\` (${item.kind}, ${item.sizeBytes} bytes)`, `- وضعیت: ${item.change}`, `- دستهٔ پیشنهادی: ${item.proposedCategory} → \`${item.suggestedTarget}\``, `- اطمینان دسته‌بندی: ${item.confidence}`, `- دلیل: ${item.reason}`, `- متن استخراج‌شده: ${item.extractedCharacters} نویسه${item.pdfPages ? `، ${item.pdfPages} صفحه` : ''}`, '- تأیید انسانی پیش از انتشار: لازم', ...(item.flags.length ? ['', ...item.flags.map((flag) => `- ⚠ ${flag}`)] : []), '');
 }

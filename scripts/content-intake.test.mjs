@@ -67,3 +67,43 @@ test('private review for five formats, duplicates, unchanged and revised sources
   } finally { if (!demo) await rm(dir,{recursive:true,force:true}); }
 });
 
+test('office scans group files by treatment and case and reopen revisions privately', async () => {
+  const dir = await mkdtemp(path.join(root, '.automation', 'clinical-test-'));
+  try {
+    const inbox = path.join(dir, 'inbox');
+    const office = path.join(dir, 'خدمات مطب');
+    const veneers = path.join(office, 'laminate');
+    const filling = path.join(office, 'ترمیم دندان', 'کیس ۲');
+    const unknown = path.join(office, 'تعیین نشده');
+    for (const folder of [inbox, veneers, filling, unknown]) await mkdir(folder, {recursive: true});
+    const photo = await readFile(path.join(root, 'public', 'og.png'));
+    await writeFile(path.join(veneers, '01-before.PNG'), photo);
+    await writeFile(path.join(veneers, '02-copy.png'), photo);
+    const notes = path.join(veneers, 'notes.txt');
+    await writeFile(notes, 'یک کیس آزمایشی');
+    await writeFile(path.join(filling, 'result.png'), photo);
+    await writeFile(path.join(unknown, 'unknown.png'), photo);
+
+    const review = path.join(dir, 'clinical-review');
+    const scan = async () => {
+      execFileSync(process.execPath, [path.join(root, 'scripts', 'content-intake.mjs'), '--dry-run', '--fixture'],
+        {cwd: root, env: {...process.env, DENTOTALK_CONTENT_INBOX: inbox}});
+      return JSON.parse(await readFile(path.join(review, 'latest.json'), 'utf8'));
+    };
+    const entries = await scan();
+    const laminate = entries.find(item => item.source === 'laminate');
+    assert.equal(laminate.route, '/services/veneers/#cases');
+    assert.deepEqual(laminate.files.map(file => file.kind), ['image', 'notes']);
+    assert.equal(entries.find(item => item.serviceId === 'filling').source, 'ترمیم دندان/کیس ۲');
+    assert.equal(entries.find(item => item.source === 'تعیین نشده').route, null);
+    await writeFile(path.join(review, 'handled.json'), JSON.stringify({laminate: laminate.revision}));
+    assert.ok(!(await scan()).some(item => item.source === 'laminate'));
+    await writeFile(notes, 'نسخهٔ تغییریافته');
+    const updated = (await scan()).find(item => item.source === 'laminate');
+    assert.notEqual(updated.revision, laminate.revision);
+    assert.deepEqual(await readFile(path.join(veneers, '01-before.PNG')), photo);
+  } finally {
+    await rm(dir, {recursive: true, force: true});
+  }
+});
+

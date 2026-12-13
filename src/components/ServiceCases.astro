@@ -8,17 +8,19 @@ interface Props {
 
 const { compact = false, serviceId = 'filling' } = Astro.props;
 const isComparison = serviceId === 'filling';
-const cases = isComparison ? [fillingComparison] : clinicalCases(serviceId);
+const examples = compact ? [] : clinicalCases(serviceId);
+const gallery = examples.length > 0;
+const cases = isComparison ? [fillingComparison, ...examples] : examples;
 ---
 
 {cases.length > 0 && (
-  <div id={compact ? undefined : 'cases'} class:list={['comparison', { compact, gallery: !isComparison }]}>
-    {!isComparison && <h2>نمونه‌درمان‌ها</h2>}
+  <div id={compact ? undefined : 'cases'} class:list={['comparison', { compact, gallery }]}>
+    {gallery && <h2>نمونه‌درمان‌ها</h2>}
     {cases.map(example => (
       <div class="case" id={example.id}>
-        {!compact && (isComparison ? <h2>{example.title}</h2> : <h3>{example.title}</h3>)}
+        {!compact && (gallery ? <h3>{example.title}</h3> : <h2>{example.title}</h2>)}
         {example.summary && <p>{example.summary}</p>}
-        <div class:list={['pair', { 'three-stages': example.id === 'case-4' }]}>
+        <div class:list={['pair', { 'three-stages': serviceId === 'biomimetic' && example.id === 'case-4' }]}>
           {example.photos.map(photo => (
             <figure>
               <img
