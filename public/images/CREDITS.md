@@ -20,6 +20,8 @@
   https://commons.wikimedia.org/wiki/File:Preparing_Teeth_Whitening_Materials_for_Dental_Treatment.jpg
 
 - `alphabet/sem-smear-plug.jpg` — Pinkmanggis، «SEM of smear plug»، Wikimedia Commons، مجوز CC BY-SA 4.0
+- `alphabet/self-etch-ad-concept.webp` و `alphabet/self-etch-bond-strength.webp` — ترسیم دنتوتاک بر پایهٔ مدل شکل ۳ و داده‌های شکل ۱۰ از [Van Meerbeek و همکاران، ۲۰۱۱](https://www.sciencedirect.com/science/article/pii/S0109564110004665).
+- `alphabet/self-etch-sem.webp` — برش بخش B از شکل ۱ [Alkattan، Koller، Banerji و Deb، ۲۰۲۱](https://pmc.ncbi.nlm.nih.gov/articles/PMC8381596/#fig1-00220345211023477). برش و تبدیل به WebP تحت [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
   https://commons.wikimedia.org/wiki/File:SEM_of_smear_plug.jpg
 - `alphabet/sem-dentin-moist.jpg` — Pinkmanggis، «SEM of dentin that was kept moist after rinsing off the etchant»، Wikimedia Commons، مجوز CC BY-SA 4.0
   https://commons.wikimedia.org/wiki/File:SEM_of_dentin_that_was_kept_moist_after_rinsing_off_the_etchant.jpg

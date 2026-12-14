@@ -295,6 +295,11 @@ const total = (await getCollection('alphabet', (p) => !p.data.draft)).length;
     padding-block: 2.4rem 0.5rem;
   }
 
+  .chapter :global(.self-etch-figure) {
+    margin-inline: 0;
+    padding-inline: clamp(0.35rem, 2vw, 1rem);
+  }
+
   .refs,
   .changelog {
     max-inline-size: var(--prose);
