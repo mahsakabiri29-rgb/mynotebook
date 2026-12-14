@@ -25,6 +25,8 @@
   https://commons.wikimedia.org/wiki/File:SEM_of_smear_plug.jpg
 - `alphabet/sem-dentin-moist.jpg` — Pinkmanggis، «SEM of dentin that was kept moist after rinsing off the etchant»، Wikimedia Commons، مجوز CC BY-SA 4.0
   https://commons.wikimedia.org/wiki/File:SEM_of_dentin_that_was_kept_moist_after_rinsing_off_the_etchant.jpg
+- `intake/failsafe/daher-2021-fiber-ring-mod/daher-fig1-groups.webp` — شکل ۱، ص ۳۷۰ از [Daher، Ardu، Di Bella، Rocca، Feilzer و Krejci، ۲۰۲۱](https://link.springer.com/article/10.1007/s10266-020-00552-6#Fig1). برش و تبدیل به WebP تحت [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+- `intake/failsafe/daher-2021-fiber-ring-mod/daher-fracture-modes.webp` — نمودار دنتوتاک از شمارش گزارش‌شده در جدول ۲، ص ۳۷۱ از [Daher و همکاران، ۲۰۲۱](https://link.springer.com/article/10.1007/s10266-020-00552-6#Tab2).
 
 ## عکس‌های صفحات خدمات مطب
 
