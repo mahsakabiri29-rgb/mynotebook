@@ -5,6 +5,7 @@ const artwork: Record<string, string> = {
   'ch01-deep-caries-removal':'focus', 'ch02-evolution-adhesive':'clock',
   'ch03-immediate-dentin-sealing':'bonding', 'ch03-self-etch-adhesives':'vial',
   'brushing-guide':'brush', 'brushing-after-meals':'clock', 'bleaching-preparation':'care',
+  'cracked-tooth-chewing-pain':'root',
   'caries-without-pain':'focus', 'tooth-sensitivity':'root', 'minimal-intervention-notes':'repair',
   'why-this-journal':'journal', 'saad-2026-intracanal-fracture-resistance':'root',
   'opdam-2014-longevity':'clock', 'hofsteenge-2023-extensive-composite':'repair',

@@ -5,6 +5,11 @@ import { parseFrontmatter } from '@astrojs/markdown-remark';
 // Each rule connects a precise term to a public page that explains it.
 const topics = [
   {
+    file: 'everyone/cracked-tooth-chewing-pain.md',
+    href: '/everyone/cracked-tooth-chewing-pain/',
+    terms: String.raw`ترک[‌\s]+دندان|ترک[‌\s-]*خوردگی[‌\s]+دندان|دندان[‌\s]+ترک[‌\s-]*خورده|cracked[ -]+teeth|cracked[ -]+tooth`,
+  },
+  {
     file: 'everyone/rubber-dam.md',
     href: '/everyone/rubber-dam/',
     terms: String.raw`رابر[‌\s-]?د(?:م|ام)|rubber[ -]?dam|dental[ -]?dam`,
