@@ -1,6 +1,6 @@
 ---
 title: 'Immediate Dentin Sealing (IDS)'
-description: 'تحلیل مقالهٔ Magne — چرا دنتینِ تازه‌تراشیده باید بلافاصله بعد از آماده‌سازی و قبل از قالب‌گیری seal شود؟ چهار دلیل منطقی + پروتکل گام‌به‌گام.'
+description: 'تحلیل مقالهٔ Magne — چرا Magne پیشنهاد می‌کند عاج تازه‌تراشیده را پیش از قالب‌گیری با ادهزیو پوشش دهیم؟ چهار دلیل و مراحل پیشنهادی مقاله.'
 pubDate: 2026-11-19
 chapter: 4
 status: reading
@@ -23,7 +23,7 @@ changelog:
 <div class="concept"><p class="ct">Author</p><p>Pascal Magne, DMD, PhD — دانشکدهٔ دندان‌پزشکی USC، مؤلف کتاب Bonded Porcelain Restorations (رویکرد biomimetic)</p></div>
 <div class="concept"><p class="ct">Journal / Year</p><p>Journal of Esthetic and Restorative Dentistry — ۲۰۰۵؛ جلد ۱۷، شمارهٔ ۳، صفحات ۱۴۴–۱۵۵ (بازچاپ در Dental Research & Applications, Vol 1, No 1)</p></div>
 <div class="concept"><p class="ct">DOI</p><p>در متن بازچاپ درج نشده است؛ رکورد مقاله از طریق PubMed با جستجوی عنوان قابل بازیابی است.</p></div>
-<div class="concept"><p class="ct">Type &amp; Aim</p><p>Case Report به‌همراه مرور evidence-based (بیش از ۳۰ مقاله، بیشتر دربارهٔ باند دنتین در ترمیم‌های غیرمستقیم) — هدف: اصلاح زمانِ کاربرد dentin bonding agent در ترمیم‌های غیرمستقیم چسبنده: بلافاصله بعد از تراش و قبل از قالب‌گیری.</p></div>
+<div class="concept"><p class="ct">Type &amp; Aim</p><p>مقالهٔ Magne یک گزارش موردی را کنار مطالعات باند به عاج می‌گذارد و توضیح می‌دهد چرا می‌توان ادهزیو را بلافاصله بعد از تراش و پیش از قالب‌گیری روی عاج به کار برد.</p></div>
 </div>
 
 
@@ -200,9 +200,9 @@ seal دنتین جلوی میکروشت باکتری و حساسیت را می�
 
 :::interpretation
 
-**نقاط قوت:** منطق چهارگانهٔ مقاله به‌روشنی از شواهد مستقل (Paul، Pashley، Reis، Jayasooriya، Frankenberger و…) استخراج شده و هر گام پروتکل به یک دلیل مشخص گره خورده است — همین ساختار cause→protocol ارزش آموزشی مقاله را بالا می‌برد. ترکیب مرور شواهد با گزارش کیس تصویری (ونیرهای نوع IIIB روی دندان‌های فرسوده) پیام را عملی می‌کند.
+**نقاط قوت:** منطق چهارگانهٔ مقاله به‌روشنی از شواهد مستقل (Paul، Pashley، Reis، Jayasooriya، Frankenberger و…) استخراج شده و هر گام پروتکل به یک دلیل مشخص گره خورده است — همین ساختار cause→protocol ارزش آموزشی مقاله را بالا می‌برد. گزارش تصویری ونیرهای نوع IIIB روی دندان‌های فرسوده نشان می‌دهد نویسنده چطور مراحل را در همان کیس اجرا کرده است.
 
-**محدودیت‌ها:** مقاله Case Report + مرور روایتیِ متخصص‌محور است، نه کارآزمایی؛ بخشی از استدلال‌ها (به‌ویژه جزئیات شَمفر و نمای زیبایی) به تجربهٔ بالینی و کتاب خود نویسنده ارجاع می‌دهد. شواهد هسته‌ای (کاهش باند با آلودگی موقت، برتری precuring، بهبود سازگاری) عمدتاً in vitro هستند. مقاله مال ۲۰۰۵ است؛ در فصل ۲ همین پروژه دیدیم که Van Meerbeek 2020 نیز IDS + لایهٔ flowable را به‌عنوان راهکار عملی توصیه می‌کند — یعنی پیام مرکزی مقاله در literature بعدی تثبیت شده، اما جزئیاتی مانند سقف «دو هفته» موقت‌سازی و لزوم filled resin امروز با مطالعه‌های رزین‌کوتینگ ژاپنی دقیق‌تر شده‌اند و بازبینی‌شان ارزشمند است.
+**محدودیت‌ها:** مقاله شامل گزارش موردی و بررسی روایتی مطالعات است. بخشی از استدلال‌ها (به‌ویژه جزئیات شَمفر و نمای زیبایی) به تجربهٔ بالینی و کتاب خود نویسنده ارجاع می‌دهد. شواهد هسته‌ای (کاهش باند با آلودگی موقت، برتری precuring، بهبود سازگاری) عمدتاً in vitro هستند. مقاله در سال ۲۰۰۵ منتشر شد. Van Meerbeek و همکاران در مقالهٔ ۲۰۲۰ نیز IDS همراه با یک لایهٔ flowable را مطرح می‌کنند. جزئیاتی مثل مدت موقت‌سازی و انتخاب رزین پرشده را باید در مطالعات بعدی Resin Coating دنبال کرد.
 
 **یافتهٔ مستقیم در برابر تفسیر:** اعداد (ضخامت چسب ۶۰–۸۰/۲۰۰–۳۰۰ μm، شَمفر ۰٫۷–۰٫۸ mm، اچ ۵–۱۵s، گلیسیرین + ۱۰s، موقت ≤۲ هفته) یافته/توصیه‌های صریح متن‌اند؛ اما گزارهٔ «IDS به حفظ بلندمدت ترمیم‌های غیرمستقیم می‌انجامد» در این مقاله یک استنتاج منطقی از شواهد مکانیکی است، نه نتیجهٔ کارآزمایی بلندمدت خود مقاله.
 
@@ -250,4 +250,4 @@ seal دنتین جلوی میکروشت باکتری و حساسیت را می�
 - Johnson GH, Hazelton LR, Bales DJ, et al. The effect of a resin-based sealer on crown retention for three types of cement. *J Prosthet Dent* 2004;91:428–435 (ref 29 — رتنشن).
 - Frankenberger R, Lopes M, Perdigão J, et al. The use of flowable composites as filled adhesives. *Dent Mater* 2002;18:227–238 (ref 38).
 - Nakabayashi N, Nakamura M, Yasuda N. Hybrid layer as a dentin-bonding mechanism. *J Esthet Dent* 1991;3:133–138 (ref 2).
-- پیوند درون‌پروژه‌ای: فصل ۲ همین پروژه — [Evolution of Adhesive Dentistry](/alphabet/ch02-evolution-adhesive) (توصیهٔ IDS + flowable در مرور Van Meerbeek 2020) و فصل ۱ — [Deep Caries Removal Endpoints](/alphabet/ch01-deep-caries-removal) (همان مؤلف مشترک: Alleman & Magne).
+- پیوند درون‌پروژه‌ای: فصل ۲ همین پروژه — [Evolution of Adhesive Dentistry](/alphabet/ch02-evolution-adhesive) (توصیهٔ IDS + flowable در مقالهٔ Van Meerbeek 2020) و فصل ۱ — [Deep Caries Removal Endpoints](/alphabet/ch01-deep-caries-removal) (همان مؤلف مشترک: Alleman & Magne).
