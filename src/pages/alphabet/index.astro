@@ -3,7 +3,6 @@
 // آبی نفتی، آبی خاکستری #5d8dab، سفید، بژ گرم و خاکستری سرد
 import { getCollection } from 'astro:content';
 import { illustration } from '../../lib/illustrations';
-import PaperTimeline from '../../components/PaperTimeline.astro';
 import ProjectNotes from '../../components/ProjectNotes.astro';
 import Base from '../../layouts/Base.astro';
 import { SITE } from '../../config';
@@ -48,14 +47,10 @@ const desc: Record<string, string> = {
           <h1>The Alphabet of<br />Adhesive Dentistry</h1>
           <p class="fa-title">الفبای ادهزیو دنتیستری</p>
           <nav class="chapter-nav" aria-label="دسترسی سریع به الفبای ادهزیو">
-            <a href="#timeline">
-              <svg width="22" height="18" viewBox="0 0 22 18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
-                <path d="M1 9H21 M4 9V4 M11 9V14 M18 9V4" />
-                <circle cx="4" cy="3" r="1.65" /><circle cx="11" cy="15" r="1.65" /><circle cx="18" cy="3" r="1.65" />
-              </svg>
-              خط زمانی الفبا
-            </a>
             <a href="#chapters">فهرست فصل‌ها</a>
+            {evolution && (
+              <a href={`/alphabet/${evolution.id}#adhesive-history`}>خط زمانی تکامل ادهزیوها</a>
+            )}
           </nav>
           <p class="lede">
             این پروژه نه یک دورهٔ تجاری است و نه مرجع کامل؛ سندِ زندهٔ یک مسیر
@@ -79,15 +74,6 @@ const desc: Record<string, string> = {
         </figure>
       </div>
     </section>
-
-    <div class="container">
-      <PaperTimeline chapters={chapters} />
-      {evolution && (
-        <a class="evolution" href={`/alphabet/${evolution.id}#adhesive-history`}>
-          خط زمانی تکامل ادهزیوها در فصل {toFa(evolution.data.chapter)} ←
-        </a>
-      )}
-    </div>
 
     <!-- ── مسیر یادگیری ── -->
     <section class="container path reveal">
@@ -249,7 +235,6 @@ const desc: Record<string, string> = {
   }
 
   .chapter-nav a:hover {text-decoration:underline;}
-  .evolution {display:inline-block; font-size:.93rem; font-weight:700; color:#146962;}
   #chapters {scroll-margin-block-start:6.5rem;}
 
   @media(max-width:26rem){

@@ -21,13 +21,14 @@ const posts = (await getCollection('failsafe', (p) => !p.data.draft)).sort(
       <h1>{meta.title}</h1>
       <p class="intro">{meta.intro}</p>
     </header>
-    <ProjectNotes project="failsafe" />
 
     <div class="list">
       <h2 class="list-title">یادداشت‌های این پروژه</h2>
       {posts.map((post) => <ArticleCard post={post} />)}
       {posts.length === 0 && <p class="empty">هنوز یادداشتی در این پروژه منتشر نشده است.</p>}
     </div>
+
+    <ProjectNotes project="failsafe" />
   </section>
 </Base>
 
@@ -51,7 +52,7 @@ const posts = (await getCollection('failsafe', (p) => !p.data.draft)).sort(
 
   .list {
     margin-block-start: 2.5rem;
-    padding-block-end: 3rem;
+    padding-block-end: 0.5rem;
   }
 
   .list-title {
