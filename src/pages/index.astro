@@ -129,6 +129,9 @@ const hrefOf = (p: AnyPost) =>
           ممکن است برای شما هم به کار بیاید. Dentotalk مدرسه یا آکادمی نیست؛ مثل روزنوشتِ کسی است
           که مسیر یادگیری‌اش را با شما در میان می‌گذارد.
         </p>
+        <div class="hero-actions">
+          <a class="hero-book" href="/services/#book">درخواست نوبت مطب</a>
+        </div>
       </div>
     </div>
     <div
@@ -265,6 +268,14 @@ const hrefOf = (p: AnyPost) =>
   .hero-intro {display:flow-root; margin-block-start:1.15rem;}
   .lede {font-size:1.02rem;line-height:2.05;color:var(--ink-soft);}
   .lede a {font-weight:700; color:#155f61; text-decoration-color:#8fb7b5;}
+  .hero-actions {clear:both; margin-block-start:.8rem;}
+  .hero-book {
+    display:inline-flex; align-items:center; min-block-size:44px;
+    padding:.3rem .9rem; border:1px solid #8fb7b5; border-radius:10px;
+    color:#155f61; font-size:.9rem; font-weight:750; text-decoration:none;
+  }
+  .hero-book:hover {background:#e8f1f0;}
+  .hero-book:focus-visible {outline:2px solid #155f61; outline-offset:3px;}
   .hero-illustration :global(svg) {display:block; inline-size:100%; height:auto;}
   .hero-portrait {
     display:block;
