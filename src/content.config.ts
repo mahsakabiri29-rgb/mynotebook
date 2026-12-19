@@ -17,6 +17,7 @@ import { glob } from 'astro/loaders';
 //    - Opdam NJ, et al. J Dent Res. 2014;93:943-949.
 //  paper: (نقل کامل مقالهٔ مرجع، برای یادداشت‌های مطالعه) ← اختیاری
 //  tags: [Failuresafe]          ← اختیاری
+//  pinned: true              ← اختیاری؛ بالای فهرست دفترچه یا Failuresafe
 //  draft: false              ← اختیاری؛ اگر true باشد منتشر نمی‌شود
 //  ---
 // ─────────────────────────────────────────────────────────────
@@ -44,6 +45,7 @@ const entrySchema = z.object({
     .array(z.object({ date: z.coerce.date(), note: z.string() }))
     .default([]),
   tags: z.array(z.string()).default([]),
+  pinned: z.boolean().default(false),
   draft: z.boolean().default(false),
 });
 

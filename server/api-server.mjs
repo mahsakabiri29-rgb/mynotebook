@@ -3,6 +3,7 @@
 //   - GET  /api/comments?slug=  -> returns approved comments for a page
 //   - POST /api/comments        -> saves pending comment & emails admin with Approve/Delete links
 //   - GET  /api/comments/moderate?id=...&action=approve|delete&token=... -> approves/deletes comment
+//   - GET/POST /api/comments/reply -> open/save a public author reply (private signed moderation link)
 //
 // Configured via environment variables (never commit secrets to git):
 //   PORT=3030
@@ -64,6 +65,11 @@ function signAction(id, action) {
   return crypto.createHmac('sha256', SECRET).update(`${id}:${action}`).digest('hex');
 }
 
+function hasActionToken(id, action, token) {
+  if (!/^[a-f0-9]{16}$/.test(id) || !/^[a-f0-9]{64}$/.test(token)) return false;
+  return crypto.timingSafeEqual(Buffer.from(token, 'hex'), Buffer.from(signAction(id, action), 'hex'));
+}
+
 function escapeHtml(s) {
   return String(s || '')
     .replace(/&/g, '&amp;')
@@ -105,21 +111,59 @@ function sendJson(res, status, payload) {
   res.end(body);
 }
 
-function sendHtml(res, status, title, message) {
-  res.writeHead(status, { 'Content-Type': 'text/html; charset=utf-8' });
+function sendHtml(res, status, title, message, extra = '') {
+  // Moderation pages contain private, action-scoped links. Don't cache or send them as referrers.
+  res.writeHead(status, {
+    'Content-Type': 'text/html; charset=utf-8',
+    'Cache-Control': 'no-store',
+    'Referrer-Policy': 'no-referrer',
+    'Content-Security-Policy': "default-src 'none'; style-src 'unsafe-inline'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'",
+    'X-Content-Type-Options': 'nosniff',
+  });
   res.end(`<!doctype html>
 <html lang="fa" dir="rtl">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${escapeHtml(title)}</title>
 <style>body{font-family:Tahoma,sans-serif;background:#f7f9fc;color:#1c212b;display:grid;place-items:center;min-height:100vh;margin:0;padding:1.5rem}
-.card{background:#fff;border:1px solid #e5e8ee;border-radius:14px;padding:2rem;max-width:460px;text-align:center;line-height:1.9}
+.card{background:#fff;border:1px solid #e5e8ee;border-radius:14px;padding:1.5rem;max-width:460px;text-align:center;line-height:1.9;box-sizing:border-box;width:100%;overflow-wrap:anywhere}
+blockquote{background:#f7f9fc;padding:.6rem 1rem;margin:0 0 1rem;text-align:start;white-space:pre-wrap}
+form{text-align:start}label{display:block;font-weight:bold}textarea{width:100%;box-sizing:border-box;font:inherit;padding:.5rem;border:1px solid #aeb8c7;border-radius:6px;resize:vertical}
+button{font:inherit;background:#1b468c;color:#fff;border:0;border-radius:8px;padding:.5rem 1rem;cursor:pointer}
 a{display:inline-block;margin-top:1rem;color:#1b468c;font-weight:700;text-decoration:none}</style></head>
-<body><div class="card"><h2>${escapeHtml(title)}</h2><p>${escapeHtml(message)}</p><a href="${SITE_URL}">بازگشت به سایت ←</a></div></body></html>`);
+<body><div class="card"><h2>${escapeHtml(title)}</h2><p>${escapeHtml(message)}</p>${extra}<a href="${escapeHtml(SITE_URL)}">بازگشت به سایت ←</a></div></body></html>`);
+}
+
+function replyEditor(res, status, comment, token, body, message) {
+  return sendHtml(res, status, 'پاسخ به نظر', message, `
+    <blockquote><strong>${escapeHtml(comment.name)}</strong><br>${escapeHtml(comment.body)}</blockquote>
+    <form method="post" action="/api/comments/reply">
+      <input type="hidden" name="id" value="${escapeHtml(comment.id)}">
+      <input type="hidden" name="token" value="${escapeHtml(token)}">
+      <label for="reply">پاسخ دکتر مهسا کبیری</label>
+      <textarea id="reply" name="body" rows="5" maxlength="2000" required>${escapeHtml(body)}</textarea>
+      <button type="submit">انتشار پاسخ در سایت</button>
+    </form>`);
+}
+
+async function readReplyForm(req) {
+  const chunks = [];
+  let size = 0;
+  // URL encoding can use nine bytes per Persian BMP character, and 12 per Unicode scalar.
+  for await (const chunk of req.iterator({ destroyOnReturn: false })) {
+    size += chunk.length;
+    if (size > 32_768) {
+      req.resume();
+      return null;
+    }
+    chunks.push(chunk);
+  }
+  return new URLSearchParams(Buffer.concat(chunks).toString('utf8'));
 }
 
 async function notifyAdmin(comment) {
   if (!mailer || !ADMIN_EMAIL) return;
   const approveUrl = `${SITE_URL}/api/comments/moderate?id=${comment.id}&action=approve&token=${signAction(comment.id, 'approve')}`;
   const deleteUrl = `${SITE_URL}/api/comments/moderate?id=${comment.id}&action=delete&token=${signAction(comment.id, 'delete')}`;
+  const replyUrl = `${SITE_URL}/api/comments/reply?id=${comment.id}&token=${signAction(comment.id, 'reply')}`;
 
   await mailer.sendMail({
     from: `"دفترچهٔ علمی من" <${SMTP_USER}>`,
@@ -135,6 +179,7 @@ async function notifyAdmin(comment) {
         <a href="${approveUrl}" style="display:inline-block;background:#0f766e;color:#fff;padding:10px 18px;border-radius:8px;text-decoration:none;font-weight:bold;margin-left:10px">✓ تأیید و نمایش در سایت</a>
         <a href="${deleteUrl}" style="display:inline-block;background:#c2574a;color:#fff;padding:10px 18px;border-radius:8px;text-decoration:none;font-weight:bold">✕ حذف نظر</a>
       </p>
+      <p><a href="${escapeHtml(replyUrl)}">نوشتن یا ویرایش پاسخ (بعد از تأیید نظر)</a></p>
     </div>`,
   });
 }
@@ -265,7 +310,10 @@ const server = http.createServer(async (req, res) => {
       const slug = url.searchParams.get('slug') || '';
       const approved = data.comments
         .filter((c) => c.slug === slug && c.status === 'approved')
-        .map(({ name, body, createdAt }) => ({ name, body, createdAt }));
+        .map(({ name, body, createdAt, reply }) => ({
+          name, body, createdAt,
+          ...(reply ? { reply: { body: reply.body, updatedAt: reply.updatedAt } } : {}),
+        }));
       return sendJson(res, 200, { comments: approved });
     }
 
@@ -312,7 +360,7 @@ const server = http.createServer(async (req, res) => {
       const action = url.searchParams.get('action') || '';
       const token = url.searchParams.get('token') || '';
 
-      if (!id || !['approve', 'delete'].includes(action) || token !== signAction(id, action)) {
+      if (!['approve', 'delete'].includes(action) || !hasActionToken(id, action, token)) {
         return sendHtml(res, 403, 'لینک نامعتبر است', 'این لینک تأیید معتبر نیست یا منقضی شده است.');
       }
 
@@ -324,12 +372,68 @@ const server = http.createServer(async (req, res) => {
       if (action === 'approve') {
         data.comments[idx].status = 'approved';
         saveData(data);
-        return sendHtml(res, 200, 'نظر تأیید شد ✓', 'این نظر الان در سایت نمایش داده می‌شود.');
+        const replyUrl = `/api/comments/reply?id=${id}&amp;token=${signAction(id, 'reply')}`;
+        const label = data.comments[idx].reply ? 'ویرایش پاسخ' : 'نوشتن پاسخ';
+        return sendHtml(res, 200, 'نظر تأیید شد ✓', 'این نظر الان در سایت نمایش داده می‌شود.',
+          `<p><a href="${replyUrl}">${label}</a></p>`);
       } else {
         data.comments.splice(idx, 1);
         saveData(data);
         return sendHtml(res, 200, 'نظر حذف شد', 'این نظر برای همیشه حذف شد و در سایت نمایش داده نمی‌شود.');
       }
+    }
+
+    // 5. Private editor for a single author reply to an approved comment.
+    if (pathname === '/api/comments/reply' && ['GET', 'POST'].includes(req.method)) {
+      let fields = url.searchParams;
+      if (req.method === 'POST') {
+        const origin = req.headers.origin;
+        // A no-referrer HTML form may send Origin: null; its scoped secret is still required below.
+        const fetchSite = req.headers['sec-fetch-site'];
+        if ((origin && origin !== 'null' && origin !== new URL(SITE_URL).origin) ||
+            fetchSite === 'cross-site' || fetchSite === 'same-site') {
+          return sendHtml(res, 403, 'درخواست نامعتبر است', 'فرم پاسخ را از لینک تأیید خودتان باز کنید.');
+        }
+        if (String(req.headers['content-type'] || '').split(';')[0].trim() !== 'application/x-www-form-urlencoded') {
+          return sendHtml(res, 415, 'فرم نامعتبر است', 'پاسخ را از فرم سایت ارسال کنید.');
+        }
+        fields = await readReplyForm(req);
+        if (!fields) return sendHtml(res, 413, 'پاسخ بیش از حد طولانی است', 'پاسخ را کوتاه‌تر کنید.');
+      }
+
+      const id = fields.get('id') || '';
+      const token = fields.get('token') || '';
+      if (!hasActionToken(id, 'reply', token)) {
+        return sendHtml(res, 403, 'لینک نامعتبر است', 'فرم پاسخ را از لینک تأیید خودتان باز کنید.');
+      }
+      const comment = data.comments.find((c) => c.id === id && c.status === 'approved');
+      if (!comment) {
+        return sendHtml(res, 404, 'نظر پیدا نشد', 'فقط می‌توانید به نظرهای تأییدشده و موجود پاسخ دهید.');
+      }
+
+      if (req.method === 'GET') {
+        return replyEditor(res, 200, comment, token, comment.reply?.body || '',
+          'پاسخ با نام شما زیر همین نظر برای همه نمایش داده می‌شود.');
+      }
+
+      const body = (fields.get('body') || '').trim();
+      if (!body || body.length > 2000) {
+        return replyEditor(res, 400, comment, token, body.slice(0, 2000),
+          'لطفاً پاسخی بین ۱ تا ۲۰۰۰ نویسه وارد کنید.');
+      }
+
+      const oldReply = comment.reply;
+      if (oldReply?.body !== body) {
+        comment.reply = { body, updatedAt: new Date().toISOString() };
+        try {
+          saveData(data);
+        } catch {
+          if (oldReply) comment.reply = oldReply;
+          else delete comment.reply;
+          return replyEditor(res, 500, comment, token, body, 'پاسخ ذخیره نشد. دوباره تلاش کنید.');
+        }
+      }
+      return sendHtml(res, 200, 'پاسخ منتشر شد ✓', 'پاسخ شما زیر نظر خواننده نمایش داده می‌شود.');
     }
 
     sendJson(res, 404, { error: 'Not found' });
@@ -339,5 +443,5 @@ const server = http.createServer(async (req, res) => {
 });
 
 server.listen(PORT, '127.0.0.1', () => {
-  console.log(`dentotalk API listening on 127.0.0.1:${PORT}`);
+  console.log(`dentotalk API listening on 127.0.0.1:${server.address().port}`);
 });

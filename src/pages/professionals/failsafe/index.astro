@@ -9,7 +9,8 @@ import { SITE, SECTIONS } from '../../../config';
 
 const meta = SECTIONS.failsafe;
 const posts = (await getCollection('failsafe', (p) => !p.data.draft)).sort(
-  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
+  (a, b) => Number(b.data.pinned) - Number(a.data.pinned) ||
+    b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
 );
 ---
 
@@ -24,7 +25,7 @@ const posts = (await getCollection('failsafe', (p) => !p.data.draft)).sort(
 
     <div class="list">
       <h2 class="list-title">یادداشت‌های این پروژه</h2>
-      {posts.map((post) => <ArticleCard post={post} />)}
+      {posts.map((post) => <ArticleCard post={post} pinned={post.data.pinned} />)}
       {posts.length === 0 && <p class="empty">هنوز یادداشتی در این پروژه منتشر نشده است.</p>}
     </div>
 

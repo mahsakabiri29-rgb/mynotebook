@@ -69,7 +69,14 @@ const { slug, title } = Astro.props;
       }
     };
 
-    const renderComments = (items: Array<{ name: string; body: string; createdAt: string }>) => {
+    type Comment = {
+      name: string;
+      body: string;
+      createdAt: string;
+      reply?: { body: string; updatedAt: string };
+    };
+
+    const renderComments = (items: Comment[]) => {
       if (!items.length) return;
       if (emptyEl) emptyEl.remove();
       listEl.innerHTML = '';
@@ -93,6 +100,28 @@ const { slug, title } = Astro.props;
         body.textContent = item.body;
 
         card.append(head, body);
+        if (item.reply) {
+          const reply = document.createElement('div');
+          reply.className = 'c-reply';
+
+          const replyHead = document.createElement('div');
+          replyHead.className = 'c-card-head';
+
+          const replyAuthor = document.createElement('strong');
+          replyAuthor.textContent = 'پاسخ دکتر مهسا کبیری';
+
+          const replyTime = document.createElement('time');
+          replyTime.dateTime = item.reply.updatedAt;
+          replyTime.textContent = faDate(item.reply.updatedAt);
+          replyHead.append(replyAuthor, replyTime);
+
+          const replyBody = document.createElement('p');
+          replyBody.className = 'c-card-body';
+          replyBody.textContent = item.reply.body;
+
+          reply.append(replyHead, replyBody);
+          card.append(reply);
+        }
         listEl.append(card);
       }
     };
@@ -212,6 +241,16 @@ const { slug, title } = Astro.props;
     color: var(--ink-soft);
     line-height: 1.85;
     white-space: pre-wrap;
+  }
+
+  .c-list :global(.c-reply) {
+    background: var(--paper);
+    border-inline-start: 3px solid var(--accent);
+    border-radius: 8px;
+    margin-block-start: 0.9rem;
+    margin-inline-start: 0.75rem;
+    padding: 0.65rem 0.85rem;
+    overflow-wrap: anywhere;
   }
 
   .c-form {

@@ -9,9 +9,10 @@ import { faDate, readingMinutes, toFa, splitDualTitle } from '../lib/format';
 interface Props {
   post: CollectionEntry<'everyone' | 'professionals' | 'failsafe' | 'abrz' | 'notebook'>;
   showKicker?: boolean;
+  pinned?: boolean;
 }
 
-const { post, showKicker = true } = Astro.props;
+const { post, showKicker = true, pinned = false } = Astro.props;
 const isNotebook = post.collection === 'notebook';
 
 const href = isNotebook
@@ -38,6 +39,7 @@ const titleParts = splitDualTitle(post.data.title);
       </p>
     )
   }
+  {pinned && <p class="pinned-badge">سنجاق‌شده</p>}
   <h3 class="title">
     <a href={href}>
       {
@@ -76,6 +78,16 @@ const titleParts = splitDualTitle(post.data.title);
   .title a::after {position:absolute;inset:0;content:"";}
   .entry:hover .title a {color:var(--accent);}
   .summary {overflow-wrap:anywhere;}
+  .pinned-badge {
+    display:inline-block;
+    padding:.15rem .55rem;
+    margin-block:.3rem;
+    border:1px solid var(--line-strong);
+    border-radius:.4rem;
+    color:var(--ink-soft);
+    font-size:.8rem;
+    font-weight:700;
+  }
   @media(max-width:33rem) {
     .entry {display:block; padding-block:1.2rem;}
     .entry :global(img.thumb) {float:left; margin:0 .9rem .5rem 0;}

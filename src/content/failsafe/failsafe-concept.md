@@ -2,6 +2,7 @@
 title: 'برنامه‌ریزی برای شکست درمان: Failuresafe'
 description: 'اگر ترمیم آسیب ببیند، چه انتخاب‌هایی کمک می‌کنند دندان باقی بماند و ترمیم قابل تعمیر باشد؟'
 pubDate: 2026-11-07
+pinned: true
 updated: 2026-11-07
 kind: idea
 tags:

@@ -1,5 +1,5 @@
 ---
-// صفحهٔ «دفترچهٔ یادگیری»: همهٔ یادداشت‌های کوتاه، تازه‌به‌قدیم
+// صفحهٔ «دفترچهٔ یادگیری»: یادداشت سنجاق‌شده، سپس یادداشت‌های کوتاه به ترتیب تازگی
 import { getCollection } from 'astro:content';
 import Artwork from '../../components/Artwork.astro';
 import Base from '../../layouts/Base.astro';
@@ -10,7 +10,8 @@ const description =
   'پرسش‌های باز، اشتباه‌ها و درس‌ها، تأمل‌ها و ایده‌های خام — ثبتشده در حین یادگیری، بدون ادعای نتیجهٔ قطعی.';
 
 const notes = (await getCollection('notebook', (p) => !p.data.draft)).sort(
-  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
+  (a, b) => Number(b.data.pinned) - Number(a.data.pinned) ||
+    b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
 );
 ---
 
@@ -24,7 +25,7 @@ const notes = (await getCollection('notebook', (p) => !p.data.draft)).sort(
     </header>
 
     <div class="list">
-      {notes.map((note) => <ArticleCard post={note} />)}
+      {notes.map((note) => <ArticleCard post={note} pinned={note.data.pinned} />)}
       {notes.length === 0 && <p class="empty">هنوز یادداشتی ثبت نشده است.</p>}
     </div>
   </section>
